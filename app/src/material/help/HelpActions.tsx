@@ -13,6 +13,7 @@ import { SurLesTracesDeDarwinRules } from '@gamepark/sur-les-traces-de-darwin/Su
 import { FC, ReactNode } from 'react'
 import { useTranslation } from 'react-i18next'
 import guide from '../../images/tokens/guide-1.jpg'
+import { sealEdge, sealRing, sealWax, sealWaxHover, slipCss } from '../sealStyles'
 
 /**
  * The actions of a help window: the same moves as the seals on the table, so that the player can act right after reading.
@@ -20,8 +21,8 @@ import guide from '../../images/tokens/guide-1.jpg'
  */
 const Action: FC<{ move: MaterialMove; icon: ReactNode; onPlay: () => void; children: ReactNode }> = ({ move, icon, onPlay, children }) => (
   <PlayMoveButton move={move} onPlay={onPlay} css={actionCss}>
-    {icon}
-    {children}
+    <span css={sealCss}>{icon}</span>
+    <span css={[slipCss, labelCss]}>{children}</span>
   </PlayMoveButton>
 )
 
@@ -89,18 +90,66 @@ const rowCss = css`
   margin: 0.2em 0 0.4em;
 `
 
+/** The seal of the table, its slip beside it: the dialog's own button look is undone */
 const actionCss = css`
-  display: inline-flex;
-  align-items: center;
-  gap: 0.45em;
-  margin: 0;
-  padding: 0.3em 1em 0.3em 0.5em;
+  && {
+    display: inline-flex;
+    align-items: center;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: none;
+    box-shadow: none;
+    text-shadow: none;
+    font-size: 1.15em;
+    cursor: pointer;
+  }
+
+  &&:hover > span:first-of-type::before {
+    background: ${sealWaxHover};
+  }
+`
+
+const sealCss = css`
+  position: relative;
+  z-index: 1;
+  display: inline-grid;
+  place-items: center;
+  width: 1.7em;
+  height: 1.7em;
+  color: #f3c9a0;
+  filter: drop-shadow(0 0.08em 0.1em rgba(0, 0, 0, 0.5));
+
+  &::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: ${sealWax};
+    clip-path: ${sealEdge};
+  }
+
+  &::after {
+    content: '';
+    position: absolute;
+    inset: 0.27em;
+    border-radius: 50%;
+    box-shadow: ${sealRing};
+  }
+
+  > svg {
+    font-size: 0.8em;
+  }
+`
+
+const labelCss = css`
+  margin-left: -0.35em;
   font-size: 1em;
 `
 
 const guideCss = css`
   && {
-    height: 1.3em;
+    height: 1.05em;
     width: auto;
     border-radius: 50%;
     top: 0;
