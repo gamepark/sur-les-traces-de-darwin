@@ -54,14 +54,12 @@ export const waxButtonCss = css`
   }
 `
 
-/** The parchment of a window: the map of the voyage faded under it, a darker edge as on an old sheet */
-export const parchmentSheet = (map: string) => css`
-  background:
-    linear-gradient(rgba(250, 240, 215, 0.93), rgba(250, 240, 215, 0.93)),
-    url(${map}) center / cover;
+/** The parchment of a window: plain, its edges aged like an old sheet (validated mockup, background 2) */
+export const parchmentSheetCss = css`
+  background: radial-gradient(ellipse at center, #fbf2dc 55%, #ecd9ae 100%);
   color: ${ink};
   box-shadow:
     0 0.6em 1.8em rgba(0, 0, 0, 0.55),
-    inset 0 0 0 0.06em rgba(120, 80, 40, 0.45),
-    inset 0 0 2.5em rgba(120, 80, 40, 0.28);
+    inset 0 0 0 0.06em rgba(120, 80, 40, 0.4),
+    inset 0 0 1.8em rgba(140, 95, 45, 0.35);
 `

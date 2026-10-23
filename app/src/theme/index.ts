@@ -1,13 +1,12 @@
 import { css } from '@emotion/react'
 import { GameTheme } from '@gamepark/react-game'
-import journey from '../images/boards/journey.jpg'
 import sketchBackground from '../images/sketch-background.jpg'
 import { chatBarCss, historyEntryCss, mainButtonCss, menuEntryCss, menuPanelCss, popButtonCss, tabCss, tabSelectedCss } from './menus'
-import { fellFont, ink, inkSoft, parchment, parchmentDeep, parchmentSheet, wax, waxButtonCss, waxDeep, waxLight } from './logbook'
+import { fellFont, ink, inkSoft, parchment, parchmentDeep, parchmentSheetCss, wax, waxButtonCss, waxDeep, waxLight } from './logbook'
 
 /**
  * The game theme of the framework, as the logbook of the voyage (validated mockup « Journal de bord »): the header is the
- * parchment scroll of the Journey board, the windows are sheets laid on the map of the voyage, the actions are red wax.
+ * parchment scroll of the Journey board, the windows are sheets of plain aged parchment, the actions are red wax.
  * The table itself is the naturalist's desk: the sketch paper printed inside the box (Darwin's animals in pencil).
  */
 export const theme: Partial<GameTheme> = {
@@ -54,7 +53,7 @@ export const theme: Partial<GameTheme> = {
     backgroundColor: parchment,
     color: ink,
     container: css`
-      ${parchmentSheet(journey)};
+      ${parchmentSheetCss};
       border-radius: 0.3em;
 
       h2 {
