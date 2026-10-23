@@ -8,6 +8,7 @@ import { TFunction } from 'i18next'
 import { FC } from 'react'
 import { useTranslation } from 'react-i18next'
 import theoryBack from '../../images/theories/theory-back.webp'
+import { TheoryActions } from './HelpActions'
 import { className, ecosystemName, theoryChapter, theoryTitle } from './labels'
 import { SheetIcon, SheetLine, SheetSection, SpecimenSheet } from './SpecimenSheet'
 
@@ -37,7 +38,7 @@ const theoryRule = (t: TFunction, theory: Theory) => {
   }
 }
 
-export const TheoryHelp: FC<MaterialHelpProps> = ({ item }) => {
+export const TheoryHelp: FC<MaterialHelpProps> = ({ item, itemIndex, closeDialog }) => {
   const { t } = useTranslation()
   const rules = useRules<SurLesTracesDeDarwinRules>()!
   const me = usePlayerId<PlayerColor>()
@@ -46,7 +47,7 @@ export const TheoryHelp: FC<MaterialHelpProps> = ({ item }) => {
   const ownerName = usePlayerName(owner)
   if (theory === undefined) {
     return (
-      <SpecimenSheet title={t('help.theory-deck', 'The Theory draw pile')}>
+      <SpecimenSheet title={t('help.theory-deck', 'The Theory draw pile')} actions={<TheoryActions itemIndex={itemIndex} closeDialog={closeDialog} />}>
         <SheetSection title={t('help.theory-deck.when', 'When you develop a Theory')}>
           <SheetLine icon={<SheetIcon src={theoryBack} />}>{t('help.theory-deck.take', 'You may take the Theory on top of this pile, without knowing it, rather than one on display.')}</SheetLine>
         </SheetSection>
@@ -61,6 +62,7 @@ export const TheoryHelp: FC<MaterialHelpProps> = ({ item }) => {
       title={theoryTitle(t, theory)}
       subtitle={`${theoryChapter(t, theory)} · ${t('help.theory.copies', { defaultValue: '{count, plural, one {single copy} other {# copies}}', count: copies })}`}
       story={t('help.theory.story', 'Each Theory is a chapter of On the Origin of Species, which Darwin published in 1859.')}
+      actions={<TheoryActions itemIndex={itemIndex} closeDialog={closeDialog} />}
     >
       <SheetSection title={t('help.at-the-end', 'At the end of the game')}>
         <SheetLine

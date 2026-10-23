@@ -277,5 +277,7 @@
   "scoring.publications": "Publications",
   "scoring.theories": "Théories (départagent)",
   "scoring.darwin": "Jeton Darwin",
-  "scoring.total": "Points de victoire"
+  "scoring.total": "Points de victoire",
+  "button.sail-forward": "Naviguer en avant",
+  "button.sail-back": "Naviguer en arrière"
 }

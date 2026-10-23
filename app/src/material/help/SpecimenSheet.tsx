@@ -3,13 +3,15 @@ import { FC, ReactNode } from 'react'
 import { fellFont, ink, inkSoft, wax } from '../../theme/logbook'
 
 /**
- * The help of the game as a specimen sheet (validated mockup, direction A): the name and its subtitle, the badges, then
+ * The help of the game as a specimen sheet (validated mockup, direction A): the name and its subtitle, the badges, the
+ * actions the player can play on the item, then
  * sections read from top to bottom, and the story of the specimen at the foot. Each help fills these parts.
  */
-export const SpecimenSheet: FC<{ title: ReactNode; subtitle?: ReactNode; badges?: ReactNode; story?: ReactNode; children?: ReactNode }> = ({
+export const SpecimenSheet: FC<{ title: ReactNode; subtitle?: ReactNode; badges?: ReactNode; actions?: ReactNode; story?: ReactNode; children?: ReactNode }> = ({
   title,
   subtitle,
   badges,
+  actions,
   story,
   children
 }) => (
@@ -17,6 +19,7 @@ export const SpecimenSheet: FC<{ title: ReactNode; subtitle?: ReactNode; badges?
     <h2 css={titleCss}>{title}</h2>
     {subtitle && <div css={subtitleCss}>{subtitle}</div>}
     {badges && <div css={badgesCss}>{badges}</div>}
+    {actions}
     {children}
     {story && <p css={storyCss}>{story}</p>}
   </div>

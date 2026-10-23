@@ -12,6 +12,7 @@ import compass from '../../images/tokens/compass.webp'
 import darwin from '../../images/tokens/darwin.webp'
 import guide from '../../images/tokens/guide-1.jpg'
 import publication from '../../images/tokens/publication-1.webp'
+import { GuideActions } from './HelpActions'
 import { SheetIcon, SheetLine, SheetSection, SpecimenSheet } from './SpecimenSheet'
 
 /** The helps of the tokens and of the Beagle: what they do, their limit, what they are worth for me now */
@@ -26,11 +27,15 @@ const useReader = (player?: number) => {
   }
 }
 
-export const GuideHelp: FC<MaterialHelpProps> = ({ item }) => {
+export const GuideHelp: FC<MaterialHelpProps> = ({ item, closeDialog }) => {
   const { t } = useTranslation()
   const { notebook } = useReader(item.location?.player)
   return (
-    <SpecimenSheet title={t('help.guide.title', 'Guide')} story={t('help.guide.story', 'A local guide who knows the coasts and the paths: with him, the Beagle goes where you need it.')}>
+    <SpecimenSheet
+      title={t('help.guide.title', 'Guide')}
+      story={t('help.guide.story', 'A local guide who knows the coasts and the paths: with him, the Beagle goes where you need it.')}
+      actions={<GuideActions closeDialog={closeDialog} />}
+    >
       <SheetSection title={t('help.guide.hire', 'Hire a Guide')}>
         <SheetLine icon={<SheetIcon src={guide} round />} now={notebook && t('help.guide.count', { defaultValue: 'You have {count} of 2.', count: notebook.guides.length })}>
           {t('help.guide.how', 'The animals and characters with a Guide icon hire one. You may never have more than 2.')}
@@ -105,10 +110,14 @@ export const DarwinTokenHelp: FC<MaterialHelpProps> = ({ item }) => {
   )
 }
 
-export const BeagleHelp: FC<MaterialHelpProps> = () => {
+export const BeagleHelp: FC<MaterialHelpProps> = ({ closeDialog }) => {
   const { t } = useTranslation()
   return (
-    <SpecimenSheet title={t('help.beagle.title', 'The Beagle')} story={t('help.beagle.story', 'HMS Beagle, the brig of the Royal Navy that carried Darwin around the world from 1831 to 1836.')}>
+    <SpecimenSheet
+      title={t('help.beagle.title', 'The Beagle')}
+      story={t('help.beagle.story', 'HMS Beagle, the brig of the Royal Navy that carried Darwin around the world from 1831 to 1836.')}
+      actions={<GuideActions closeDialog={closeDialog} />}
+    >
       <SheetSection title={t('help.beagle.voyage', 'Voyage of the Beagle')}>
         <SheetLine icon={<SheetIcon src={beagle} />}>{t('help.beagle.facing', 'You choose one of the 3 tiles facing the Beagle, in the row or column in front of it.')}</SheetLine>
         <SheetLine icon={<SheetIcon src={beagle} />}>{t('help.beagle.moves', 'Then it sails forward, following the arrows, as many spaces as the distance of the tile you took (1, 2 or 3).')}</SheetLine>

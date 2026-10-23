@@ -8,7 +8,7 @@ import { PlayerColor } from '@gamepark/sur-les-traces-de-darwin/PlayerColor'
 import { MAX_CHARACTERS, MAX_COMPASSES, MAX_GUIDES, MAX_THEORIES, NotebookHelper } from '@gamepark/sur-les-traces-de-darwin/rules/helpers/NotebookHelper'
 import { PUBLICATION_VP } from '@gamepark/sur-les-traces-de-darwin/rules/helpers/ScoreHelper'
 import { SurLesTracesDeDarwinRules } from '@gamepark/sur-les-traces-de-darwin/SurLesTracesDeDarwinRules'
-import { FC } from 'react'
+import { FC, ReactNode } from 'react'
 import { useTranslation } from 'react-i18next'
 import chart from '../../images/icons/chart.webp'
 import discoveryIcon from '../../images/icons/discovery.webp'
@@ -18,15 +18,21 @@ import compass from '../../images/tokens/compass.webp'
 import darwin from '../../images/tokens/darwin.webp'
 import guide from '../../images/tokens/guide-1.jpg'
 import publication from '../../images/tokens/publication-1.webp'
+import { TileActions } from './HelpActions'
 import { className, classIcons, ecosystemIcons, ecosystemName, theoryChapter } from './labels'
 import { Badge, SheetIcon, SheetLine, SheetSection, SpecimenSheet } from './SpecimenSheet'
 import { animalFacts, characterFacts } from './tileFacts'
 
 /** The help of an Animal or a Character tile: what it brings now, what it is worth at the end, what it changes for me */
-export const TileHelp: FC<MaterialHelpProps> = ({ item }) => {
+export const TileHelp: FC<MaterialHelpProps> = ({ item, itemIndex, closeDialog }) => {
   const tile = item.id as Tile | undefined
   if (tile === undefined) return <HiddenTileHelp />
-  return isCharacter(tile) ? <CharacterHelp tile={tile} owner={item.location?.player} /> : <AnimalHelp tile={tile} location={item.location} />
+  const actions = <TileActions itemIndex={itemIndex} character={isCharacter(tile)} closeDialog={closeDialog} />
+  return isCharacter(tile) ? (
+    <CharacterHelp tile={tile} owner={item.location?.player} actions={actions} />
+  ) : (
+    <AnimalHelp tile={tile} location={item.location} actions={actions} />
+  )
 }
 
 const HiddenTileHelp: FC = () => {
@@ -46,7 +52,7 @@ const DarwinOwner: FC<{ owner: PlayerColor }> = ({ owner }) => {
 
 type AnimalLocation = { type?: number; player?: number; x?: number; y?: number; z?: number }
 
-const AnimalHelp: FC<{ tile: Tile; location?: AnimalLocation }> = ({ tile, location }) => {
+const AnimalHelp: FC<{ tile: Tile; location?: AnimalLocation; actions: ReactNode }> = ({ tile, location, actions }) => {
   const { t } = useTranslation()
   const rules = useRules<SurLesTracesDeDarwinRules>()!
   const me = usePlayerId<PlayerColor>()
@@ -90,6 +96,7 @@ const AnimalHelp: FC<{ tile: Tile; location?: AnimalLocation }> = ({ tile, locat
       title={name}
       subtitle={`${facts.latin} · ${facts.size}`}
       story={t(`tile.${tile}.story`, facts.story)}
+      actions={actions}
       badges={
         <>
           <Badge icon={<FontAwesomeIcon icon={ecosystemIcons[ecosystem!]} />}>{ecosystemName(t, ecosystem!)}</Badge>
@@ -170,7 +177,7 @@ const AnimalHelp: FC<{ tile: Tile; location?: AnimalLocation }> = ({ tile, locat
   )
 }
 
-const CharacterHelp: FC<{ tile: Tile; owner?: number }> = ({ tile, owner }) => {
+const CharacterHelp: FC<{ tile: Tile; owner?: number; actions: ReactNode }> = ({ tile, owner, actions }) => {
   const { t } = useTranslation()
   const rules = useRules<SurLesTracesDeDarwinRules>()!
   const me = usePlayerId<PlayerColor>()
@@ -183,6 +190,7 @@ const CharacterHelp: FC<{ tile: Tile; owner?: number }> = ({ tile, owner }) => {
       title={facts.name}
       subtitle={`${t(`tile.${tile}.occupation`, facts.occupation)} · ${facts.dates}`}
       story={t(`tile.${tile}.story`, facts.story)}
+      actions={actions}
     >
       <SheetSection title={t('help.when-inspired', 'When you take inspiration from him')}>
         {tooMany && <SheetLine>{t('help.characters.full', 'You were already inspired by 3 characters: you cannot take this one.')}</SheetLine>}
