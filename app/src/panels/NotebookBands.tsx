@@ -15,16 +15,9 @@ import compass from '../images/tokens/compass.webp'
 import guide from '../images/tokens/guide-1.jpg'
 import publication from '../images/tokens/publication-1.webp'
 import { BAND_HEIGHT, BOARD_HEIGHT, BOARD_WIDTH, getMainPlayer, getMe, getNotebookPlacement } from '../locators/TableLayout'
+import { leather } from './leather'
 import { TableAnchor } from '../table/TableAnchor'
 
-/** The leather of each notebook, measured on its cover: the band of a notebook is cut in it */
-const leather: Record<PlayerColor, string> = {
-  [PlayerColor.Blue]: '#004a76',
-  [PlayerColor.Green]: '#006a60',
-  [PlayerColor.Yellow]: '#a26d05',
-  [PlayerColor.Red]: '#89250b',
-  [PlayerColor.Purple]: '#57335b'
-}
 
 /**
  * A band glued on the top edge of every notebook, in place of the player panels. It is anchored on the centre of the
