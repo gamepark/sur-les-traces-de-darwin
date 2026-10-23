@@ -77,9 +77,10 @@ export class GuideSupplyLocator extends PileLocator {
   radius = 1.2
 }
 
+/** The books are laid open on their printed space, as on the notebook */
 export class PublicationSupplyLocator extends DeckLocator {
   coordinates = onJourneyBoard(publicationSupplyOnBoard)
-  rotateZ = JOURNEY_ROTATION
+  rotateZ = JOURNEY_ROTATION + 90
 }
 
 export class CompassSupplyLocator extends PileLocator {

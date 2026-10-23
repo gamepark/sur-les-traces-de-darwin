@@ -120,9 +120,45 @@ export const theme: Partial<GameTheme> = {
       font-family: ${fellFont};
       color: ${wax};
     `,
+    /* The links of the end (back to Game Park, play again, ranking, rematch) take the menu entry look: they become wax buttons again, side by side */
+    content: css`
+      button {
+        ${waxButtonCss};
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5em;
+        width: auto;
+        padding: 0.45em 1.4em;
+        border-radius: 1.4em;
+        font-family: 'Mulish', sans-serif;
+        font-weight: 800;
+        font-size: 1em;
+        color: #f8eedb;
+
+        &::after {
+          display: none;
+        }
+
+        > svg {
+          order: 0;
+          color: inherit;
+          fill: currentColor;
+        }
+      }
+    `,
+    buttons: css`
+      justify-content: center;
+      gap: 0.8em;
+      margin-bottom: 0.6em;
+    `,
+    /* The ribbon of a medal is drawn cut at the top of its picture: it fades out instead */
     table: css`
       font-family: ${fellFont};
       color: ${ink};
+
+      > div > div > svg {
+        mask-image: linear-gradient(180deg, transparent, #000 35%);
+      }
     `
   }
 }

@@ -80,7 +80,7 @@ export class TheorySpaceLocator extends OnNotebookLocator {
 export class PublicationSpaceLocator extends OnNotebookLocator {
   positionOnParent = { x: 10.62, y: 7.89 }
   rotateZ = 90
-  gap = { x: 0.35, y: -0.3, z: 0.05 }
+  gap = { x: 0.15, y: -0.12, z: 0.05 }
 }
 
 export class GuideSpaceLocator extends OnNotebookLocator {
