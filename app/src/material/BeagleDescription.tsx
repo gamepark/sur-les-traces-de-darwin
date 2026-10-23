@@ -6,6 +6,7 @@ import { Trans } from 'react-i18next'
 import { getBeagleOutside, getBeagleSpaceCoordinates } from '../locators/TableLayout'
 import beagle from '../images/tokens/beagle.webp'
 import guide from '../images/tokens/guide-1.jpg'
+import { BeagleHelp } from './help/TokenHelps'
 import { SealButton } from './SealButton'
 
 /** The Beagle figure (42 mm, its wood shadow baked in the image) shown at 80 %, to sail between the grid and the Theories */
@@ -15,6 +16,7 @@ export class BeagleDescription extends TokenDescription {
   image = beagle
   transparency = true
   menuAlwaysVisible = true
+  help = BeagleHelp
 
   /** The buttons show what the Beagle can do: the white highlight of playable items would veil the cut-out figure */
   highlight() {

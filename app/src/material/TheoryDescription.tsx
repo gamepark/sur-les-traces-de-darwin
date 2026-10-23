@@ -25,6 +25,7 @@ import chapter15 from '../images/theories/chapter-15.webp'
 import chapter16 from '../images/theories/chapter-16.webp'
 import back from '../images/theories/theory-back.webp'
 import { hoveredItemMenuAboveCss } from './hoverMenuCss'
+import { TheoryHelp } from './help/TheoryHelp'
 import { SealButton } from './SealButton'
 import { snapOnViewChange } from './snapOnViewChange'
 
@@ -61,6 +62,7 @@ export class TheoryDescription extends TokenDescription {
   transparency = true
 
   menuAlwaysVisible = true
+  help = TheoryHelp
 
   /**
    * A click on a Theory opens its help. It is taken (on display or on top of the draw pile) or returned under the draw

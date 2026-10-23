@@ -29,6 +29,7 @@ import publication13 from '../images/tokens/publication-13.webp'
 import publication14 from '../images/tokens/publication-14.webp'
 import publication15 from '../images/tokens/publication-15.webp'
 import publication16 from '../images/tokens/publication-16.webp'
+import { CompassHelp, DarwinTokenHelp, GuideHelp, PublicationHelp } from './help/TokenHelps'
 import { snapOnViewChange } from './snapOnViewChange'
 
 /**
@@ -36,6 +37,8 @@ import { snapOnViewChange } from './snapOnViewChange'
  * the image (2 mm on each side). The Guides are ovals: a JPG with no margin, the ellipse drawn by the CSS.
  */
 export class CompassDescription extends TokenDescription {
+  help = CompassHelp
+
   getItemExtraCss(item: MaterialItem) {
     return snapOnViewChange(item)
   }
@@ -47,6 +50,8 @@ export class CompassDescription extends TokenDescription {
 }
 
 export class GuideDescription extends TokenDescription {
+  help = GuideHelp
+
   getItemExtraCss(item: MaterialItem) {
     return snapOnViewChange(item)
   }
@@ -72,6 +77,8 @@ export class GuideDescription extends TokenDescription {
 }
 
 export class PublicationDescription extends TokenDescription {
+  help = PublicationHelp
+
   getItemExtraCss(item: MaterialItem) {
     return snapOnViewChange(item)
   }
@@ -100,6 +107,8 @@ export class PublicationDescription extends TokenDescription {
 }
 
 export class DarwinTokenDescription extends TokenDescription {
+  help = DarwinTokenHelp
+
   getItemExtraCss(item: MaterialItem) {
     return snapOnViewChange(item)
   }

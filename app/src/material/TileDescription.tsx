@@ -6,6 +6,7 @@ import { isCharacter, Tile } from '@gamepark/sur-les-traces-de-darwin/material/T
 import back from '../images/tiles/tile-back.jpg'
 import { tileImages } from './TileImages'
 import { hoveredItemMenuAboveCss } from './hoverMenuCss'
+import { TileHelp } from './help/TileHelp'
 import { TileSeal } from './TileSeal'
 import { snapOnViewChange } from './snapOnViewChange'
 import { css } from '@emotion/react'
@@ -24,6 +25,7 @@ export class TileDescription extends TokenDescription {
   images = tileImages
   backImage = back
   menuAlwaysVisible = true
+  help = TileHelp
 
   /** Probe moves the 3 facing tiles at once: it is played with its button on the Beagle, never by dragging a tile */
   canDrag(move: MaterialMove, context: ItemContext) {

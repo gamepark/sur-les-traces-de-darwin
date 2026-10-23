@@ -1,0 +1,84 @@
+import { MaterialHelpProps, usePlayerId, usePlayerName, useRules } from '@gamepark/react-game'
+import { Theory, TheoryDescriptions, TheoryScoring } from '@gamepark/sur-les-traces-de-darwin/material/Theory'
+import { LocationType } from '@gamepark/sur-les-traces-de-darwin/material/LocationType'
+import { PlayerColor } from '@gamepark/sur-les-traces-de-darwin/PlayerColor'
+import { ScoreHelper } from '@gamepark/sur-les-traces-de-darwin/rules/helpers/ScoreHelper'
+import { SurLesTracesDeDarwinRules } from '@gamepark/sur-les-traces-de-darwin/SurLesTracesDeDarwinRules'
+import { TFunction } from 'i18next'
+import { FC } from 'react'
+import { useTranslation } from 'react-i18next'
+import theoryBack from '../../images/theories/theory-back.webp'
+import { className, ecosystemName, theoryChapter, theoryTitle } from './labels'
+import { SheetIcon, SheetLine, SheetSection, SpecimenSheet } from './SpecimenSheet'
+
+const quarterNames = ['top left', 'top right', 'bottom left', 'bottom right']
+
+/** What a Theory counts at the end of the game, in words */
+const theoryRule = (t: TFunction, theory: Theory) => {
+  const { vp, scoring, animalClass, ecosystem, quarter } = TheoryDescriptions[theory]
+  switch (scoring) {
+    case TheoryScoring.AnimalClass:
+      return t('help.theory.class', { defaultValue: '{vp} VP per animal of the class {class} you studied, covered ones included.', vp, class: className(t, animalClass!) })
+    case TheoryScoring.Ecosystem:
+      return t('help.theory.ecosystem', { defaultValue: '{vp} VP per animal of {ecosystem} you studied, covered ones included.', vp, ecosystem: ecosystemName(t, ecosystem!) })
+    case TheoryScoring.Quarter:
+      return t(`help.theory.quarter.${quarter}`, {
+        defaultValue: `{vp} VP per animal you studied in the ${quarterNames[quarter! - 1]} quarter of your notebook, covered ones included.`,
+        vp
+      })
+    case TheoryScoring.Theory:
+      return t('help.theory.theories', { defaultValue: '{vp} VP per Theory you developed, this one included.', vp })
+    case TheoryScoring.GuideIcon:
+      return t('help.theory.guides', { defaultValue: '{vp} VP per Guide icon visible on your tiles (not per Guide token).', vp })
+    case TheoryScoring.Publication:
+      return t('help.theory.publications', { defaultValue: '{vp} VP per Publication you wrote.', vp })
+    case TheoryScoring.Emblematic:
+      return t('help.theory.emblematic', { defaultValue: '{vp} VP per visible emblematic animal.', vp })
+  }
+}
+
+export const TheoryHelp: FC<MaterialHelpProps> = ({ item }) => {
+  const { t } = useTranslation()
+  const rules = useRules<SurLesTracesDeDarwinRules>()!
+  const me = usePlayerId<PlayerColor>()
+  const theory = item.id as Theory | undefined
+  const owner = item.location?.type === LocationType.TheorySpace ? (item.location.player as PlayerColor) : undefined
+  const ownerName = usePlayerName(owner)
+  if (theory === undefined) {
+    return (
+      <SpecimenSheet title={t('help.theory-deck', 'The Theory draw pile')}>
+        <SheetSection title={t('help.theory-deck.when', 'When you develop a Theory')}>
+          <SheetLine icon={<SheetIcon src={theoryBack} />}>{t('help.theory-deck.take', 'You may take the Theory on top of this pile, without knowing it, rather than one on display.')}</SheetLine>
+        </SheetSection>
+      </SpecimenSheet>
+    )
+  }
+  const reader = owner ?? me
+  const value = reader !== undefined ? new ScoreHelper(rules.game, reader).getTheoryScore(theory) : undefined
+  const copies = TheoryDescriptions[theory].copies
+  return (
+    <SpecimenSheet
+      title={theoryTitle(t, theory)}
+      subtitle={`${theoryChapter(t, theory)} · ${t('help.theory.copies', { defaultValue: '{count, plural, one {single copy} other {# copies}}', count: copies })}`}
+      story={t('help.theory.story', 'Each Theory is a chapter of On the Origin of Species, which Darwin published in 1859.')}
+    >
+      <SheetSection title={t('help.at-the-end', 'At the end of the game')}>
+        <SheetLine
+          icon={<SheetIcon src={theoryBack} />}
+          now={
+            value !== undefined &&
+            (owner === undefined || owner === me
+              ? t('help.theory.now', { defaultValue: 'Now: {vp} VP for you.', vp: value })
+              : t('help.theory.now.other', { defaultValue: 'Now: {vp} VP for {player}.', vp: value, player: ownerName }))
+          }
+        >
+          {theoryRule(t, theory)}
+        </SheetLine>
+      </SheetSection>
+      <SheetSection title={t('help.theory.how', 'How to develop it')}>
+        <SheetLine>{t('help.theory.develop', 'Study an animal on a space of your notebook that already holds one: you take a Theory, on display or from the top of the draw pile. Charles Darwin gives one too.')}</SheetLine>
+        <SheetLine>{t('help.theory.max', 'You may own both copies of a Theory, but no more than 6 Theories: with a 7th, return one under the draw pile.')}</SheetLine>
+      </SheetSection>
+    </SpecimenSheet>
+  )
+}
