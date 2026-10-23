@@ -271,5 +271,11 @@
   "help.beagle.voyage": "Le voyage du Beagle",
   "help.beagle.facing": "Vous choisissez l’une des 3 tuiles face au Beagle, dans la ligne ou la colonne devant lui.",
   "help.beagle.moves": "Puis il avance en suivant les flèches d’autant de cases que la distance de la tuile prise (1, 2 ou 3).",
-  "help.beagle.guide": "Avec un guide, vous pouvez d’abord le faire Naviguer d’une case, ou Sonder les 3 tuiles face à lui."
+  "help.beagle.guide": "Avec un guide, vous pouvez d’abord le faire Naviguer d’une case, ou Sonder les 3 tuiles face à lui.",
+  "scoring.discoveries": "Découvertes",
+  "scoring.chart": "Carte",
+  "scoring.publications": "Publications",
+  "scoring.theories": "Théories (départagent)",
+  "scoring.darwin": "Jeton Darwin",
+  "scoring.total": "Points de victoire"
 }

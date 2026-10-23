@@ -8,6 +8,7 @@ import { gameAnimations } from './animations/GameAnimations'
 import { App } from './App'
 import { Locators } from './locators/Locators'
 import { Material } from './material/Material'
+import { DarwinScoring } from './scoring/DarwinScoring'
 import { theme } from './theme'
 
 createRoot(document.getElementById('root')!).render(
@@ -21,6 +22,7 @@ createRoot(document.getElementById('root')!).render(
       locators={Locators}
       animations={gameAnimations}
       theme={theme}
+      scoring={new DarwinScoring()}
     >
       <App />
     </GameProvider>
