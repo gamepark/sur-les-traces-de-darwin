@@ -1,0 +1,222 @@
+import { css } from '@emotion/react'
+import { faEye as faEyeOpen } from '@fortawesome/free-regular-svg-icons/faEye'
+import { faEye } from '@fortawesome/free-solid-svg-icons/faEye'
+import { faHourglassHalf } from '@fortawesome/free-solid-svg-icons/faHourglassHalf'
+import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
+import { Avatar, PlayMoveButton, PlayerTimer, useMaterialContext, usePlayerName, useRules } from '@gamepark/react-game'
+import { MaterialMoveBuilder } from '@gamepark/rules-api'
+import { PlayerColor } from '@gamepark/sur-les-traces-de-darwin/PlayerColor'
+import { NotebookHelper } from '@gamepark/sur-les-traces-de-darwin/rules/helpers/NotebookHelper'
+import { SurLesTracesDeDarwinRules } from '@gamepark/sur-les-traces-de-darwin/SurLesTracesDeDarwinRules'
+import { FC } from 'react'
+import { useTranslation } from 'react-i18next'
+import theory from '../images/theories/theory-back.webp'
+import compass from '../images/tokens/compass.webp'
+import guide from '../images/tokens/guide-1.jpg'
+import publication from '../images/tokens/publication-1.webp'
+import { BAND_HEIGHT, BOARD_HEIGHT, BOARD_WIDTH, getMainPlayer, getMe, getNotebookPlacement } from '../locators/TableLayout'
+import { TableAnchor } from '../table/TableAnchor'
+
+/** The leather of each notebook, measured on its cover: the band of a notebook is cut in it */
+const leather: Record<PlayerColor, string> = {
+  [PlayerColor.Blue]: '#004a76',
+  [PlayerColor.Green]: '#006a60',
+  [PlayerColor.Yellow]: '#a26d05',
+  [PlayerColor.Red]: '#89250b',
+  [PlayerColor.Purple]: '#57335b'
+}
+
+/**
+ * A band glued on the top edge of every notebook, in place of the player panels. It is anchored on the centre of the
+ * notebook and turned with it. The band of a notebook in the row is the button that shows that notebook large (a
+ * transient changeView, seen by no one else): an open eye on it says so, a full eye marks the notebook viewed instead
+ * of mine. Like the notebooks, the bands snap to their new place.
+ */
+export const NotebookBands: FC = () => {
+  const { t } = useTranslation()
+  const context = useMaterialContext()
+  const players = context.rules.players as PlayerColor[]
+  const main = getMainPlayer(context)
+  const me = getMe(context)
+  return (
+    <>
+      {players.map((player) => {
+        const { x, y, scale, rotation } = getNotebookPlacement(player, context)
+        const width = BOARD_WIDTH * scale
+        const above = (BOARD_HEIGHT * scale) / 2 + BAND_HEIGHT
+        const placement = {
+          left: `${-width / 2}em`,
+          top: `${-above}em`,
+          width: `${width}em`,
+          transform: `rotate(${rotation}deg)`,
+          transformOrigin: `${width / 2}em ${above}em`
+        }
+        return (
+          <TableAnchor key={player} position={{ x, y }}>
+            <div css={turnedCss} style={placement}>
+              {player === main ? (
+                <NotebookBand player={player} eye={player !== me ? 'viewed' : undefined} />
+              ) : (
+                <PlayMoveButton move={MaterialMoveBuilder.changeView(player)} transient css={bandButtonCss} title={t('band.view', 'Show this notebook large')}>
+                  <NotebookBand player={player} eye="view" />
+                </PlayMoveButton>
+              )}
+            </div>
+          </TableAnchor>
+        )
+      })}
+    </>
+  )
+}
+
+const turnedCss = css`
+  position: absolute;
+`
+
+/** The band itself is the button: none of the look of the framework buttons */
+const bandButtonCss = css`
+  display: block;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0.35em 0.35em 0 0;
+  background: none;
+  box-shadow: none;
+  font: inherit;
+  font-size: 1em;
+  height: auto;
+  line-height: normal;
+  color: inherit;
+  cursor: pointer;
+
+  &:hover > div,
+  &:focus-visible > div {
+    filter: brightness(1.15);
+  }
+`
+
+/** Avatar, name and timer of the naturalist, then the tokens of their notebook; the right end is left to the Darwin token */
+const NotebookBand: FC<{ player: PlayerColor; eye?: 'view' | 'viewed' }> = ({ player, eye }) => {
+  const { t } = useTranslation()
+  const rules = useRules<SurLesTracesDeDarwinRules>()!
+  const name = usePlayerName(player)
+  const notebook = new NotebookHelper(rules.game, player)
+  const active = rules.isTurnToPlay(player)
+  const darwin = notebook.hasDarwinToken
+  const counters = [
+    { image: guide, value: notebook.guides.length, round: true },
+    { image: compass, value: notebook.compassCount },
+    { image: publication, value: notebook.publications.length },
+    { image: theory, value: notebook.theories.length, wide: true }
+  ]
+  return (
+    <div css={[bandCss, active && activeCss, darwin && darwinRoomCss]} style={{ backgroundColor: leather[player] }}>
+      <Avatar playerId={player} css={avatarCss} />
+      <span css={nameCss}>{name}</span>
+      {eye && <FontAwesomeIcon icon={eye === 'viewed' ? faEye : faEyeOpen} css={eyeCss} />}
+      {active && <FontAwesomeIcon icon={faHourglassHalf} css={hourglassCss} title={t('band.active', 'Has to play')} />}
+      <PlayerTimer playerId={player} css={timerCss} />
+      <span css={countersCss}>
+        {counters.map(({ image, value, round, wide }) => (
+          <span key={image} css={counterCss}>
+            <img src={image} alt="" css={[iconCss, round && roundIconCss, wide && wideIconCss]} />
+            {value}
+          </span>
+        ))}
+      </span>
+    </div>
+  )
+}
+
+const bandCss = css`
+  width: 100%;
+  height: ${BAND_HEIGHT}em;
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  gap: 0.35em;
+  padding: 0 0.4em 0 0.2em;
+  border-radius: 0.35em 0.35em 0 0;
+  color: #f4ead6;
+  font-size: 1em;
+  white-space: nowrap;
+  overflow: hidden;
+  box-shadow: inset 0 -0.08em 0 rgba(0, 0, 0, 0.35);
+`
+
+/** The Darwin token straddles the right end of the band of its owner */
+const darwinRoomCss = css`
+  padding-right: 2.8em;
+`
+
+const activeCss = css`
+  box-shadow:
+    inset 0 0 0 0.1em #f4ead6,
+    inset 0 -0.08em 0 rgba(0, 0, 0, 0.35);
+`
+
+const avatarCss = css`
+  position: relative;
+  width: 1.3em;
+  height: 1.3em;
+  border-radius: 50%;
+  background: #f4ead6;
+  flex-shrink: 0;
+`
+
+const nameCss = css`
+  font-size: 0.7em;
+  flex-shrink: 1;
+  font-weight: bold;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  min-width: 0;
+`
+
+const eyeCss = css`
+  font-size: 0.65em;
+  flex-shrink: 0;
+  opacity: 0.9;
+`
+
+const hourglassCss = css`
+  font-size: 0.6em;
+  flex-shrink: 0;
+`
+
+const timerCss = css`
+  font-size: 0.6em;
+  opacity: 0.85;
+  flex-shrink: 0;
+`
+
+const countersCss = css`
+  margin-left: auto;
+  display: flex;
+  gap: 0.35em;
+  font-size: 0.62em;
+  font-weight: bold;
+  flex-shrink: 0;
+`
+
+const counterCss = css`
+  display: inline-flex;
+  align-items: center;
+  gap: 0.15em;
+`
+
+const iconCss = css`
+  height: 1.5em;
+  width: 1.3em;
+  object-fit: contain;
+`
+
+const roundIconCss = css`
+  border-radius: 50%;
+  object-fit: cover;
+`
+
+const wideIconCss = css`
+  width: 2em;
+`

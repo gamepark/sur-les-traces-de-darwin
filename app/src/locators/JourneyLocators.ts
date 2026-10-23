@@ -4,6 +4,7 @@ import {
   compassSupplyOnBoard,
   getBeagleSpaceCoordinates,
   guideSupplyOnBoard,
+  JOURNEY_ROTATION,
   journeyBoardCenter,
   journeyColumns,
   journeyRows,
@@ -11,20 +12,31 @@ import {
   publicationSupplyOnBoard,
   theoryDeckOnBoard,
   theoryDisplayOnBoard,
-  tileDeckCoordinates
+  TILE_DECK_ROTATION,
+  tileDeckCoordinates,
+  zoomOnHover
 } from './TableLayout'
 
+/** The Journey board lies a little askew on the desk: everything on it turns with it */
 export class JourneyBoardLocator extends Locator {
   coordinates = journeyBoardCenter
+  rotateZ = JOURNEY_ROTATION
 }
 
 export class TileDeckLocator extends DeckLocator {
   coordinates = tileDeckCoordinates
+  rotateZ = TILE_DECK_ROTATION
 }
 
 export class JourneySpaceLocator extends Locator {
+  rotateZ = JOURNEY_ROTATION
+
   getCoordinates(location: Location) {
     return onJourneyBoard({ x: journeyColumns[location.x!], y: journeyRows[location.y!] })
+  }
+
+  getHoverTransform() {
+    return zoomOnHover()
   }
 }
 
@@ -37,18 +49,26 @@ export class BeagleSpaceLocator extends Locator {
 
   getRotateZ(location: Location) {
     const side = Math.floor(location.x! / 3)
-    return side === 1 ? 90 : side === 3 ? -90 : 0
+    return (side === 1 ? 90 : side === 3 ? -90 : 0) + JOURNEY_ROTATION
   }
-
 }
 
+/** No offset between the cards of the pile: the top card lies exactly on the dashed space of the scroll */
 export class TheoryDeckLocator extends DeckLocator {
   coordinates = onJourneyBoard(theoryDeckOnBoard)
+  rotateZ = JOURNEY_ROTATION
+  gap = { x: 0, y: 0 }
 }
 
 export class TheoryDisplayLocator extends Locator {
+  rotateZ = JOURNEY_ROTATION
+
   getCoordinates(location: Location) {
     return onJourneyBoard(theoryDisplayOnBoard[location.x!])
+  }
+
+  getHoverTransform() {
+    return zoomOnHover()
   }
 }
 
@@ -59,6 +79,7 @@ export class GuideSupplyLocator extends PileLocator {
 
 export class PublicationSupplyLocator extends DeckLocator {
   coordinates = onJourneyBoard(publicationSupplyOnBoard)
+  rotateZ = JOURNEY_ROTATION
 }
 
 export class CompassSupplyLocator extends PileLocator {

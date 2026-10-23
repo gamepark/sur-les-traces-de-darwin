@@ -1,7 +1,8 @@
 {
   "identities": "Couleur",
   "identities.1": "Bleu",
-  "identities.2": "Rouge",
-  "identities.3": "Vert",
-  "identities.4": "Jaune"
+  "identities.2": "Vert",
+  "identities.3": "Jaune",
+  "identities.4": "Rouge",
+  "identities.5": "Violet"
 }

@@ -1,12 +1,18 @@
 {
   "Name": "Sur les traces de Darwin",
-  "header.study.me": "Étudiez un animal ou inspirez-vous d'un personnage face au Beagle (cliquez sur la tuile)",
+  "header.study.me": "Étudiez un animal ou inspirez-vous d'un personnage face au Beagle",
   "header.study": "{player} étudie un animal ou s'inspire d'un personnage",
-  "header.theory.me": "Développez une Théorie : prenez-en une exposée ou au sommet de la pioche",
+  "header.theory.me": "Développez une Théorie : prenez-en une exposée ou celle du sommet de la pioche",
   "header.theory": "{player} développe une Théorie",
   "header.return-theory.me": "Vous avez 7 Théories : remettez-en une sous la pioche",
   "header.return-theory": "{player} remet une Théorie sous la pioche",
   "header.voyage": "Voyage du Beagle",
   "button.sail": "Naviguer",
-  "button.probe": "Sonder"
+  "button.probe": "Sonder",
+  "button.study": "Étudier",
+  "button.inspire": "S'inspirer",
+  "button.take-theory": "Prendre",
+  "button.return-theory": "Rendre",
+  "band.view": "Voir ce carnet en grand",
+  "band.active": "Doit jouer"
 }

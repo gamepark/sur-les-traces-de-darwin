@@ -1,21 +1,62 @@
 import { MaterialContext } from '@gamepark/react-game'
+import { XYCoordinates } from '@gamepark/rules-api'
 import { PlayerColor } from '@gamepark/sur-les-traces-de-darwin/PlayerColor'
 
-/** Every position of the table, in em (1 em = 1 cm of the real game) */
-export const journeyBoardCenter = { x: -17.2, y: 0 }
-export const myNotebookCenter = { x: 20, y: 0 }
-export const tileDeckCoordinates = { x: -37.2, y: 0 }
+/**
+ * The naturalist's desk: the Journey board and my notebook laid a little askew on the sketch paper, the opponents'
+ * notebooks in a cascade along the bottom, like journals left on a desk. Every position is in em (1 em = 1 cm of the
+ * real game), from the top left corner of the desk.
+ */
+export const BOARD_WIDTH = 33.32
+export const BOARD_HEIGHT = 23.32
+const TILE = 4.47
+/** The band glued on the top edge of every notebook: avatar, name, timer, tokens of its naturalist */
+export const BAND_HEIGHT = 1.6
+
+export const JOURNEY_ROTATION = -1.5
+export const journeyBoardCenter = { x: BOARD_WIDTH / 2, y: 3 + BOARD_HEIGHT / 2 }
+
+const myNotebook = { x: BOARD_WIDTH + 0.5 + BOARD_WIDTH / 2, y: BAND_HEIGHT + 0.6 + BOARD_HEIGHT / 2, scale: 1, rotation: 1.2 }
+
+/** The opponents: a row from x 3 to 66, their notebooks overlapping a little at 5 players */
+const OPPONENTS_LEFT = 3
+const OPPONENTS_RIGHT = 66
+const OPPONENTS_TOP = 28.6
+const opponentRotations = [-3, 2, -2, 3]
+const getOpponentScale = (players: number) => (players >= 5 ? 0.47 : 0.5)
+
+export const tileDeckCoordinates = { x: -2.5 + TILE / 2, y: 28.5 + TILE / 2 }
+export const TILE_DECK_ROTATION = -8
+
+export const getTableBounds = (players: number) => ({
+  xMin: -3.5,
+  xMax: 2 * BOARD_WIDTH + 2.5,
+  yMin: -0.5,
+  yMax: OPPONENTS_TOP + 0.9 + BOARD_HEIGHT * getOpponentScale(players) + 0.8
+})
+
+/** A point given from the centre of a piece, on the desk once the piece is turned */
+export const rotateAround = (center: XYCoordinates, { x, y }: XYCoordinates, degrees: number) => {
+  const r = (degrees * Math.PI) / 180
+  return { x: center.x + x * Math.cos(r) - y * Math.sin(r), y: center.y + x * Math.sin(r) + y * Math.cos(r) }
+}
 
 /** Measured on the Journey board image, from its center */
 export const journeyColumns = [-4.34, 0.63, 5.6]
 export const journeyRows = [-3.5, 1.51, 6.49]
-export const theoryDeckOnBoard = { x: 13.16, y: -9.04 }
-export const theoryDisplayOnBoard = [-1.06, 2.93, 6.92].map((y) => ({ x: 13.16, y }))
+/**
+ * The Theory spaces of the scroll, measured on the board: the left of the banner on the left of the dashes (1341 px),
+ * its beige band on the beige band of the red tab printed at the right edge (from 532, 732 and 935 px). The draw pile,
+ * all red, on the top of its space (57 px).
+ */
+export const theoryDeckOnBoard = { x: 13.04, y: -9.02 }
+export const theoryDisplayOnBoard = [-1.02, 2.98, 7.04].map((y) => ({ x: 13.04, y }))
 export const guideSupplyOnBoard = { x: -11.87, y: -7.23 }
 export const publicationSupplyOnBoard = { x: -12.6, y: 0.76 }
 export const compassSupplyOnBoard = { x: -12.78, y: 7.29 }
 
-export const onJourneyBoard = ({ x, y }: { x: number; y: number }) => ({ x: journeyBoardCenter.x + x, y: journeyBoardCenter.y + y })
+/** On the Journey board, turned with it, and above its thickness so that the board does not catch the pointer */
+export const onJourneyBoard = (offset: XYCoordinates) => ({ ...rotateAround(journeyBoardCenter, offset, JOURNEY_ROTATION), z: 0.1 })
 
 /** The Beagle sails clockwise on the arrows printed around the grid: above, right, below then left of it */
 /** Above the tiles (z), clear of the grid */
@@ -36,21 +77,44 @@ export const getBeagleSpaceCoordinates = (space: number) => {
 /** From a Beagle space, the side away from the grid */
 export const getBeagleOutside = (space: number) => [{ x: 0, y: -1 }, { x: 1, y: 0 }, { x: 0, y: 1 }, { x: -1, y: 0 }][Math.floor(space / 3)]
 
-/** The opponents' notebooks, at half size: the first two under the Journey board, the next two under my notebook */
-export const OPPONENT_SCALE = 0.5
-const opponentsRow = 18.1
-const opponentSlots = [-27, -8, 11, 29.5]
-
-export const tableBounds = { xMin: -40.5, xMax: 40.5, yMin: -12.5, yMax: 24.6 }
-
-/** My notebook, or the first player's for a spectator */
-export const getMainPlayer = (context: MaterialContext): PlayerColor => (context.player as PlayerColor | undefined) ?? context.rules.players[0]
-
-export const getNotebookPlacement = (player: PlayerColor, context: MaterialContext) => {
-  const players = context.rules.players
-  const main = getMainPlayer(context)
-  if (player === main) return { ...myNotebookCenter, scale: 1 }
-  const index = (players.indexOf(player) - players.indexOf(main) + players.length) % players.length - 1
-  const x = players.length === 2 ? journeyBoardCenter.x : opponentSlots[index]
-  return { x, y: opponentsRow, scale: OPPONENT_SCALE }
+/** CSS position of a widget laid on the table at these table coordinates */
+export const tablePosition = ({ x, y }: XYCoordinates, players: number) => {
+  const { xMin, yMin } = getTableBounds(players)
+  return { left: `${x - xMin}em`, top: `${y - yMin}em` }
 }
+
+/** Me, or the first player for a spectator */
+export const getMe = (context: MaterialContext): PlayerColor => (context.player as PlayerColor | undefined) ?? context.rules.players[0]
+
+/**
+ * The naturalist whose notebook is shown large: the one chosen by clicking a band (a transient changeView, seen by no
+ * one else), me by default
+ */
+export const getMainPlayer = (context: MaterialContext): PlayerColor => {
+  const view = context.rules.game.view as PlayerColor | undefined
+  return view !== undefined && context.rules.players.includes(view) ? view : getMe(context)
+}
+
+/**
+ * Centre, scale and rotation of a notebook: the viewed one at full size, the others in a row in the seating order from
+ * me, so that a notebook keeps its place in the row when another one is viewed
+ */
+export const getNotebookPlacement = (player: PlayerColor, context: MaterialContext) =>
+  getNotebookPlacementIn(context.rules.players, getMe(context), getMainPlayer(context), player)
+
+export const getNotebookPlacementIn = (players: PlayerColor[], me: PlayerColor, main: PlayerColor, player: PlayerColor) => {
+  if (player === main) return myNotebook
+  const fromMe = players.map((_, i) => players[(players.indexOf(me) + i) % players.length])
+  const index = fromMe.filter((other) => other !== main).indexOf(player)
+  const opponents = players.length - 1
+  const scale = getOpponentScale(players.length)
+  const width = BOARD_WIDTH * scale
+  const room = OPPONENTS_RIGHT - OPPONENTS_LEFT
+  const step = opponents > 1 ? Math.min(width + 1.5, (room - width) / (opponents - 1)) : 0
+  const left = OPPONENTS_LEFT + (room - width - step * (opponents - 1)) / 2 + index * step
+  const top = OPPONENTS_TOP + (index % 2) * 0.9
+  return { x: left + width / 2, y: top + (BOARD_HEIGHT * scale) / 2, scale, rotation: opponentRotations[index] }
+}
+
+/** Tiles and Theories grow on hover to be read; the opponents' ones, drawn smaller, grow as much more */
+export const zoomOnHover = (scale = 2) => ['translateZ(10em)', `scale(${scale})`]

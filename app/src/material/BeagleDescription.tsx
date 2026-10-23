@@ -5,12 +5,12 @@ import { MaterialType } from '@gamepark/sur-les-traces-de-darwin/material/Materi
 import { Trans } from 'react-i18next'
 import { getBeagleOutside, getBeagleSpaceCoordinates } from '../locators/TableLayout'
 import beagle from '../images/tokens/beagle.webp'
-import guide from '../images/tokens/guide-1.webp'
+import guide from '../images/tokens/guide-1.jpg'
 
-/** The Beagle figure (42 mm, shadow included) shown at 80 %, to sail between the grid and the Theories */
+/** The Beagle figure (42 mm, its wood shadow baked in the image) shown at 80 %, to sail between the grid and the Theories */
 export class BeagleDescription extends TokenDescription {
-  width = 3.75
-  height = 2.79
+  width = 3.62
+  height = 2.75
   image = beagle
   transparency = true
   menuAlwaysVisible = true

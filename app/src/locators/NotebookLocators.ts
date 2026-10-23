@@ -1,13 +1,17 @@
 import { ItemContext, ListLocator, DropAreaDescription, Locator, MaterialContext } from '@gamepark/react-game'
 import { Location, MaterialItem } from '@gamepark/rules-api'
 import { MaterialType } from '@gamepark/sur-les-traces-de-darwin/material/MaterialType'
-import { getNotebookPlacement } from './TableLayout'
+import { BAND_HEIGHT, BOARD_HEIGHT, BOARD_WIDTH, getNotebookPlacement, rotateAround, zoomOnHover } from './TableLayout'
 
-/** My notebook in full size, the opponents' ones at half size: the scale also applies to the items on them */
+/** My notebook at full size, the opponents' ones smaller, each a little askew: the items on them follow */
 export class NotebookLocator extends Locator {
   getCoordinates(location: Location, context: MaterialContext) {
     const { x, y } = getNotebookPlacement(location.player!, context)
     return { x, y }
+  }
+
+  getRotateZ(location: Location, context: MaterialContext) {
+    return getNotebookPlacement(location.player!, context).rotation
   }
 
   placeItem(item: MaterialItem, context: ItemContext) {
@@ -25,15 +29,25 @@ abstract class OnNotebookLocator extends ListLocator {
   getParentItem(location: Location, context: MaterialContext) {
     return context.material[MaterialType.Notebook]?.getStaticItems(context).find((item) => item.location.player === location.player)
   }
+
+  /** Tiles and Theories grow on hover; on a smaller notebook, as much more */
+  getHoverTransform(item: MaterialItem, context: ItemContext) {
+    if (context.type !== MaterialType.Tile && context.type !== MaterialType.Theory) return []
+    return zoomOnHover(2 / getNotebookPlacement(item.location.player!, context).scale)
+  }
 }
 
 /** The printed space of a tile, where a dragged tile can be dropped */
 const tileSpace = new DropAreaDescription({ width: 4.5, height: 4.5, borderRadius: 0.4 })
 
-const animalColumns = [26.41, 42.14, 57.98, 73.77]
-const animalRows = [12.09, 33.92, 55.75, 77.62]
+/** Each animal studied on a space is laid a little further on the pile */
+const STACK_SHIFT = 0.15
 
-/** Columns America, Africa, Asia, Oceania; rows Bird, Mammal, Reptile, Arthropod; a studied animal stacks on the previous ones */
+/** Centres of the 16 coloured frames, measured on the notebook (outer edges of the frames) */
+const animalColumns = [26.26, 42.11, 57.95, 73.8]
+const animalRows = [12.14, 33.92, 55.79, 77.57]
+
+/** Columns America, Africa, Asia, Oceania; rows Bird, Mammal, Reptile, Arthropod; a studied animal is piled on the previous ones (rulebook p. 10) */
 export class AnimalSpaceLocator extends OnNotebookLocator {
   locationDescription = tileSpace
 
@@ -43,7 +57,7 @@ export class AnimalSpaceLocator extends OnNotebookLocator {
 
   getItemCoordinates(item: MaterialItem) {
     const z = item.location.z ?? 0
-    return { x: z * 0.15, y: z * 0.15, z: z * 0.05 }
+    return { x: z * STACK_SHIFT, y: z * STACK_SHIFT, z: z * 0.05 }
   }
 }
 
@@ -53,10 +67,13 @@ export class CharacterSpaceLocator extends OnNotebookLocator {
   gap = { y: 4.97 }
 }
 
-/** The Theories along the red tabs, past the right edge of the notebook */
+/**
+ * The Theories on the 6 red tabs printed at the right edge of the notebook, measured on the notebook: the beige band of
+ * the banner on the beige band of its tab (from 91 px, every 171.4 px), its faded end on the tab
+ */
 export class TheorySpaceLocator extends OnNotebookLocator {
-  positionOnParent = { x: 101, y: 7.5 }
-  gap = { y: 3.6 }
+  positionOnParent = { x: 90.45, y: 7.804 }
+  gap = { y: 3.428 }
 }
 
 export class PublicationSpaceLocator extends OnNotebookLocator {
@@ -74,7 +91,19 @@ export class SurveySpaceLocator extends OnNotebookLocator {
   gap = { x: 1.95 }
 }
 
-/** The Darwin token stands by the top left corner of the notebook of the naturalist who controls it */
-export class DarwinTokenSpaceLocator extends OnNotebookLocator {
-  positionOnParent = { x: -6.5, y: 10 }
+/** The printed Darwin token is 4.2 cm wide: on the band of its owner it is reduced, standing out of the band */
+const DARWIN_ON_BAND_SCALE = 0.6
+const DARWIN_TOKEN_WIDTH = 4.24
+
+/** The Darwin token straddles the right end of the band of the naturalist who controls it, above the band (laid 10 em up), standing straight */
+export class DarwinTokenSpaceLocator extends Locator {
+  getCoordinates(location: Location, context: MaterialContext) {
+    const { x, y, scale, rotation } = getNotebookPlacement(location.player!, context)
+    const onBand = { x: (BOARD_WIDTH * scale) / 2 - (DARWIN_TOKEN_WIDTH * DARWIN_ON_BAND_SCALE) / 2 - 0.15, y: -(BOARD_HEIGHT * scale) / 2 - BAND_HEIGHT / 2 }
+    return { ...rotateAround({ x, y }, onBand, rotation), z: 11 }
+  }
+
+  placeItem(item: MaterialItem, context: ItemContext) {
+    return [...super.placeItem(item, context), `scale(${DARWIN_ON_BAND_SCALE})`]
+  }
 }
