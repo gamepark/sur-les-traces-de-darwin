@@ -150,10 +150,12 @@ const darwinRoomCss = css`
   padding-right: 2.8em;
 `
 
+/** Whose turn it is: a steady golden halo around the band */
 const activeCss = css`
+  overflow: visible;
   box-shadow:
-    inset 0 0 0 0.1em #f4ead6,
-    inset 0 -0.08em 0 rgba(0, 0, 0, 0.35);
+    0 0 0 0.1em #ffd66b,
+    0 0 0.7em 0.2em rgba(255, 200, 70, 0.85);
 `
 
 const avatarCss = css`
@@ -181,7 +183,8 @@ const eyeCss = css`
 `
 
 const hourglassCss = css`
-  font-size: 0.6em;
+  font-size: 0.85em;
+  color: #ffd66b;
   flex-shrink: 0;
 `
 

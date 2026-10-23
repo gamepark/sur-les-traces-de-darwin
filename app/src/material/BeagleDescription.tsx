@@ -1,11 +1,12 @@
 import { css } from '@emotion/react'
-import { ItemContext, ItemMenuButton, TokenDescription } from '@gamepark/react-game'
+import { ItemContext, TokenDescription } from '@gamepark/react-game'
 import { isMoveItemType, isMoveItemTypeAtOnce, MaterialItem, MaterialMove } from '@gamepark/rules-api'
 import { MaterialType } from '@gamepark/sur-les-traces-de-darwin/material/MaterialType'
 import { Trans } from 'react-i18next'
 import { getBeagleOutside, getBeagleSpaceCoordinates } from '../locators/TableLayout'
 import beagle from '../images/tokens/beagle.webp'
 import guide from '../images/tokens/guide-1.jpg'
+import { SealButton } from './SealButton'
 
 /** The Beagle figure (42 mm, its wood shadow baked in the image) shown at 80 %, to sail between the grid and the Theories */
 export class BeagleDescription extends TokenDescription {
@@ -38,15 +39,15 @@ export class BeagleDescription extends TokenDescription {
         {sails.map((move) => {
           const to = getBeagleSpaceCoordinates(move.location.x!)
           return (
-            <ItemMenuButton key={move.location.x} move={move} x={to.x - from.x} y={to.y - from.y} label={<Trans i18nKey="button.sail" defaults="Sail" />} labelPosition={to.x < from.x ? 'left' : 'right'}>
+            <SealButton key={move.location.x} move={move} x={to.x - from.x} y={to.y - from.y} label={<Trans i18nKey="button.sail" defaults="Sail" />} labelPosition={to.x < from.x ? 'left' : 'right'}>
               <img src={guide} css={guideIcon} alt="" />
-            </ItemMenuButton>
+            </SealButton>
           )
         })}
         {probe && (
-          <ItemMenuButton move={probe} x={outside.x * 3.2} y={outside.y * 2.6} labelPosition={outside.x < 0 ? 'left' : 'right'} label={<Trans i18nKey="button.probe" defaults="Probe" />}>
+          <SealButton move={probe} x={outside.x * 3.2} y={outside.y * 2.6} labelPosition={outside.x < 0 ? 'left' : 'right'} label={<Trans i18nKey="button.probe" defaults="Probe" />}>
             <img src={guide} css={guideIcon} alt="" />
-          </ItemMenuButton>
+          </SealButton>
         )}
       </>
     )
@@ -60,8 +61,11 @@ const mirrored = css`
   }
 `
 
+/** The Guide portrait is an oval printed on a JPG: the ellipse is drawn by the CSS */
 const guideIcon = css`
-  height: 1.6em;
+  height: 1.05em;
+  border-radius: 50%;
+  box-shadow: 0 0 0 0.06em #f3c9a0;
 `
 
 export const beagleDescription = new BeagleDescription()

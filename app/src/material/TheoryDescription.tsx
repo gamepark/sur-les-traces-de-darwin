@@ -1,7 +1,7 @@
 import { faArrowDown } from '@fortawesome/free-solid-svg-icons/faArrowDown'
 import { faBookOpen } from '@fortawesome/free-solid-svg-icons/faBookOpen'
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
-import { ItemContext, ItemMenuButton, TokenDescription } from '@gamepark/react-game'
+import { ItemContext, TokenDescription } from '@gamepark/react-game'
 import { isMoveItemType, MaterialItem, MaterialMove } from '@gamepark/rules-api'
 import { LocationType } from '@gamepark/sur-les-traces-de-darwin/material/LocationType'
 import { MaterialType } from '@gamepark/sur-les-traces-de-darwin/material/MaterialType'
@@ -24,6 +24,8 @@ import chapter14 from '../images/theories/chapter-14.webp'
 import chapter15 from '../images/theories/chapter-15.webp'
 import chapter16 from '../images/theories/chapter-16.webp'
 import back from '../images/theories/theory-back.webp'
+import { hoveredItemMenuAboveCss } from './hoverMenuCss'
+import { SealButton } from './SealButton'
 import { snapOnViewChange } from './snapOnViewChange'
 
 /**
@@ -32,7 +34,7 @@ import { snapOnViewChange } from './snapOnViewChange'
  */
 export class TheoryDescription extends TokenDescription {
   getItemExtraCss(item: MaterialItem) {
-    return snapOnViewChange(item)
+    return [snapOnViewChange(item), hoveredItemMenuAboveCss]
   }
 
   width = 6.16
@@ -69,7 +71,7 @@ export class TheoryDescription extends TokenDescription {
     if (!move) return
     const returned = move.location.type === LocationType.TheoryDeck
     return (
-      <ItemMenuButton
+      <SealButton
         move={move}
         x={-2.4}
         y={0}
@@ -77,7 +79,7 @@ export class TheoryDescription extends TokenDescription {
         label={returned ? <Trans i18nKey="button.return-theory" defaults="Return" /> : <Trans i18nKey="button.take-theory" defaults="Take" />}
       >
         <FontAwesomeIcon icon={returned ? faArrowDown : faBookOpen} />
-      </ItemMenuButton>
+      </SealButton>
     )
   }
 }

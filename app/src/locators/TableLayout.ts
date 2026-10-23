@@ -117,4 +117,4 @@ export const getNotebookPlacementIn = (players: PlayerColor[], me: PlayerColor, 
 }
 
 /** Tiles and Theories grow on hover to be read; the opponents' ones, drawn smaller, grow as much more */
-export const zoomOnHover = (scale = 2) => ['translateZ(10em)', `scale(${scale})`]
+export const zoomOnHover = (scale = 2) => ['translateZ(20em)', `scale(${scale})`]

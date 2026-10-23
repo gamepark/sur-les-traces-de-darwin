@@ -1,5 +1,6 @@
 import { css } from '@emotion/react'
-import { BoardDescription, MaterialContext } from '@gamepark/react-game'
+import { BoardDescription, ItemContext, MaterialContext } from '@gamepark/react-game'
+import { MaterialItem } from '@gamepark/rules-api'
 import { LocationType } from '@gamepark/sur-les-traces-de-darwin/material/LocationType'
 import { PlayerColor } from '@gamepark/sur-les-traces-de-darwin/PlayerColor'
 import journey from '../images/boards/journey.jpg'
@@ -39,6 +40,11 @@ export class NotebookDescription extends BoardDescription<PlayerColor> {
     return onDeskCss
   }
 
+  /** Whose turn it is: the notebook of the active naturalist glows, like its band */
+  getItemExtraCss(item: MaterialItem, context: ItemContext) {
+    return item.location.player !== undefined && context.rules.isTurnToPlay(item.location.player) ? activeNotebookCss : undefined
+  }
+
   getStaticItems(context: MaterialContext) {
     return context.rules.players.map((player) => ({ id: player, location: { type: LocationType.Notebook, player } }))
   }
@@ -49,6 +55,15 @@ const onDeskCss = css`
   box-shadow:
     0 0.3em 1em rgba(60, 38, 10, 0.4),
     0 0.05em 0.2em rgba(60, 38, 10, 0.45);
+`
+
+const activeNotebookCss = css`
+  && > * > *:first-of-type {
+    box-shadow:
+      0 0 0 0.12em #ffd66b,
+      0 0 1.2em 0.4em rgba(255, 200, 70, 0.75),
+      0 0.3em 1em rgba(60, 38, 10, 0.4);
+  }
 `
 
 export const journeyBoardDescription = new JourneyBoardDescription()

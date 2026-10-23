@@ -1,19 +1,21 @@
-import { faBookOpen } from '@fortawesome/free-solid-svg-icons/faBookOpen'
-import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
-import { ItemContext, ItemMenuButton, TokenDescription } from '@gamepark/react-game'
+import { ItemContext, TokenDescription } from '@gamepark/react-game'
 import { isMoveItemsAtOnce, isMoveItemType, MaterialItem, MaterialMove } from '@gamepark/rules-api'
 import { LocationType } from '@gamepark/sur-les-traces-de-darwin/material/LocationType'
 import { MaterialType } from '@gamepark/sur-les-traces-de-darwin/material/MaterialType'
 import { isCharacter, Tile } from '@gamepark/sur-les-traces-de-darwin/material/Tile'
-import { Trans } from 'react-i18next'
 import back from '../images/tiles/tile-back.jpg'
 import { tileImages } from './TileImages'
+import { hoveredItemMenuAboveCss } from './hoverMenuCss'
+import { TileSeal } from './TileSeal'
 import { snapOnViewChange } from './snapOnViewChange'
+import { css } from '@emotion/react'
+import { RuleId } from '@gamepark/sur-les-traces-de-darwin/rules/RuleId'
+import { JourneyHelper } from '@gamepark/sur-les-traces-de-darwin/rules/helpers/JourneyHelper'
 
 /** 45 mm tiles at 100 px per cm, cut 0.2 mm inside the cut line, rounded corners */
 export class TileDescription extends TokenDescription {
-  getItemExtraCss(item: MaterialItem) {
-    return snapOnViewChange(item)
+  getItemExtraCss(item: MaterialItem, context: ItemContext) {
+    return [snapOnViewChange(item), isOutOfReach(item, context) && outOfReachCss, hoveredItemMenuAboveCss]
   }
 
   width = 4.47
@@ -34,23 +36,37 @@ export class TileDescription extends TokenDescription {
       (move) => isMoveItemType(MaterialType.Tile)(move) && move.itemIndex === context.index && move.location.type !== LocationType.TileDeck
     )
     if (!move) return
-    return (
-      <ItemMenuButton
-        move={move}
-        x={0}
-        y={2.6}
-        label={
-          isCharacter(item.id as Tile) ? (
-            <Trans i18nKey="button.inspire" defaults="Take inspiration" />
-          ) : (
-            <Trans i18nKey="button.study" defaults="Study" />
-          )
-        }
-      >
-        <FontAwesomeIcon icon={faBookOpen} />
-      </ItemMenuButton>
-    )
+    // The seal alone, on the bottom centre of the tile: the corners carry the bonus and the crown, the bottom centre is
+    // almost always empty (grass, branch, water). The action is told by the icon and the tooltip
+    return <TileSeal move={move} character={isCharacter(item.id as Tile)} />
   }
 }
+
+/**
+ * While I choose a tile, the tiles of the Journey board that do not face the Beagle are veiled, so that the 3 I can take
+ * stand out (a veil on the face, not a filter: a filter would flatten the 3D)
+ */
+const isOutOfReach = (item: MaterialItem, context: ItemContext) => {
+  if (item.location.type !== LocationType.JourneySpace) return false
+  const rule = context.rules.game.rule
+  if (rule?.id !== RuleId.Study || context.player === undefined || rule.player !== context.player) return false
+  return !new JourneyHelper(context.rules.game).facingSpaces.some((space) => space.x === item.location.x && space.y === item.location.y)
+}
+
+const outOfReachCss = css`
+  > * > *:first-of-type::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background: rgba(40, 28, 12, 0.28);
+    transition: opacity 0.15s;
+  }
+
+  /* The veil lifts on hover, to read the tile (the hover is read on the parent: the framework cuts the pointer events of the item) */
+  *:hover > & > * > *:first-of-type::before {
+    opacity: 0;
+  }
+`
 
 export const tileDescription = new TileDescription()
