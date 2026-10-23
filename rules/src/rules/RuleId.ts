@@ -1,3 +1,6 @@
 export enum RuleId {
-  TheFirstStep = 1
+  Study = 1,
+  DevelopTheory,
+  ReturnTheory,
+  Voyage
 }

@@ -1,1 +1,11 @@
-export enum MaterialType {}
+export enum MaterialType {
+  JourneyBoard = 1,
+  Notebook,
+  Tile,
+  Theory,
+  Beagle,
+  Guide,
+  Compass,
+  Publication,
+  DarwinToken
+}

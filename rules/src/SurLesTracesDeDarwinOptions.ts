@@ -33,6 +33,6 @@ export type SurLesTracesDeDarwinOptions = {
  */
 export const SurLesTracesDeDarwinOptionsSpecV2: OptionsSpecV2 = {
   specVersion: 2,
-  players: { min: 2, max: 4 },
+  players: { min: 2, max: 5 },
   identities: { values: getEnumValues(PlayerColor) }
 }

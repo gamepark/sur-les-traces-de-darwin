@@ -1,0 +1,108 @@
+import { isMoveItem, isMoveItemsAtOnce, isMoveItemType } from '@gamepark/rules-api'
+import { describe, expect, it } from 'vitest'
+import { LocationType } from '../material/LocationType'
+import { MaterialType } from '../material/MaterialType'
+import { Tile } from '../material/Tile'
+import { PlayerColor } from '../PlayerColor'
+import { getFacingSpaces } from '../rules/helpers/JourneyHelper'
+import { NotebookHelper } from '../rules/helpers/NotebookHelper'
+import { RuleId } from '../rules/RuleId'
+import { SurLesTracesDeDarwinRules } from '../SurLesTracesDeDarwinRules'
+import { newGame, playMove, playRandomGame } from './utils'
+
+describe('Journey board', () => {
+  it('the Beagle faces a column from above and below, a row from the sides, the nearest tile first', () => {
+    expect(getFacingSpaces(1)).toEqual([{ x: 1, y: 0 }, { x: 1, y: 1 }, { x: 1, y: 2 }])
+    expect(getFacingSpaces(3)).toEqual([{ x: 2, y: 0 }, { x: 1, y: 0 }, { x: 0, y: 0 }])
+    expect(getFacingSpaces(6)).toEqual([{ x: 2, y: 2 }, { x: 2, y: 1 }, { x: 2, y: 0 }])
+    expect(getFacingSpaces(11)).toEqual([{ x: 0, y: 0 }, { x: 1, y: 0 }, { x: 2, y: 0 }])
+  })
+})
+
+describe('Setup', () => {
+  it.each([2, 3, 4, 5])('%i players', (players) => {
+    const rules = new SurLesTracesDeDarwinRules(newGame(players))
+    expect(rules.material(MaterialType.Tile).location(LocationType.TileDeck)).toHaveLength(12 * players)
+    expect(rules.material(MaterialType.Tile).location(LocationType.JourneySpace)).toHaveLength(9)
+    expect(rules.material(MaterialType.Theory).location(LocationType.TheoryDisplay)).toHaveLength(3)
+    expect(rules.material(MaterialType.Theory).location(LocationType.TheorySpace)).toHaveLength(players)
+    expect(rules.material(MaterialType.Guide).location(LocationType.GuideSpace)).toHaveLength(players)
+    expect(rules.material(MaterialType.DarwinToken).getItem()!.location.player).toBe(PlayerColor.Blue)
+    expect(rules.game.rule).toMatchObject({ id: RuleId.Study, player: PlayerColor.Blue })
+  })
+})
+
+describe('Study', () => {
+  it('offers the 3 facing tiles, Sail both ways and Probe', () => {
+    const rules = new SurLesTracesDeDarwinRules(newGame(2))
+    const moves = rules.getLegalMoves(PlayerColor.Blue)
+    expect(moves.filter(isMoveItemType(MaterialType.Tile))).toHaveLength(3)
+    expect(moves.filter(isMoveItemType(MaterialType.Beagle))).toHaveLength(2)
+    expect(moves.filter(isMoveItemsAtOnce)).toHaveLength(1)
+  })
+
+  it('the Beagle moves as far as the tile taken, a new tile fills the space, and the turn passes', () => {
+    const rules = new SurLesTracesDeDarwinRules(newGame(2))
+    const farthest = rules
+      .getLegalMoves(PlayerColor.Blue)
+      .filter(isMoveItemType(MaterialType.Tile))
+      .find((move) => rules.material(MaterialType.Tile).getItem(move.itemIndex).location.y === 2)!
+    playMove(rules, farthest)
+    if (rules.game.rule?.id === RuleId.DevelopTheory) playMove(rules, rules.getLegalMoves(PlayerColor.Blue)[0])
+    expect(rules.material(MaterialType.Beagle).getItem()!.location.x).toBe(4)
+    expect(rules.material(MaterialType.Tile).location(LocationType.JourneySpace)).toHaveLength(9)
+    expect(rules.game.rule).toMatchObject({ id: RuleId.Study, player: PlayerColor.Green })
+  })
+
+  it('a Guide is used for Sail, then no other guide action this turn', () => {
+    const rules = new SurLesTracesDeDarwinRules(newGame(2))
+    playMove(rules, rules.getLegalMoves(PlayerColor.Blue).filter(isMoveItemType(MaterialType.Beagle))[0])
+    expect(new NotebookHelper(rules.game, PlayerColor.Blue).guides).toHaveLength(0)
+    const moves = rules.getLegalMoves(PlayerColor.Blue)
+    expect(moves.every(isMoveItemType(MaterialType.Tile))).toBe(true)
+  })
+
+  it('Probe puts the 3 facing tiles at the bottom of the draw pile and reveals 3 new ones', () => {
+    const rules = new SurLesTracesDeDarwinRules(newGame(2))
+    const facing = rules.material(MaterialType.Tile).location(LocationType.JourneySpace).location((l) => l.x === 1).getItems<Tile>().map((item) => item.id)
+    playMove(rules, rules.getLegalMoves(PlayerColor.Blue).find(isMoveItemsAtOnce)!)
+    const deck = rules.material(MaterialType.Tile).location(LocationType.TileDeck)
+    expect(deck).toHaveLength(24)
+    expect(deck.location((l) => l.x! < 3).getItems().map((item) => item.id).sort()).toEqual(facing.sort())
+    expect(rules.material(MaterialType.Tile).location(LocationType.JourneySpace)).toHaveLength(9)
+  })
+})
+
+describe('Random games', () => {
+  it.each([2, 3, 4, 5])('%i players: every naturalist places exactly 12 tiles', (players) => {
+    for (let i = 0; i < 20; i++) {
+      const rules = playRandomGame(players)
+      for (const player of rules.players) {
+        expect(rules.material(MaterialType.Tile).player(player)).toHaveLength(12)
+        const notebook = new NotebookHelper(rules.game, player)
+        expect(notebook.guides.length).toBeLessThanOrEqual(2)
+        expect(notebook.compassCount).toBeLessThanOrEqual(5)
+        expect(notebook.theories.length).toBeLessThanOrEqual(6)
+        expect(notebook.characters.length).toBeLessThanOrEqual(3)
+        expect(rules.getScore(player)).toBeGreaterThan(0)
+      }
+      expect(rules.material(MaterialType.Tile).location(LocationType.TileDeck)).toHaveLength(0)
+    }
+  })
+
+  it('a stacked animal develops a Theory and completing a row writes a Publication', () => {
+    let developed = false
+    let published = false
+    for (let i = 0; i < 20; i++) {
+      const rules = playRandomGame(3, (moves) => moves.find((move) => isMoveItem(move) && move.itemType === MaterialType.Tile) ?? moves[0])
+      for (const player of rules.players) {
+        const notebook = new NotebookHelper(rules.game, player)
+        if (notebook.theories.length > 1) developed = true
+        if (notebook.publications.length > 0) published = true
+      }
+    }
+    expect(developed).toBe(true)
+    expect(published).toBe(true)
+  })
+})
+

@@ -1,6 +1,8 @@
+/** The colours of the 5 Naturalist's notebooks */
 export enum PlayerColor {
   Blue = 1,
-  Red,
   Green,
-  Yellow
+  Yellow,
+  Red,
+  Purple
 }

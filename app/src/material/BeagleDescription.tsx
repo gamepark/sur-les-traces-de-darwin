@@ -1,0 +1,67 @@
+import { css } from '@emotion/react'
+import { ItemContext, ItemMenuButton, TokenDescription } from '@gamepark/react-game'
+import { isMoveItemType, isMoveItemTypeAtOnce, MaterialItem, MaterialMove } from '@gamepark/rules-api'
+import { MaterialType } from '@gamepark/sur-les-traces-de-darwin/material/MaterialType'
+import { Trans } from 'react-i18next'
+import { getBeagleOutside, getBeagleSpaceCoordinates } from '../locators/TableLayout'
+import beagle from '../images/tokens/beagle.webp'
+import guide from '../images/tokens/guide-1.webp'
+
+/** The Beagle figure (42 mm, shadow included) shown at 80 %, to sail between the grid and the Theories */
+export class BeagleDescription extends TokenDescription {
+  width = 3.75
+  height = 2.79
+  image = beagle
+  transparency = true
+  menuAlwaysVisible = true
+
+  /** The buttons show what the Beagle can do: the white highlight of playable items would veil the cut-out figure */
+  highlight() {
+    return false
+  }
+
+  /** Below the grid, the Beagle sails back to the left: only the figure is mirrored, not its buttons */
+  getItemExtraCss(item: MaterialItem) {
+    return Math.floor(item.location.x! / 3) === 2 ? mirrored : undefined
+  }
+
+  /** Use a Guide (rulebook p. 9): Sail one space back or forward (a button on each space), or Probe the 3 facing tiles */
+  getItemMenu(item: MaterialItem, _context: ItemContext, legalMoves: MaterialMove[]) {
+    const sails = legalMoves.filter(isMoveItemType(MaterialType.Beagle))
+    const probe = legalMoves.find(isMoveItemTypeAtOnce(MaterialType.Tile))
+    if (!sails.length && !probe) return null
+    const space = item.location.x!
+    const from = getBeagleSpaceCoordinates(space)
+    const outside = getBeagleOutside(space)
+    return (
+      <>
+        {sails.map((move) => {
+          const to = getBeagleSpaceCoordinates(move.location.x!)
+          return (
+            <ItemMenuButton key={move.location.x} move={move} x={to.x - from.x} y={to.y - from.y} label={<Trans i18nKey="button.sail" defaults="Sail" />} labelPosition={to.x < from.x ? 'left' : 'right'}>
+              <img src={guide} css={guideIcon} alt="" />
+            </ItemMenuButton>
+          )
+        })}
+        {probe && (
+          <ItemMenuButton move={probe} x={outside.x * 3.2} y={outside.y * 2.6} labelPosition={outside.x < 0 ? 'left' : 'right'} label={<Trans i18nKey="button.probe" defaults="Probe" />}>
+            <img src={guide} css={guideIcon} alt="" />
+          </ItemMenuButton>
+        )}
+      </>
+    )
+  }
+}
+
+const mirrored = css`
+  > * > * {
+    scale: -1 1;
+    backface-visibility: visible;
+  }
+`
+
+const guideIcon = css`
+  height: 1.6em;
+`
+
+export const beagleDescription = new BeagleDescription()
