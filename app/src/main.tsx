@@ -1,0 +1,26 @@
+import { SurLesTracesDeDarwinOptionsSpecV2 } from '@gamepark/sur-les-traces-de-darwin/SurLesTracesDeDarwinOptions'
+import { SurLesTracesDeDarwinRules } from '@gamepark/sur-les-traces-de-darwin/SurLesTracesDeDarwinRules'
+import { SurLesTracesDeDarwinSetup } from '@gamepark/sur-les-traces-de-darwin/SurLesTracesDeDarwinSetup'
+import { GameProvider } from '@gamepark/react-game'
+import { StrictMode } from 'react'
+import { createRoot } from 'react-dom/client'
+import { gameAnimations } from './animations/GameAnimations'
+import { App } from './App'
+import { Locators } from './locators/Locators'
+import { Material } from './material/Material'
+
+createRoot(document.getElementById('root')!).render(
+  <StrictMode>
+    <GameProvider
+      game="sur-les-traces-de-darwin"
+      Rules={SurLesTracesDeDarwinRules}
+      optionsSpec={SurLesTracesDeDarwinOptionsSpecV2}
+      GameSetup={SurLesTracesDeDarwinSetup}
+      material={Material}
+      locators={Locators}
+      animations={gameAnimations}
+    >
+      <App />
+    </GameProvider>
+  </StrictMode>
+)

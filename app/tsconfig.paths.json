@@ -1,0 +1,8 @@
+{
+  "extends": "../tsconfig.json",
+  "compilerOptions": {
+    "paths": {
+      "@gamepark/sur-les-traces-de-darwin/*": ["../rules/src/*"]
+    }
+  }
+}

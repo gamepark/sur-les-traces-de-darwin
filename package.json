@@ -1,0 +1,26 @@
+{
+  "private": true,
+  "workspaces": [
+    "rules",
+    "app"
+  ],
+  "author": "Romain Fromi <romain@game-park.com> (https://game-park.com/)",
+  "license": "ISC",
+  "devDependencies": {
+    "oxlint": "^1.88.0",
+    "prettier": "^3.9.10",
+    "typescript": "^7.0.2"
+  },
+  "scripts": {
+    "dev": "yarn workspace @gamepark/sur-les-traces-de-darwin-app run dev",
+    "test": "yarn workspace @gamepark/sur-les-traces-de-darwin run test && yarn workspace @gamepark/sur-les-traces-de-darwin-app run test",
+    "preview": "yarn workspace @gamepark/sur-les-traces-de-darwin-app run preview",
+    "build": "yarn workspace @gamepark/sur-les-traces-de-darwin-app run build",
+    "deploy": "yarn workspace @gamepark/sur-les-traces-de-darwin-app run deploy",
+    "publish": "yarn workspace @gamepark/sur-les-traces-de-darwin run publish",
+    "lint": "oxlint",
+    "linkgp": "yarn link ../rules-api ../react-client ../react-game -r && git update-index --skip-worktree package.json yarn.lock",
+    "unlinkgp": "git update-index --no-skip-worktree package.json yarn.lock && yarn unlink ../react-game ../react-client ../rules-api"
+  },
+  "packageManager": "yarn@4.18.1"
+}
