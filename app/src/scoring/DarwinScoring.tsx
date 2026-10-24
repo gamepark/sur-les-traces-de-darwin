@@ -8,7 +8,7 @@ import chart from '../images/icons/chart.webp'
 import discovery from '../images/icons/discovery.webp'
 import theory from '../images/theories/theory-back.webp'
 import darwin from '../images/tokens/darwin.webp'
-import publication from '../images/icons/publication.webp'
+import publication from '../images/tokens/publication-1.webp'
 import { fellFont, wax } from '../theme/logbook'
 import { ScoringHeader as Header } from './ScoringHeader'
 

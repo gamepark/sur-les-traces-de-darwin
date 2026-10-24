@@ -76,10 +76,8 @@ export class TheorySpaceLocator extends OnNotebookLocator {
   gap = { y: 3.428 }
 }
 
-/** The token is printed upright, but its space is a book laid open: a quarter turn, the "5" on the left page (rulebook p. 10) */
 export class PublicationSpaceLocator extends OnNotebookLocator {
   positionOnParent = { x: 10.62, y: 7.89 }
-  rotateZ = 90
   gap = { x: 0.15, y: -0.12, z: 0.05 }
 }
 

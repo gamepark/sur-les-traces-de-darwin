@@ -83,13 +83,8 @@ export class PublicationDescription extends TokenDescription {
     return snapOnViewChange(item)
   }
 
-  /** The book is laid open, as on the board and the notebook */
-  getHelpDisplayExtraCss() {
-    return publicationHelpCss
-  }
-
-  width = 2.85
-  height = 3.32
+  width = 3.32
+  height = 2.85
   images = {
     1: publication1,
     2: publication2,
@@ -131,9 +126,4 @@ export const darwinTokenDescription = new DarwinTokenDescription()
 
 const ovalCss = css`
   border-radius: 50%;
-`
-
-const publicationHelpCss = css`
-  rotate: 90deg;
-  margin: 0.25em 0;
 `

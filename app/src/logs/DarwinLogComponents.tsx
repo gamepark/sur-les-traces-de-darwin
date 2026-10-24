@@ -32,7 +32,9 @@ const Stop: FC<{ player: PlayerColor }> = ({ player }) => (
   </>
 )
 
-export const FirstStopLog: FC<{ game: MaterialGame }> = ({ game }) => <Stop player={game.rule!.player as PlayerColor} />
+/** The first stop: the game given is the current one, whose turn may be over (end of the game) */
+export const FirstStopLog: FC<{ game: MaterialGame }> = ({ game }) =>
+  game.rule?.player !== undefined ? <Stop player={game.rule.player as PlayerColor} /> : null
 
 export const StopLog: FC<MaterialLogProps<StartPlayerTurn>> = ({ move }) => <Stop player={move.player as PlayerColor} />
 
