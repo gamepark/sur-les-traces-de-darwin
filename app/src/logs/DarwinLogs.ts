@@ -1,54 +1,66 @@
-import { LogDescription, MoveComponentContext, MovePlayedLogDescription } from '@gamepark/react-game'
+import { LogDescription, MoveComponentContext, MovePlayedLogDescription, SetupLogDescription } from '@gamepark/react-game'
 import { LocationType } from '@gamepark/sur-les-traces-de-darwin/material/LocationType'
 import { MaterialType } from '@gamepark/sur-les-traces-de-darwin/material/MaterialType'
 import { PlayerColor } from '@gamepark/sur-les-traces-de-darwin/PlayerColor'
 import { RuleId } from '@gamepark/sur-les-traces-de-darwin/rules/RuleId'
-import { isEndGame, isMoveItemType, isMoveItemTypeAtOnce, MaterialGame, MaterialMove } from '@gamepark/rules-api'
+import { isEndGame, isMoveItemType, isMoveItemTypeAtOnce, isStartPlayerTurn, MaterialGame, MaterialMove } from '@gamepark/rules-api'
 import {
-  CompassLog,
-  DarwinTokenLog,
   EndOfVoyageLog,
-  GuideLog,
+  FirstStopLog,
+  GainsLog,
   InspirationLog,
   ProbeLog,
-  PublicationLog,
   ReturnTheoryLog,
   SailLog,
+  StopLog,
   StudyLog,
   TheoryLog,
   VoyageLog
 } from './DarwinLogComponents'
+import { isGain } from './logHelpers'
+import { actionCss, gainsCss, routeCss, seaCss, stopCss } from './logs.css'
+
+type LogContext = MoveComponentContext<MaterialMove, PlayerColor, MaterialGame>
+
+const stop = [routeCss, stopCss]
+const action = [routeCss, actionCss]
+const sea = [routeCss, seaCss]
 
 /**
- * The journal of the voyage: one line per action of a naturalist, with their avatar (the Guide used, the animal studied
- * or the character, the Theory developed or returned), then under it what the action brings (Guides, Compass, Darwin
- * token, Publications) and how far the Beagle sails. The names of the tiles and Theories open their help.
+ * The journal as the voyage of the Beagle (validated mockup « Frise du voyage »): each turn is a stop pinned with the
+ * avatar of the naturalist, then their actions with the piece they are about (the Guide used, the animal studied or the
+ * character, the Theory developed or returned), what the action brings on one line, and the Beagle sailing to the next
+ * stop. The names of the tiles and Theories open their help.
  */
 export class DarwinLogs implements LogDescription<MaterialMove, PlayerColor, MaterialGame> {
-  getMovePlayedLogDescription(move: MaterialMove, context: MoveComponentContext<MaterialMove, PlayerColor, MaterialGame>): MovePlayedLogDescription | undefined {
-    const rule = context.game.rule?.id as RuleId | undefined
-    const player = context.game.rule?.player as PlayerColor | undefined
-    const consequence = { depth: 1 }
+  getSetupLogDescriptions(): SetupLogDescription<MaterialGame>[] {
+    return [{ Component: FirstStopLog, css: stop }]
+  }
 
+  getMovePlayedLogDescription(move: MaterialMove, context: LogContext): MovePlayedLogDescription | undefined {
+    const rule = context.game.rule?.id as RuleId | undefined
+
+    if (isStartPlayerTurn(move) && move.id === RuleId.Study) return { Component: StopLog, css: stop }
     if (isMoveItemType(MaterialType.Tile)(move)) {
-      if (move.location.type === LocationType.AnimalSpace) return { Component: StudyLog, player }
-      if (move.location.type === LocationType.CharacterSpace) return { Component: InspirationLog, player }
+      if (move.location.type === LocationType.AnimalSpace) return { Component: StudyLog, css: action }
+      if (move.location.type === LocationType.CharacterSpace) return { Component: InspirationLog, css: action }
       return
     }
-    if (isMoveItemTypeAtOnce(MaterialType.Tile)(move) && move.location.type === LocationType.TileDeck) return { Component: ProbeLog, player }
+    if (isMoveItemTypeAtOnce(MaterialType.Tile)(move) && move.location.type === LocationType.TileDeck) return { Component: ProbeLog, css: action }
     if (isMoveItemType(MaterialType.Beagle)(move)) {
-      return rule === RuleId.Voyage ? { Component: VoyageLog, ...consequence } : { Component: SailLog, player }
+      return rule === RuleId.Voyage ? { Component: VoyageLog, css: sea } : { Component: SailLog, css: action }
     }
-    if (isMoveItemType(MaterialType.Guide)(move) && move.location.type === LocationType.GuideSpace) return { Component: GuideLog, ...consequence }
-    if (isMoveItemType(MaterialType.Compass)(move) && move.location.type === LocationType.SurveySpace) return { Component: CompassLog, ...consequence }
-    if (isMoveItemType(MaterialType.Publication)(move) && move.location.type === LocationType.PublicationSpace) return { Component: PublicationLog, ...consequence }
-    if (isMoveItemType(MaterialType.DarwinToken)(move)) return { Component: DarwinTokenLog, ...consequence }
+    // The gains of an action are told together, on the first of them
+    if (isGain(move)) return isFirstGain(context) ? { Component: GainsLog, css: [routeCss, gainsCss] } : undefined
     if (isMoveItemType(MaterialType.Theory)(move)) {
-      if (move.location.type === LocationType.TheorySpace) return { Component: TheoryLog, player }
-      if (rule === RuleId.ReturnTheory) return { Component: ReturnTheoryLog, player }
+      if (move.location.type === LocationType.TheorySpace) return { Component: TheoryLog, css: action }
+      if (rule === RuleId.ReturnTheory) return { Component: ReturnTheoryLog, css: action }
       return
     }
-    if (isEndGame(move)) return { Component: EndOfVoyageLog }
+    if (isEndGame(move)) return { Component: EndOfVoyageLog, css: sea }
     return
   }
 }
+
+const isFirstGain = ({ action, consequenceIndex }: LogContext) =>
+  consequenceIndex !== undefined && action.consequences.findIndex(isGain) === consequenceIndex

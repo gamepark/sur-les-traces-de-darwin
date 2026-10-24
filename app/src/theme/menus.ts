@@ -126,14 +126,16 @@ export const tabSelectedCss = css`
 `
 
 /** One event of the journal: a line of the logbook, on a lighter slip of parchment */
+/** The entries of the journal are written straight on the page, one under the other, along the route of the Beagle (see logs.css) */
 export const historyEntryCss = css`
   color: ${ink};
-  margin: 0.25em 0.7em 0 0.6em;
+  margin: 0 0.7em 0 0.4em;
   width: auto;
-  padding: 0.3em 0.6em 0.3em 0.4em;
-  border-radius: 0.25em;
-  background: #fffaf0b3;
-  box-shadow: 0 0.04em 0.1em rgba(60, 38, 10, 0.2);
+  min-height: 0;
+  padding: 0 0.4em 0 0;
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
   font-family: ${fellFont};
   font-size: 1.5em;
   line-height: 1.35;
