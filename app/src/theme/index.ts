@@ -65,6 +65,9 @@ export const theme: Partial<GameTheme> = {
     closeIcon: css`
       color: ${wax};
     `,
+    backIcon: css`
+      color: ${wax};
+    `,
     buttons: waxButtonCss,
     dangerButtons: css`
       background: radial-gradient(circle at 40% 30%, ${wax}, ${waxDeep} 70%, #3d0608);

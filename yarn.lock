@@ -432,9 +432,9 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@gamepark/react-game@npm:~7.9.0":
-  version: 7.9.0
-  resolution: "@gamepark/react-game@npm:7.9.0"
+"@gamepark/react-game@npm:~7.9.5":
+  version: 7.9.5
+  resolution: "@gamepark/react-game@npm:7.9.5"
   dependencies:
     "@datadog/browser-logs": "npm:^7.16.0"
     "@dnd-kit/modifiers": "npm:^9.0.0"
@@ -462,7 +462,7 @@ __metadata:
     "@fortawesome/free-regular-svg-icons": 7.x
     "@fortawesome/free-solid-svg-icons": 7.x
     "@fortawesome/react-fontawesome": 3.x
-    "@gamepark/rules-api": 7.x
+    "@gamepark/rules-api": ^7.9.1
     es-toolkit: 1.x
     i18next: 26.x
     react: 19.x
@@ -470,16 +470,16 @@ __metadata:
     react-i18next: 17.x
     react-redux: 9.x
     typescript: ">=5.7.2"
-  checksum: 10c0/e3680fe73218f5becbad1de4cf0a370cab0fca2d01fdc30e3e9782983db230488ec32b6601ee1e7fa2c433625d72fb32c656df01ff31360304c7c1d45ba021f8
+  checksum: 10c0/f506a6e36a43d1935650ed1cd67434268746267fc901313d32f189b9ab2ce30e8fd925a2bd6a5a4acac6f873a74c976aeb758eef9003e129953f0bcd788ec9de
   languageName: node
   linkType: hard
 
-"@gamepark/rules-api@npm:~7.9.0":
-  version: 7.9.0
-  resolution: "@gamepark/rules-api@npm:7.9.0"
+"@gamepark/rules-api@npm:~7.9.1":
+  version: 7.9.1
+  resolution: "@gamepark/rules-api@npm:7.9.1"
   peerDependencies:
     es-toolkit: ^1.46.0
-  checksum: 10c0/30348fb0426ca5c893994897bc0b7f5d4d18a3061298d319612dc25104c4856a0a4b9387f6b27303906f9e8dca76e1689bb0265200d5c398734f98685fe64f5e
+  checksum: 10c0/d9ef4840a2ea2d44ae1577a9d6b356cfdd164f3f2f3e24e2e8f4aaa72d4713467ab0b763c1bc0e27fa09a82adb2ed49b3ad2ef93d75bfa041058ce8465365996
   languageName: node
   linkType: hard
 
@@ -493,8 +493,8 @@ __metadata:
     "@fortawesome/free-regular-svg-icons": "npm:^7.3.1"
     "@fortawesome/free-solid-svg-icons": "npm:^7.3.1"
     "@fortawesome/react-fontawesome": "npm:^3.5.0"
-    "@gamepark/react-game": "npm:~7.9.0"
-    "@gamepark/rules-api": "npm:~7.9.0"
+    "@gamepark/react-game": "npm:~7.9.5"
+    "@gamepark/rules-api": "npm:~7.9.1"
     "@types/node": "npm:^26.6.5"
     "@types/react": "npm:^19.3.0"
     "@types/react-dom": "npm:^19.3.0"
@@ -516,7 +516,7 @@ __metadata:
   version: 0.0.0-use.local
   resolution: "@gamepark/sur-les-traces-de-darwin@workspace:rules"
   dependencies:
-    "@gamepark/rules-api": "npm:~7.9.0"
+    "@gamepark/rules-api": "npm:~7.9.1"
     es-toolkit: "npm:^1.52.0"
     typescript: "npm:^7.0.2"
     vite: "npm:^8.3.4"

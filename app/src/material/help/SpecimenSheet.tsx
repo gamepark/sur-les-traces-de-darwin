@@ -39,7 +39,7 @@ export const SheetLine: FC<{ icon?: ReactNode; now?: ReactNode; children?: React
     <span css={lineIconCss}>{icon}</span>
     <span>
       {children}
-      {now && <span css={nowCss}> {now}</span>}
+      {now && <span css={nowCss}>{now}</span>}
     </span>
   </li>
 )
@@ -137,7 +137,9 @@ const lineIconCss = css`
   margin-top: 0.1em;
 `
 
+/* What the line means now in the game, on its own line under the rule */
 const nowCss = css`
+  display: block;
   color: ${inkSoft};
   font-size: 0.9em;
 `

@@ -60,7 +60,7 @@ export const TheoryHelp: FC<MaterialHelpProps> = ({ item, itemIndex, closeDialog
   return (
     <SpecimenSheet
       title={theoryTitle(t, theory)}
-      subtitle={`${theoryChapter(t, theory)} · ${t('help.theory.copies', { defaultValue: '{count, plural, one {single copy} other {# copies}}', count: copies })}`}
+      subtitle={`${t('help.theory.kind', 'Theory')} · ${theoryChapter(t, theory)} · ${t('help.theory.copies', { defaultValue: '{count, plural, one {single copy} other {# copies}}', count: copies })}`}
       story={t('help.theory.story', 'Each Theory is a chapter of On the Origin of Species, which Darwin published in 1859.')}
       actions={<TheoryActions itemIndex={itemIndex} closeDialog={closeDialog} />}
     >

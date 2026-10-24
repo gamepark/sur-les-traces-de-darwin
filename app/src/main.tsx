@@ -7,6 +7,7 @@ import { createRoot } from 'react-dom/client'
 import { gameAnimations } from './animations/GameAnimations'
 import { App } from './App'
 import { Locators } from './locators/Locators'
+import { rulesHelp } from './material/help/rulesHelp'
 import { Material } from './material/Material'
 import { DarwinLogs } from './logs/DarwinLogs'
 import { DarwinScoring } from './scoring/DarwinScoring'
@@ -25,6 +26,7 @@ createRoot(document.getElementById('root')!).render(
       theme={theme}
       scoring={new DarwinScoring()}
       logs={new DarwinLogs()}
+      rulesHelp={rulesHelp}
     >
       <App />
     </GameProvider>
