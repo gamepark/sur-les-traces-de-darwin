@@ -24,6 +24,9 @@ export class JourneyBoardLocator extends Locator {
 }
 
 export class TileDeckLocator extends DeckLocator {
+  /** The help of a draw pile or of a supply of identical pieces is not browsed from piece to piece */
+  navigationSorts = []
+
   coordinates = tileDeckCoordinates
   rotateZ = TILE_DECK_ROTATION
 }
@@ -55,6 +58,9 @@ export class BeagleSpaceLocator extends Locator {
 
 /** No offset between the cards of the pile: the top card lies exactly on the dashed space of the scroll */
 export class TheoryDeckLocator extends DeckLocator {
+  /** The help of a draw pile or of a supply of identical pieces is not browsed from piece to piece */
+  navigationSorts = []
+
   coordinates = onJourneyBoard(theoryDeckOnBoard)
   rotateZ = JOURNEY_ROTATION
   gap = { x: 0, y: 0 }
@@ -79,6 +85,9 @@ export class GuideSupplyLocator extends PileLocator {
 
 /** The books are laid open on their printed space, as on the notebook */
 export class PublicationSupplyLocator extends DeckLocator {
+  /** The help of a draw pile or of a supply of identical pieces is not browsed from piece to piece */
+  navigationSorts = []
+
   coordinates = onJourneyBoard(publicationSupplyOnBoard)
   rotateZ = JOURNEY_ROTATION + 90
 }

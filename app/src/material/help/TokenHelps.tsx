@@ -11,7 +11,7 @@ import beagle from '../../images/tokens/beagle.webp'
 import compass from '../../images/tokens/compass.webp'
 import darwin from '../../images/tokens/darwin.webp'
 import guide from '../../images/tokens/guide-1.jpg'
-import publication from '../../images/tokens/publication-1.webp'
+import publication from '../../images/icons/publication.webp'
 import { GuideActions } from './HelpActions'
 import { SheetIcon, SheetLine, SheetSection, SpecimenSheet } from './SpecimenSheet'
 
