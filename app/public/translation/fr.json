@@ -321,5 +321,8 @@
   "help.icons.emblematic.end": "Couronne : compte pour le <chapter/> tant qu’elle reste visible.",
   "help.icons.guide.end": "Guide : compte pour le <chapter/> tant qu’il reste visible.",
   "help.icons.covered.title": "Un animal recouvert",
-  "help.icons.covered": "Une fois recouvert par un autre animal, ses icônes et ses PV ne comptent plus ; il compte encore pour les Théories de classe, d’écosystème et de quart."
+  "help.icons.covered": "Une fois recouvert par un autre animal, ses icônes et ses PV ne comptent plus ; il compte encore pour les Théories de classe, d’écosystème et de quart.",
+  "help.previous": "Précédente",
+  "help.next": "Suivante",
+  "help.folio": "{index} <i>sur</i> {total}"
 }
