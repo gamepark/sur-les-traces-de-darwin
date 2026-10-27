@@ -39,9 +39,13 @@ export const TileHelp: FC<MaterialHelpProps> = ({ item, itemIndex, closeDialog }
 
 const HiddenTileHelp: FC = () => {
   const { t } = useTranslation()
+  const rules = useRules<SurLesTracesDeDarwinRules>()!
+  const count = rules.material(MaterialType.Tile).location(LocationType.TileDeck).length
   return (
-    <SpecimenSheet title={t('help.tile-deck', 'The tile draw pile')}>
-      <p>{t('help.tile-deck.text', 'After each turn, a tile of the draw pile fills the empty space of the Journey board. The game ends when its last tile is placed on the board.')}</p>
+    <SpecimenSheet title={t('help.tile-deck', 'The tile draw pile')} subtitle={t('help.tile-deck.count', { defaultValue: '{count, plural, =0 {No tile left} one {# tile left} other {# tiles left}}', count })}>
+      <SheetSection title={t('help.tile-deck.when', 'During the game')}>
+        <SheetLine>{t('help.tile-deck.text', 'After each turn, a tile of the draw pile fills the empty space of the Journey board. The game ends when its last tile is placed on the board.')}</SheetLine>
+      </SheetSection>
     </SpecimenSheet>
   )
 }

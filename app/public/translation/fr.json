@@ -324,5 +324,10 @@
   "help.icons.covered": "Une fois recouvert par un autre animal, ses icônes et ses PV ne comptent plus ; il compte encore pour les Théories de classe, d’écosystème et de quart.",
   "help.previous": "Précédente",
   "help.next": "Suivante",
-  "help.folio": "{index} <i>sur</i> {total}"
+  "help.folio": "{index} <i>sur</i> {total}",
+  "help.back.to": "Retour à « {name} »",
+  "help.back": "Retour",
+  "deck.count": "{n, plural, one {<count/> tuile} other {<count/> tuiles}}",
+  "help.tile-deck.count": "{count, plural, =0 {Plus aucune tuile} one {Il reste # tuile} other {Il reste # tuiles}}",
+  "help.tile-deck.when": "Pendant la partie"
 }

@@ -23,9 +23,12 @@ export class BeagleDescription extends TokenDescription {
     return false
   }
 
-  /** Below the grid, the Beagle sails back to the left: only the figure is mirrored, not its buttons */
+  /**
+   * Below the grid, the Beagle sails back to the left: only the figure is mirrored, not its buttons. The figure turns
+   * about smoothly when it reaches or leaves that side, rather than flipping at once.
+   */
   getItemExtraCss(item: MaterialItem) {
-    return Math.floor(item.location.x! / 3) === 2 ? mirrored : undefined
+    return [turnAboutCss, Math.floor(item.location.x! / 3) === 2 && mirrored]
   }
 
   /** Use a Guide (rulebook p. 9): Sail one space back or forward (a button on each space), or Probe the 3 facing tiles */
@@ -55,6 +58,16 @@ export class BeagleDescription extends TokenDescription {
     )
   }
 }
+
+const turnAboutCss = css`
+  > * > * {
+    transition: scale 0.5s ease-in-out;
+
+    @media (prefers-reduced-motion: reduce) {
+      transition: none;
+    }
+  }
+`
 
 const mirrored = css`
   > * > * {

@@ -2,6 +2,7 @@ import { css } from '@emotion/react'
 import { GameTheme } from '@gamepark/react-game'
 import sketchBackground from '../images/sketch-background.jpg'
 import { chatBarCss, historyEntryCss, mainButtonCss, menuEntryCss, menuPanelCss, popButtonCss, tabCss, tabSelectedCss } from './menus'
+import { BackRibbon } from './BackRibbon'
 import { SealPagination } from './SealPagination'
 import { fellFont, ink, inkSoft, parchment, parchmentDeep, parchmentSheetCss, wax, waxButtonCss, waxDeep, waxLight } from './logbook'
 
@@ -67,9 +68,7 @@ export const theme: Partial<GameTheme> = {
       color: ${wax};
     `,
     navigation: SealPagination,
-    backIcon: css`
-      color: ${wax};
-    `,
+    backButton: BackRibbon,
     buttons: waxButtonCss,
     dangerButtons: css`
       background: radial-gradient(circle at 40% 30%, ${wax}, ${waxDeep} 70%, #3d0608);

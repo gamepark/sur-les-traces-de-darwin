@@ -10,10 +10,10 @@ import { tablePosition } from '../locators/TableLayout'
  * low enough for a piece flying to a notebook to pass over it.
  * The styles given to the anchor apply to its inner wrapper, so that a font size does not move it.
  */
-export const TableAnchor: FC<{ position: XYCoordinates } & HTMLAttributes<HTMLDivElement>> = ({ position, children, ...props }) => {
+export const TableAnchor: FC<{ position: XYCoordinates; z?: number } & HTMLAttributes<HTMLDivElement>> = ({ position, z, children, ...props }) => {
   const rules = useRules<SurLesTracesDeDarwinRules>()!
   return (
-    <div css={anchorCss} style={tablePosition(position, rules.players.length)}>
+    <div css={anchorCss} style={{ ...tablePosition(position, rules.players.length), ...(z !== undefined && { transform: `translateZ(${z}em)` }) }}>
       <div {...props}>{children}</div>
     </div>
   )
