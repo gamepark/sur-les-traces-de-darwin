@@ -19,12 +19,12 @@ import { TileIconLink } from './TileIconLink'
  */
 type RuleLineProps = { now?: ReactNode }
 
-/** Charting (rulebook p. 11): Compasses × visible Chart icons */
+/** Chart (rulebook p. 11): Compasses × visible Chart icons */
 export const ChartRule: FC<RuleLineProps> = ({ now }) => (
   <SheetLine icon={<SheetIcon src={chart} />} now={now}>
     <Trans
       i18nKey="help.rule.chart"
-      defaults="Charting: your <compass>Compasses</compass> × the <icon/> visible in your notebook = VP."
+      defaults="Chart: your <compass>Compasses</compass> × the <icon/> visible in your notebook = VP."
       components={{ compass: <PieceLink type={MaterialType.Compass} />, icon: <TileIconLink icon="chart" /> }}
     />
   </SheetLine>

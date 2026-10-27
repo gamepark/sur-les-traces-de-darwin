@@ -86,8 +86,8 @@ export const TheoryHelp: FC<MaterialHelpProps> = ({ item, itemIndex, closeDialog
         </SheetLine>
       </SheetSection>
       <SheetSection title={t('help.theory.how', 'How to develop it')}>
-        <SheetLine>{t('help.theory.develop', 'Study an animal on a space of your notebook that already holds one: you take a Theory, on display or from the top of the draw pile. Charles Darwin gives one too.')}</SheetLine>
-        <SheetLine>{t('help.theory.max', 'You may own both copies of a Theory, but no more than 6 Theories: with a 7th, return one under the draw pile.')}</SheetLine>
+        <SheetLine>{t('help.theory.develop', 'Study an animal on a space of your notebook that already holds one: you take a Theory, on display or from the top of a draw pile. Charles Darwin gives one too.')}</SheetLine>
+        <SheetLine>{t('help.theory.max', 'You may own both copies of a Theory, but no more than 6 Theories: with a 7th, return one under a draw pile.')}</SheetLine>
       </SheetSection>
     </SpecimenSheet>
   )

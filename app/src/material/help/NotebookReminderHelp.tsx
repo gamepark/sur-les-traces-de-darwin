@@ -67,7 +67,7 @@ const ChartReminderHelp: FC<{ player: PlayerColor }> = ({ player }) => {
   const compasses = new NotebookHelper(rules.game, player).compassCount
   const vp = new ScoreHelper(rules.game, player).chart
   return (
-    <SpecimenSheet title={t('help.reminder.chart', 'Charting')} subtitle={t('help.reminder.subtitle', 'Reminder printed in the notebook')}>
+    <SpecimenSheet title={t('help.reminder.chart', 'Chart')} subtitle={t('help.reminder.subtitle', 'Reminder printed in the notebook')}>
       <SheetSection title={t('help.at-the-end', 'At the end of the game')}>
         <ChartRule
           now={mine ? t('help.reminder.chart.now', { defaultValue: 'Now: {vp} VP for you.', vp }) : t('help.reminder.chart.now.other', { defaultValue: 'Now: {vp} VP for {player}.', vp, player: name })}

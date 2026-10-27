@@ -51,7 +51,7 @@ export const NotebookHelp: FC<MaterialHelpProps> = ({ item }) => {
           <Trans i18nKey="help.notebook.guides" defaults="Your Guides, and the reminder <reminder>Using a Guide</reminder>." components={{ reminder: <HelpLink move={reminderHelp(player, NotebookReminder.Guides)} /> }} />
         </SheetLine>
         <SheetLine icon={<SheetIcon src={chart} />}>
-          <Trans i18nKey="help.notebook.chart" defaults="Your Compasses, and the reminder <reminder>Charting</reminder>." components={{ reminder: <HelpLink move={reminderHelp(player, NotebookReminder.Chart)} /> }} />
+          <Trans i18nKey="help.notebook.chart" defaults="Your Compasses, and the reminder <reminder>Chart</reminder>." components={{ reminder: <HelpLink move={reminderHelp(player, NotebookReminder.Chart)} /> }} />
         </SheetLine>
       </SheetSection>
     </SpecimenSheet>

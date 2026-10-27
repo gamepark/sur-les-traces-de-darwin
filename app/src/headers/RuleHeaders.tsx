@@ -24,7 +24,7 @@ export const DevelopTheoryHeader = () => {
   const { t } = useTranslation()
   const { itsMe, name } = useActivePlayer()
   return itsMe ? (
-    <>{t('header.theory.me', 'Develop a Theory: take one on display or from the draw pile')}</>
+    <>{t('header.theory.me', 'Develop a Theory: take one on display or from the top of a draw pile')}</>
   ) : (
     <>{t('header.theory', { defaultValue: '{player} must develop a Theory', player: name })}</>
   )
@@ -34,9 +34,9 @@ export const ReturnTheoryHeader = () => {
   const { t } = useTranslation()
   const { itsMe, name } = useActivePlayer()
   return itsMe ? (
-    <>{t('header.return-theory.me', 'You have 7 Theories: return one to the bottom of the draw pile')}</>
+    <>{t('header.return-theory.me', 'You have 7 Theories: return one to the bottom of a draw pile')}</>
   ) : (
-    <>{t('header.return-theory', { defaultValue: '{player} must return a Theory to the bottom of the draw pile', player: name })}</>
+    <>{t('header.return-theory', { defaultValue: '{player} must return a Theory to the bottom of a draw pile', player: name })}</>
   )
 }
 

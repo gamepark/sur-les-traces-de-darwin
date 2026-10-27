@@ -177,7 +177,7 @@ const TheoryThumb: FC<{ theory: Theory }> = ({ theory }) => <img src={theoryDesc
 /** A Theory developed, from the display or from the top of the draw pile: laid face up in the notebook, it is known by all */
 export const TheoryLog: FC<MaterialLogProps<MoveItem>> = ({ move, context }) => {
   const theory = rulesOf(context.game).material(MaterialType.Theory).getItem<Theory>(move.itemIndex).id ?? (move.reveal?.id as Theory | undefined)
-  if (theory === undefined) return <Trans i18nKey="log.theory.deck" defaults="develops the Theory on top of the draw pile" />
+  if (theory === undefined) return <Trans i18nKey="log.theory.deck" defaults="develops the Theory on top of a draw pile" />
   return (
     <>
       <TheoryThumb theory={theory} />
@@ -195,7 +195,7 @@ export const ReturnTheoryLog: FC<MaterialLogProps<MoveItem>> = ({ move, context 
     <>
       <TheoryThumb theory={theory} />
       <span>
-        <Trans i18nKey="log.theory.return" defaults="returns <theory/> under the draw pile" components={{ theory: <TheoryLink theory={theory} /> }} />
+        <Trans i18nKey="log.theory.return" defaults="returns <theory/> under a draw pile" components={{ theory: <TheoryLink theory={theory} /> }} />
       </span>
     </>
   )

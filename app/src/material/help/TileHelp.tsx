@@ -214,7 +214,7 @@ const CharacterHelp: FC<{ tile: Tile; owner?: number; actions: ReactNode }> = ({
         {tooMany && <SheetLine>{t('help.characters.full', 'You were already inspired by 3 characters: you cannot take this one.')}</SheetLine>}
         {theory && (
           <SheetLine icon={<SheetIcon src={theoryBack} />} now={notebook && notebook.theories.length >= MAX_THEORIES ? t('help.theory.full', 'You will have 7: you will return one.') : undefined}>
-            {t('help.take-theory', 'Take a Theory, on display or from the top of the draw pile.')}
+            {t('help.take-theory', 'Take a Theory, on display or from the top of a draw pile.')}
           </SheetLine>
         )}
         {survey && (
