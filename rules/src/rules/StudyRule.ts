@@ -31,7 +31,8 @@ export class StudyRule extends PlayerTurnRule<PlayerColor, MaterialType, Locatio
       const space = journey.beagleSpace
       moves.push(
         journey.beagle.moveItem({ type: LocationType.BeagleSpace, x: (space + 1) % BEAGLE_SPACES }),
-        journey.beagle.moveItem({ type: LocationType.BeagleSpace, x: (space + BEAGLE_SPACES - 1) % BEAGLE_SPACES }),
+        // Sailing back, the Beagle turns about (rotation): any move forward sets it straight again
+        journey.beagle.moveItem({ type: LocationType.BeagleSpace, x: (space + BEAGLE_SPACES - 1) % BEAGLE_SPACES, rotation: true }),
         journey.facingTiles.moveItemsAtOnce({ type: LocationType.TileDeck, x: 0 })
       )
     }

@@ -50,10 +50,8 @@ export class BeagleSpaceLocator extends Locator {
     return getBeagleSpaceCoordinates(location.x!)
   }
 
-  getRotateZ(location: Location) {
-    const side = Math.floor(location.x! / 3)
-    return (side === 1 ? 90 : side === 3 ? -90 : 0) + JOURNEY_ROTATION
-  }
+  /** The Beagle keeps its heading all around the board: it only turns about when it sails back (see BeagleDescription) */
+  rotateZ = JOURNEY_ROTATION
 }
 
 /** No offset between the cards of the pile: the top card lies exactly on the dashed space of the scroll */

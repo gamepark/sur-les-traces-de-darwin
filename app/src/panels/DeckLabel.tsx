@@ -25,7 +25,10 @@ export const DeckLabel: FC = () => {
   )
 }
 
-/** A number that rolls like an odometer when it changes: the old one goes up and out, the new one comes in from below */
+/**
+ * A number that rolls like an odometer when it changes: only the digits that change roll, the old one going up and out,
+ * the new one coming in from below
+ */
 const RollingNumber: FC<{ value: number }> = ({ value }) => {
   const [previous, setPrevious] = useState<number>()
   const last = useRef(value)
@@ -36,19 +39,30 @@ const RollingNumber: FC<{ value: number }> = ({ value }) => {
     const timeout = setTimeout(() => setPrevious(undefined), ROLL_DURATION)
     return () => clearTimeout(timeout)
   }, [value])
+  const digits = String(value)
+  const before = previous !== undefined ? String(previous).padStart(digits.length, ' ') : undefined
   return (
-    <span css={windowCss}>
-      {previous !== undefined && (
-        <span key={`out-${previous}`} css={[digitCss, outCss]}>
-          {previous}
-        </span>
-      )}
-      <span key={value} css={[digitCss, previous !== undefined && inCss]}>
-        {value}
-      </span>
+    <span css={numberCss}>
+      {[...digits].map((digit, index) => {
+        const old = before?.[before.length - digits.length + index]
+        return <RollingDigit key={`${index}-${digits.length}`} digit={digit} old={old !== undefined && old !== digit ? old : undefined} />
+      })}
     </span>
   )
 }
+
+const RollingDigit: FC<{ digit: string; old?: string }> = ({ digit, old }) => (
+  <span css={windowCss}>
+    {old !== undefined && (
+      <span key={`out-${old}`} css={[digitCss, outCss]}>
+        {old}
+      </span>
+    )}
+    <span key={digit} css={[digitCss, old !== undefined && inCss]}>
+      {digit}
+    </span>
+  </span>
+)
 
 const ROLL_DURATION = 450
 
@@ -64,17 +78,21 @@ const labelCss = css`
   transform-origin: 0 0;
 `
 
-/* The window the number rolls in */
+const numberCss = css`
+  display: inline-flex;
+  vertical-align: bottom;
+  color: ${wax};
+  font-family: ${fellFont};
+  font-size: 1.25em;
+`
+
+/* The window a digit rolls in */
 const windowCss = css`
   position: relative;
   display: inline-block;
   overflow: hidden;
   height: 1.15em;
   line-height: 1.15em;
-  vertical-align: bottom;
-  color: ${wax};
-  font-family: ${fellFont};
-  font-size: 1.25em;
 `
 
 const digitCss = css`

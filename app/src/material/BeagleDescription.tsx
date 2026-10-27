@@ -24,11 +24,11 @@ export class BeagleDescription extends TokenDescription {
   }
 
   /**
-   * Below the grid, the Beagle sails back to the left: only the figure is mirrored, not its buttons. The figure turns
-   * about smoothly when it reaches or leaves that side, rather than flipping at once.
+   * The Beagle keeps its heading; after sailing back with a Guide it faces the other way (location.rotation), until it
+   * moves forward again. Only the figure is mirrored, not its buttons, and it turns about smoothly.
    */
   getItemExtraCss(item: MaterialItem) {
-    return [turnAboutCss, Math.floor(item.location.x! / 3) === 2 && mirrored]
+    return [turnAboutCss, item.location.rotation && mirrored]
   }
 
   /** Use a Guide (rulebook p. 9): Sail one space back or forward (a button on each space), or Probe the 3 facing tiles */
@@ -44,7 +44,7 @@ export class BeagleDescription extends TokenDescription {
         {sails.map((move) => {
           const to = getBeagleSpaceCoordinates(move.location.x!)
           return (
-            <SealButton key={move.location.x} move={move} x={to.x - from.x} y={to.y - from.y} label={<Trans i18nKey="button.sail" defaults="Sail" />} labelPosition={to.x < from.x ? 'left' : 'right'}>
+            <SealButton key={move.location.x} move={move} x={to.x - from.x} y={to.y - from.y} label={<Trans i18nKey="button.sail" defaults="Sail" />} labelPosition={sailLabelPosition(move.location.x!, to.x - from.x)}>
               <img src={guide} css={guideIcon} alt="" />
             </SealButton>
           )
@@ -57,6 +57,14 @@ export class BeagleDescription extends TokenDescription {
       </>
     )
   }
+}
+
+/** The label of a Sail button points away from the board: right on the right column, left on the left one, along the way on the rows */
+const sailLabelPosition = (space: number, dx: number) => {
+  const side = Math.floor(space / 3)
+  if (side === 1) return 'right'
+  if (side === 3) return 'left'
+  return dx < 0 ? 'left' : 'right'
 }
 
 const turnAboutCss = css`
