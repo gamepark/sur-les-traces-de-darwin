@@ -7,6 +7,7 @@ import { LocationType } from '@gamepark/sur-les-traces-de-darwin/material/Locati
 import { MaterialType } from '@gamepark/sur-les-traces-de-darwin/material/MaterialType'
 import { Trans } from 'react-i18next'
 import { Theory } from '@gamepark/sur-les-traces-de-darwin/material/Theory'
+import { TheoryPile } from '@gamepark/sur-les-traces-de-darwin/rules/DevelopTheoryRule'
 import chapter1 from '../images/theories/chapter-1.webp'
 import chapter2 from '../images/theories/chapter-2.webp'
 import chapter3 from '../images/theories/chapter-3.webp'
@@ -65,23 +66,39 @@ export class TheoryDescription extends TokenDescription {
   help = TheoryHelp
 
   /**
-   * A click on a Theory opens its help. It is taken (on display or on top of the draw pile) or returned under the draw
-   * pile with its button, at the left of the banner.
+   * A click on a Theory opens its help. It is taken (on display or on top of a draw pile) with its button, at the left
+   * of the banner; a 7th Theory is returned under the upper or the lower draw pile, one button for each.
    */
   getItemMenu(_item: MaterialItem, context: ItemContext, legalMoves: MaterialMove[]) {
-    const move = legalMoves.filter(isMoveItemType(MaterialType.Theory)).find((move) => move.itemIndex === context.index)
-    if (!move) return
-    const returned = move.location.type === LocationType.TheoryDeck
+    const moves = legalMoves.filter(isMoveItemType(MaterialType.Theory)).filter((move) => move.itemIndex === context.index)
+    if (!moves.length) return
     return (
-      <SealButton
-        move={move}
-        x={-2.4}
-        y={0}
-        labelPosition="left"
-        label={returned ? <Trans i18nKey="button.return-theory" defaults="Return" /> : <Trans i18nKey="button.take-theory" defaults="Take" />}
-      >
-        <FontAwesomeIcon icon={returned ? faArrowDown : faBookOpen} />
-      </SealButton>
+      <>
+        {moves.map((move, index) =>
+          move.location.type === LocationType.TheoryDeck ? (
+            <SealButton
+              key={move.location.id}
+              move={move}
+              x={-2.4}
+              y={index ? 0.9 : -0.9}
+              labelPosition="left"
+              label={
+                move.location.id === TheoryPile.First ? (
+                  <Trans i18nKey="button.return-theory.first" defaults="Under the upper pile" />
+                ) : (
+                  <Trans i18nKey="button.return-theory.second" defaults="Under the lower pile" />
+                )
+              }
+            >
+              <FontAwesomeIcon icon={faArrowDown} />
+            </SealButton>
+          ) : (
+            <SealButton key="take" move={move} x={-2.4} y={0} labelPosition="left" label={<Trans i18nKey="button.take-theory" defaults="Take" />}>
+              <FontAwesomeIcon icon={faBookOpen} />
+            </SealButton>
+          )
+        )}
+      </>
     )
   }
 }

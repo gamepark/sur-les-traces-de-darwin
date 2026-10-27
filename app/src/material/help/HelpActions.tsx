@@ -9,6 +9,7 @@ import { isMoveItemType, isMoveItemTypeAtOnce, MaterialMove } from '@gamepark/ru
 import { LocationType } from '@gamepark/sur-les-traces-de-darwin/material/LocationType'
 import { MaterialType } from '@gamepark/sur-les-traces-de-darwin/material/MaterialType'
 import { BEAGLE_SPACES } from '@gamepark/sur-les-traces-de-darwin/rules/helpers/JourneyHelper'
+import { TheoryPile } from '@gamepark/sur-les-traces-de-darwin/rules/DevelopTheoryRule'
 import { SurLesTracesDeDarwinRules } from '@gamepark/sur-les-traces-de-darwin/SurLesTracesDeDarwinRules'
 import { FC, ReactNode } from 'react'
 import { useTranslation } from 'react-i18next'
@@ -44,17 +45,24 @@ export const TileActions: FC<{ itemIndex?: number; character: boolean; closeDial
   )
 }
 
-/** Take a Theory, or return it under the draw pile */
+/** Take a Theory, or return it under one of the two draw piles */
 export const TheoryActions: FC<{ itemIndex?: number; closeDialog: () => void }> = ({ itemIndex, closeDialog }) => {
   const { t } = useTranslation()
-  const move = useLegalMoves(isMoveItemType(MaterialType.Theory)).find((move) => move.itemIndex === itemIndex)
-  if (!move) return null
-  const returned = move.location.type === LocationType.TheoryDeck
+  const moves = useLegalMoves(isMoveItemType(MaterialType.Theory)).filter((move) => move.itemIndex === itemIndex)
+  if (!moves.length) return null
   return (
     <div css={rowCss}>
-      <Action move={move} onPlay={closeDialog} icon={<FontAwesomeIcon icon={returned ? faArrowDown : faBookOpen} />}>
-        {returned ? t('button.return-theory', 'Return') : t('button.take-theory', 'Take')}
-      </Action>
+      {moves.map((move) =>
+        move.location.type === LocationType.TheoryDeck ? (
+          <Action key={move.location.id} move={move} onPlay={closeDialog} icon={<FontAwesomeIcon icon={faArrowDown} />}>
+            {move.location.id === TheoryPile.First ? t('button.return-theory.first', 'Under the upper pile') : t('button.return-theory.second', 'Under the lower pile')}
+          </Action>
+        ) : (
+          <Action key="take" move={move} onPlay={closeDialog} icon={<FontAwesomeIcon icon={faBookOpen} />}>
+            {t('button.take-theory', 'Take')}
+          </Action>
+        )
+      )}
     </div>
   )
 }

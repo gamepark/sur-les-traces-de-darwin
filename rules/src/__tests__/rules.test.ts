@@ -6,6 +6,7 @@ import { Tile } from '../material/Tile'
 import { PlayerColor } from '../PlayerColor'
 import { getFacingSpaces } from '../rules/helpers/JourneyHelper'
 import { NotebookHelper } from '../rules/helpers/NotebookHelper'
+import { theoryPiles } from '../rules/DevelopTheoryRule'
 import { RuleId } from '../rules/RuleId'
 import { SurLesTracesDeDarwinRules } from '../SurLesTracesDeDarwinRules'
 import { newGame, playMove, playRandomGame } from './utils'
@@ -116,3 +117,18 @@ describe('Random games', () => {
   })
 })
 
+
+describe('Theory draw piles', () => {
+  it('two face-down piles of nearly the same size, the top of each one can be taken', () => {
+    const rules = new SurLesTracesDeDarwinRules(newGame(3))
+    const piles = theoryPiles.map((pile) => rules.material(MaterialType.Theory).location((l) => l.type === LocationType.TheoryDeck && l.id === pile).length)
+    expect(piles[0] - piles[1]).toBeLessThanOrEqual(1)
+    expect(piles[0] + piles[1]).toBe(28 - 3 - 3)
+    rules.game.rule = { id: RuleId.DevelopTheory, player: PlayerColor.Blue }
+    const fromPiles = rules.getLegalMoves(PlayerColor.Blue).filter(isMoveItemType(MaterialType.Theory)).filter((move) => {
+      const item = rules.material(MaterialType.Theory).getItem(move.itemIndex)
+      return item.location.type === LocationType.TheoryDeck
+    })
+    expect(fromPiles.map((move) => rules.material(MaterialType.Theory).getItem(move.itemIndex).location.id).sort()).toEqual([1, 2])
+  })
+})

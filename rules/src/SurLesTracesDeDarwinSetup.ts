@@ -5,7 +5,7 @@ import { MaterialType } from './material/MaterialType'
 import { Theory, TheoryDescriptions } from './material/Theory'
 import { Tile } from './material/Tile'
 import { PlayerColor } from './PlayerColor'
-import { THEORY_DISPLAY_SIZE } from './rules/DevelopTheoryRule'
+import { THEORY_DISPLAY_SIZE, TheoryPile } from './rules/DevelopTheoryRule'
 import { BEAGLE_START } from './rules/helpers/JourneyHelper'
 import { RuleId } from './rules/RuleId'
 import { SurLesTracesDeDarwinOptions } from './SurLesTracesDeDarwinOptions'
@@ -41,10 +41,12 @@ export class SurLesTracesDeDarwinSetup extends MaterialGameSetup<PlayerColor, Ma
     }
   }
 
-  /** One Theory face up on each notebook, 3 on display, the others in the draw pile */
+  /** One Theory face up on each notebook, 3 on display, the others in two face-down draw piles (rulebook p. 4, 5B) */
   setupTheories() {
     this.material(MaterialType.Theory).createItems(
-      getEnumValues(Theory).flatMap((id) => Array.from({ length: TheoryDescriptions[id].copies }, () => ({ id, location: { type: LocationType.TheoryDeck } })))
+      getEnumValues(Theory).flatMap((id) =>
+        Array.from({ length: TheoryDescriptions[id].copies }, () => ({ id, location: { type: LocationType.TheoryDeck, id: TheoryPile.First } }))
+      )
     )
     this.material(MaterialType.Theory).shuffle()
     const deck = this.material(MaterialType.Theory).location(LocationType.TheoryDeck).deck()
@@ -54,6 +56,7 @@ export class SurLesTracesDeDarwinSetup extends MaterialGameSetup<PlayerColor, Ma
     for (let x = 0; x < THEORY_DISPLAY_SIZE; x++) {
       deck.dealOne({ type: LocationType.TheoryDisplay, x })
     }
+    deck.deal({ type: LocationType.TheoryDeck, id: TheoryPile.Second }, Math.floor(deck.length / 2))
   }
 
   /** Each naturalist starts with a Guide; the first player has the Darwin token */

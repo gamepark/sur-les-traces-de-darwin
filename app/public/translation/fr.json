@@ -355,5 +355,7 @@
   "help.reminder.publications": "Publications",
   "help.reminder.publications.write": "Écrire une Publication",
   "help.publication.count.other": "{player} en a écrit {count}.",
-  "help.reminder.publications.rule": "Remplissez les 4 cases d’une ligne (une <cls>classe</cls>) ou d’une colonne (un <eco>écosystème</eco>) : écrivez une <piece>Publication</piece>, posée sur ce livre. Une seule fois par ligne et par colonne."
+  "help.reminder.publications.rule": "Remplissez les 4 cases d’une ligne (une <cls>classe</cls>) ou d’une colonne (un <eco>écosystème</eco>) : écrivez une <piece>Publication</piece>, posée sur ce livre. Une seule fois par ligne et par colonne.",
+  "button.return-theory.first": "Sous la pioche du haut",
+  "button.return-theory.second": "Sous la pioche du bas"
 }

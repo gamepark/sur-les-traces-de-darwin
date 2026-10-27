@@ -1,5 +1,6 @@
 import { DeckLocator, DropAreaDescription, ItemContext, Locator, PileLocator } from '@gamepark/react-game'
 import { Location, MaterialItem } from '@gamepark/rules-api'
+import { TheoryPile } from '@gamepark/sur-les-traces-de-darwin/rules/DevelopTheoryRule'
 import {
   compassSupplyOnBoard,
   getBeagleSpaceCoordinates,
@@ -68,12 +69,15 @@ export class BeagleSpaceLocator extends Locator {
   }
 }
 
-/** No offset between the cards of the pile: the top card lies exactly on the dashed space of the scroll */
+/** The two draw piles on their spaces of the scroll (the lower one is the dashed space); no offset between their cards */
 export class TheoryDeckLocator extends DeckLocator {
   /** The help of a draw pile or of a supply of identical pieces is not browsed from piece to piece */
   navigationSorts = []
 
-  coordinates = onJourneyBoard(theoryDeckOnBoard)
+  getCoordinates(location: Location) {
+    return onJourneyBoard(theoryDeckOnBoard[(location.id as TheoryPile) ?? TheoryPile.First])
+  }
+
   rotateZ = JOURNEY_ROTATION
   gap = { x: 0, y: 0 }
 }

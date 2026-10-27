@@ -49,7 +49,7 @@ export const journeyRows = [-3.5, 1.51, 6.49]
  * its beige band on the beige band of the red tab printed at the right edge (from 532, 732 and 935 px). The draw pile,
  * all red, on the top of its space (57 px).
  */
-export const theoryDeckOnBoard = { x: 13.04, y: -9.02 }
+export const theoryDeckOnBoard: Record<number, XYCoordinates> = { 1: { x: 13.04, y: -9.02 }, 2: { x: 13.04, y: -5.4 } }
 export const theoryDisplayOnBoard = [-1.02, 2.98, 7.04].map((y) => ({ x: 13.04, y }))
 export const guideSupplyOnBoard = { x: -11.87, y: -7.23 }
 export const publicationSupplyOnBoard = { x: -12.6, y: 0.76 }

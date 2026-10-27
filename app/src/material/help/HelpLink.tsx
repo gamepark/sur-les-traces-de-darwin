@@ -13,13 +13,18 @@ import { theoryChapter } from './labels'
  * A word of a help that opens the help it refers to (a notion, a piece, a chapter), keeping the help displayed: the back
  * arrow of the dialog returns to it. Written in the red of the wax, underlined with dots.
  */
-export const HelpLink: FC<{ move: MaterialMove; children?: ReactNode }> = ({ move, children }) => (
-  <PlayMoveButton css={linkCss} move={move} transient>
+export const HelpLink: FC<{ move: MaterialMove; bare?: boolean; children?: ReactNode }> = ({ move, bare, children }) => (
+  <PlayMoveButton css={[linkCss, bare && bareCss]} move={move} transient>
     {children}
   </PlayMoveButton>
 )
 
-export const TopicLink: FC<{ topic: HelpTopic; children?: ReactNode }> = ({ topic, children }) => <HelpLink move={topicHelp(topic)}>{children}</HelpLink>
+/** A link to the help of a notion; bare around a badge, which is clickable as a whole */
+export const TopicLink: FC<{ topic: HelpTopic; bare?: boolean; children?: ReactNode }> = ({ topic, bare, children }) => (
+  <HelpLink move={topicHelp(topic)} bare={bare}>
+    {children}
+  </HelpLink>
+)
 
 export const PieceLink: FC<{ type: MaterialType; id?: number; children?: ReactNode }> = ({ type, id, children }) => (
   <HelpLink move={materialHelp(type, id)}>{children}</HelpLink>
@@ -55,5 +60,18 @@ const linkCss = css`
     background: none;
     border-bottom-style: solid;
     color: ${wax};
+  }
+`
+
+/** A badge as a link: no underline, the badge darkens a little on hover */
+const bareCss = css`
+  &&& {
+    border-bottom: 0;
+  }
+
+  &&&:hover > span,
+  &&&:focus > span {
+    background: #f6e7c8;
+    box-shadow: inset 0 0 0 0.07em ${wax};
   }
 `

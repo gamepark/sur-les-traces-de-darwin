@@ -109,10 +109,10 @@ const AnimalHelp: FC<{ tile: Tile; location?: AnimalLocation; actions: ReactNode
       actions={actions}
       badges={
         <>
-          <TopicLink topic={HelpTopic.Ecosystems}>
+          <TopicLink topic={HelpTopic.Ecosystems} bare>
             <Badge icon={<EcosystemIcon ecosystem={ecosystem!} />}>{ecosystemName(t, ecosystem!)}</Badge>
           </TopicLink>
-          <TopicLink topic={HelpTopic.AnimalClasses}>
+          <TopicLink topic={HelpTopic.AnimalClasses} bare>
             <Badge icon={<ClassIcon animalClass={animalClass!} />}>{className(t, animalClass!)}</Badge>
           </TopicLink>
         </>

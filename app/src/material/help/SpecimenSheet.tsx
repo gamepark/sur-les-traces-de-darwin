@@ -90,7 +90,7 @@ const badgeCss = css`
   display: inline-flex;
   align-items: center;
   gap: 0.35em;
-  padding: 0.1em 0.7em 0.1em 0.4em;
+  padding: 0.3em 0.7em 0.3em 0.45em;
   border-radius: 1em;
   background: #fffaf0;
   box-shadow: inset 0 0 0 0.07em #c9a98a;
