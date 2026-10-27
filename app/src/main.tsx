@@ -1,7 +1,10 @@
 import { SurLesTracesDeDarwinOptionsSpecV2 } from '@gamepark/sur-les-traces-de-darwin/SurLesTracesDeDarwinOptions'
+import { SurLesTracesDeDarwinBot } from '@gamepark/sur-les-traces-de-darwin/SurLesTracesDeDarwinBot'
 import { SurLesTracesDeDarwinRules } from '@gamepark/sur-les-traces-de-darwin/SurLesTracesDeDarwinRules'
 import { SurLesTracesDeDarwinSetup } from '@gamepark/sur-les-traces-de-darwin/SurLesTracesDeDarwinSetup'
 import { GameProvider } from '@gamepark/react-game'
+import { MaterialGame } from '@gamepark/rules-api'
+import { PlayerColor } from '@gamepark/sur-les-traces-de-darwin/PlayerColor'
 import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
 import { gameAnimations } from './animations/GameAnimations'
@@ -27,6 +30,7 @@ createRoot(document.getElementById('root')!).render(
       scoring={new DarwinScoring()}
       logs={new DarwinLogs()}
       rulesHelp={rulesHelp}
+      ai={(game: MaterialGame, player: PlayerColor) => Promise.resolve(new SurLesTracesDeDarwinBot(player).run(game))}
     >
       <App />
     </GameProvider>

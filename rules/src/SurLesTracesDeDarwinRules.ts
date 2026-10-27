@@ -62,7 +62,8 @@ export class SurLesTracesDeDarwinRules
     return
   }
 
+  /** About 30 minutes for 12 turns each (box): 45 s more on each turn */
   giveTime(): number {
-    return 60
+    return 45
   }
 }
