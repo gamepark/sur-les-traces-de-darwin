@@ -86,9 +86,10 @@ export class GuideSpaceLocator extends OnNotebookLocator {
   gap = { x: 2.16 }
 }
 
+/** The 5 printed Compass outlines, measured on the notebook image: centred at 2012.5 px then every 196.8 px, at 2207 px */
 export class SurveySpaceLocator extends OnNotebookLocator {
-  positionOnParent = { x: 60.5, y: 94.85 }
-  gap = { x: 1.95 }
+  positionOnParent = { x: 60.42, y: 94.64 }
+  gap = { x: 1.968 }
 }
 
 /** The printed Darwin token is 4.2 cm wide: on the band of its owner it is reduced, standing out of the band */
