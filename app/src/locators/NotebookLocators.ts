@@ -87,7 +87,7 @@ export class GuideSpaceLocator extends OnNotebookLocator {
 }
 
 export class SurveySpaceLocator extends OnNotebookLocator {
-  positionOnParent = { x: 61.04, y: 94.25 }
+  positionOnParent = { x: 60.5, y: 94.85 }
   gap = { x: 1.95 }
 }
 
