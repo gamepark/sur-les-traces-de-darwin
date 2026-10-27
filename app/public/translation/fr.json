@@ -366,5 +366,7 @@
   "help.rule.chart": "Cartographie : vos <compass>boussoles</compass> × les <icon/> visibles dans votre carnet = PV.",
   "help.rule.compass": "Chaque animal marqué <icon/>, et John Henslow, donne une <compass>boussole</compass> : {max} au plus dans votre carnet.",
   "help.rule.guide": "Chaque <icon/> d’un animal ou d’un personnage engage un <guide>guide</guide> : {max} au plus, pour Naviguer ou Sonder plus tard.",
-  "help.rule.publication": "Remplissez les 4 cases d’une ligne (une <cls>classe</cls>) ou d’une colonne (un <eco>écosystème</eco>) : écrivez une <piece>Publication</piece>. Une seule fois par ligne et par colonne."
+  "help.rule.publication": "Remplissez les 4 cases d’une ligne (une <cls>classe</cls>) ou d’une colonne (un <eco>écosystème</eco>) : écrivez une <piece>Publication</piece>. Une seule fois par ligne et par colonne.",
+  "help.publication.supply": "{count, plural, =0 {Plus aucune Publication sur le plateau} one {Il reste # Publication sur le plateau} other {Il reste # Publications sur le plateau}}",
+  "help.theory-deck.count": "{count, plural, =0 {Plus aucune Théorie} one {Il reste # Théorie} other {Il reste # Théories}}"
 }

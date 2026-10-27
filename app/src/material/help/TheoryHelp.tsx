@@ -1,6 +1,7 @@
 import { MaterialHelpProps, usePlayerId, usePlayerName, useRules } from '@gamepark/react-game'
 import { Theory, TheoryDescriptions, TheoryScoring } from '@gamepark/sur-les-traces-de-darwin/material/Theory'
 import { LocationType } from '@gamepark/sur-les-traces-de-darwin/material/LocationType'
+import { MaterialType } from '@gamepark/sur-les-traces-de-darwin/material/MaterialType'
 import { PlayerColor } from '@gamepark/sur-les-traces-de-darwin/PlayerColor'
 import { ScoreHelper } from '@gamepark/sur-les-traces-de-darwin/rules/helpers/ScoreHelper'
 import { SurLesTracesDeDarwinRules } from '@gamepark/sur-les-traces-de-darwin/SurLesTracesDeDarwinRules'
@@ -47,8 +48,14 @@ export const TheoryHelp: FC<MaterialHelpProps> = ({ item, itemIndex, closeDialog
   const owner = item.location?.type === LocationType.TheorySpace ? (item.location.player as PlayerColor) : undefined
   const ownerName = usePlayerName(owner)
   if (theory === undefined) {
+    const pile = item.location?.id
+    const count = rules.material(MaterialType.Theory).location((l) => l.type === LocationType.TheoryDeck && l.id === pile).length
     return (
-      <SpecimenSheet title={t('help.theory-deck', 'The Theory draw pile')} actions={<TheoryActions itemIndex={itemIndex} closeDialog={closeDialog} />}>
+      <SpecimenSheet
+        title={t('help.theory-deck', 'The Theory draw pile')}
+        subtitle={t('help.theory-deck.count', { defaultValue: '{count, plural, =0 {No Theory left} one {# Theory left} other {# Theories left}}', count })}
+        actions={<TheoryActions itemIndex={itemIndex} closeDialog={closeDialog} />}
+      >
         <SheetSection title={t('help.theory-deck.when', 'When you develop a Theory')}>
           <SheetLine icon={<SheetIcon src={theoryBack} />}>{t('help.theory-deck.take', 'You may take the Theory on top of this pile, without knowing it, rather than one on display.')}</SheetLine>
         </SheetSection>
