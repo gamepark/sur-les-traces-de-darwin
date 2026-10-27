@@ -1,9 +1,10 @@
 import { css } from '@emotion/react'
 import { BoardDescription, ItemContext, MaterialContext } from '@gamepark/react-game'
-import { MaterialItem } from '@gamepark/rules-api'
+import { MaterialItem, MaterialMoveBuilder } from '@gamepark/rules-api'
 import { LocationType } from '@gamepark/sur-les-traces-de-darwin/material/LocationType'
 import { PlayerColor } from '@gamepark/sur-les-traces-de-darwin/PlayerColor'
 import journey from '../images/boards/journey.jpg'
+import { getMainPlayer } from '../locators/TableLayout'
 import notebookBlue from '../images/boards/notebook-blue.jpg'
 import notebookGreen from '../images/boards/notebook-green.jpg'
 import notebookPurple from '../images/boards/notebook-purple.jpg'
@@ -47,6 +48,13 @@ export class NotebookDescription extends BoardDescription<PlayerColor> {
 
   getStaticItems(context: MaterialContext) {
     return context.rules.players.map((player) => ({ id: player, location: { type: LocationType.Notebook, player } }))
+  }
+
+  /** A click on a small notebook shows it large, like its band; on the notebook shown large, it opens its help */
+  displayHelp(item: MaterialItem, context: ItemContext) {
+    const player = item.location.player as PlayerColor
+    if (player !== getMainPlayer(context)) return MaterialMoveBuilder.changeView(player)
+    return super.displayHelp(item, context)
   }
 }
 
