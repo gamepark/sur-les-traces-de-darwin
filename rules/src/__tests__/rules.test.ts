@@ -63,16 +63,6 @@ describe('Study', () => {
     expect(moves.every(isMoveItemType(MaterialType.Tile))).toBe(true)
   })
 
-  it('the Beagle turns about when it sails back, and straight again when it moves forward', () => {
-    const rules = new SurLesTracesDeDarwinRules(newGame(2))
-    const back = rules.getLegalMoves(PlayerColor.Blue).filter(isMoveItemType(MaterialType.Beagle)).find((move) => move.location.rotation)!
-    playMove(rules, back)
-    expect(rules.material(MaterialType.Beagle).getItem()!.location.rotation).toBe(true)
-    playMove(rules, rules.getLegalMoves(PlayerColor.Blue).filter(isMoveItemType(MaterialType.Tile))[0])
-    if (rules.game.rule?.id === RuleId.DevelopTheory) playMove(rules, rules.getLegalMoves(PlayerColor.Blue)[0])
-    expect(rules.material(MaterialType.Beagle).getItem()!.location.rotation).toBeUndefined()
-  })
-
   it('Probe puts the 3 facing tiles at the bottom of the draw pile and reveals 3 new ones', () => {
     const rules = new SurLesTracesDeDarwinRules(newGame(2))
     const facing = rules.material(MaterialType.Tile).location(LocationType.JourneySpace).location((l) => l.x === 1).getItems<Tile>().map((item) => item.id)

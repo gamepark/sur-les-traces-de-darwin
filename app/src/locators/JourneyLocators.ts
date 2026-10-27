@@ -60,14 +60,12 @@ export class BeagleSpaceLocator extends Locator {
   }
 
   /**
-   * The Beagle is printed with its bow to the left: turned about (a half turn about the vertical axis) it sails forward.
-   * Sailing back with a Guide it shows its printed side, bow backwards. The turn is part of the move, never done once
-   * arrived; the framework drops the rotations to lay the buttons, so they are not mirrored.
+   * The Beagle is printed with its bow to the left: turned about (a half turn about the vertical axis), its bow follows
+   * the arrows, even when it sails back with a Guide. The framework drops the rotations to lay the buttons, so they are
+   * not mirrored.
    */
   placeItem(item: MaterialItem, context: ItemContext) {
-    const transform = super.placeItem(item, context)
-    transform.push(`rotateY(${item.location.rotation ? 0 : 180}deg)`)
-    return transform
+    return [...super.placeItem(item, context), 'rotateY(180deg)']
   }
 }
 
