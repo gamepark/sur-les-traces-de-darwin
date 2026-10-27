@@ -124,11 +124,11 @@ export const tokenCss = css`
   }
 `
 
+/** The oval portrait of a Guide: its own proportions, the ellipse drawn by the CSS */
 export const roundCss = css`
   && {
-    width: 1.15em;
+    width: auto;
     border-radius: 50%;
-    object-fit: cover;
   }
 `
 

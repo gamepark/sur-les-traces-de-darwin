@@ -20,7 +20,7 @@ export const Who: FC<{ player?: PlayerColor }> = ({ player }) => {
 }
 
 /** The name of a piece in the journal opens its help: what happened is a click away from what it means */
-const HelpLink: FC<{ type: MaterialType; id: number; children: ReactNode }> = ({ type, id, children }) => (
+const HelpLink: FC<{ type: MaterialType; id?: number; children?: ReactNode }> = ({ type, id, children }) => (
   <PlayMoveButton css={linkCss} move={displayMaterialHelp(type, { id })} transient>
     {children}
   </PlayMoveButton>
@@ -35,6 +35,13 @@ export const TileLink: FC<{ tile: Tile }> = ({ tile }) => {
     </HelpLink>
   )
 }
+
+/** The Beagle named in the journal opens its help */
+export const BeagleLink: FC<{ children?: ReactNode }> = ({ children }) => (
+  <HelpLink type={MaterialType.Beagle} id={undefined}>
+    {children}
+  </HelpLink>
+)
 
 export const TheoryLink: FC<{ theory: Theory }> = ({ theory }) => {
   const { t } = useTranslation()

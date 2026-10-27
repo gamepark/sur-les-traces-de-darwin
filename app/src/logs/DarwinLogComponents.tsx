@@ -17,7 +17,7 @@ import { tileImages } from '../material/TileImages'
 import { guideDescription, publicationDescription } from '../material/TokenDescriptions'
 import { leather } from '../panels/leather'
 import { isGain } from './logHelpers'
-import { TheoryLink, TileLink, Who } from './LogLinks'
+import { BeagleLink, TheoryLink, TileLink, Who } from './LogLinks'
 import { gainCss, nameCss, pinCss, roundCss, shipCss, theoryThumbCss, thumbCss, tokenCss } from './logs.css'
 
 const rulesOf = (game: MaterialGame) => new SurLesTracesDeDarwinRules(game)
@@ -94,9 +94,9 @@ export const SailLog: FC<MaterialLogProps<MoveItem>> = ({ move, context }) => {
       <GuideThumb game={context.game} />
       <span>
         {move.location.x === (from + 1) % BEAGLE_SPACES ? (
-          <Trans i18nKey="log.sail.forward" defaults="sails one space forward with a Guide" />
+          <Trans i18nKey="log.sail.forward" defaults="sails the <beagle>Beagle</beagle> one space forward with a Guide" components={{ beagle: <BeagleLink /> }} />
         ) : (
-          <Trans i18nKey="log.sail.back" defaults="sails one space back with a Guide" />
+          <Trans i18nKey="log.sail.back" defaults="sails the <beagle>Beagle</beagle> one space back with a Guide" components={{ beagle: <BeagleLink /> }} />
         )}
       </span>
     </>
@@ -108,7 +108,7 @@ export const ProbeLog: FC<MaterialLogProps> = ({ context }) => (
   <>
     <GuideThumb game={context.game} />
     <span>
-      <Trans i18nKey="log.probe" defaults="probes with a Guide: 3 new tiles face the Beagle" />
+      <Trans i18nKey="log.probe" defaults="probes with a Guide: 3 new tiles face the <beagle>Beagle</beagle>" components={{ beagle: <BeagleLink /> }} />
     </span>
   </>
 )
