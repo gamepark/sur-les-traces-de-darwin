@@ -6,9 +6,10 @@ import { ScoreHelper } from '@gamepark/sur-les-traces-de-darwin/rules/helpers/Sc
 import { SurLesTracesDeDarwinRules } from '@gamepark/sur-les-traces-de-darwin/SurLesTracesDeDarwinRules'
 import { TFunction } from 'i18next'
 import { FC } from 'react'
-import { useTranslation } from 'react-i18next'
+import { Trans, useTranslation } from 'react-i18next'
 import theoryBack from '../../images/theories/theory-back.webp'
 import { TheoryActions } from './HelpActions'
+import { TileIconLink } from './TileIconLink'
 import { className, ecosystemName, theoryChapter, theoryTitle } from './labels'
 import { SheetIcon, SheetLine, SheetSection, SpecimenSheet } from './SpecimenSheet'
 
@@ -30,11 +31,11 @@ const theoryRule = (t: TFunction, theory: Theory) => {
     case TheoryScoring.Theory:
       return t('help.theory.theories', { defaultValue: '{vp} VP per Theory you developed, this one included.', vp })
     case TheoryScoring.GuideIcon:
-      return t('help.theory.guides', { defaultValue: '{vp} VP per Guide icon visible on your tiles (not per Guide token).', vp })
+      return <Trans i18nKey="help.theory.guides" defaults="{vp} VP per <icon/> visible on your tiles (not per Guide token)." values={{ vp }} components={{ icon: <TileIconLink icon="guide" /> }} />
     case TheoryScoring.Publication:
       return t('help.theory.publications', { defaultValue: '{vp} VP per Publication you wrote.', vp })
     case TheoryScoring.Emblematic:
-      return t('help.theory.emblematic', { defaultValue: '{vp} VP per visible emblematic animal.', vp })
+      return <Trans i18nKey="help.theory.emblematic" defaults="{vp} VP per visible emblematic animal (<icon/>)." values={{ vp }} components={{ icon: <TileIconLink icon="crown" /> }} />
   }
 }
 

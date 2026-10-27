@@ -4,16 +4,15 @@ import { Theory, TheoryDescriptions, TheoryScoring } from '@gamepark/sur-les-tra
 import { AnimalClass, Ecosystem } from '@gamepark/sur-les-traces-de-darwin/material/Tile'
 import { FC, Fragment } from 'react'
 import { Trans, useTranslation } from 'react-i18next'
-import chart from '../../images/icons/chart.webp'
 import discovery from '../../images/icons/discovery.webp'
 import emblematic from '../../images/icons/emblematic.webp'
 import guideIcon from '../../images/icons/guide-icon.jpg'
 import theoryBack from '../../images/theories/theory-back.webp'
-import compass from '../../images/tokens/compass.webp'
 import publication from '../../images/tokens/publication-1.webp'
 import { ChapterLink, PieceLink } from './HelpLink'
 import { className, ecosystemName } from './labels'
 import { ClassIcon, EcosystemIcon } from './LabelIcons'
+import { ChartRule, CompassRule, GuideRule } from './RuleLines'
 import { Badge, SheetIcon, SheetLine, SheetSection, SpecimenSheet } from './SpecimenSheet'
 
 /** The chapters that count a family of animals, each one a link to its help */
@@ -93,12 +92,8 @@ export const TileIconsHelp: FC = () => {
   return (
     <SpecimenSheet title={t('help.icons.title', 'The icons of the tiles')} subtitle={t('help.icons.subtitle', 'What an animal or a character brings')}>
       <SheetSection title={t('help.when-studied', 'When you study it')}>
-        <SheetLine icon={<SheetIcon src={compass} />}>
-          <Trans i18nKey="help.icons.compass" defaults="Compass: take a <piece>Compass</piece> (5 at most)." components={{ piece: <PieceLink type={MaterialType.Compass} /> }} />
-        </SheetLine>
-        <SheetLine icon={<SheetIcon src={guideIcon} oval />}>
-          <Trans i18nKey="help.icons.guide" defaults="Guide: hire a <piece>Guide</piece> (2 at most), to Sail or Probe later." components={{ piece: <PieceLink type={MaterialType.Guide} id={1} /> }} />
-        </SheetLine>
+        <CompassRule />
+        <GuideRule />
         <SheetLine icon={<SheetIcon src={emblematic} />}>
           <Trans
             i18nKey="help.icons.emblematic"
@@ -109,7 +104,7 @@ export const TileIconsHelp: FC = () => {
       </SheetSection>
       <SheetSection title={t('help.at-the-end', 'At the end of the game')}>
         <SheetLine icon={<SheetIcon src={discovery} />}>{t('help.icons.discovery', 'Laurels: Discovery, the VP of the animal, while it is visible.')}</SheetLine>
-        <SheetLine icon={<SheetIcon src={chart} />}>{t('help.icons.chart', 'Chart: 1 VP per Compass you have, while it is visible.')}</SheetLine>
+        <ChartRule />
         <SheetLine icon={<SheetIcon src={emblematic} />}>
           <Trans i18nKey="help.icons.emblematic.end" defaults="Crown: counts for <chapter/> while it is visible." components={{ chapter: <ChapterLink theory={Theory.Conclusion} /> }} />
         </SheetLine>

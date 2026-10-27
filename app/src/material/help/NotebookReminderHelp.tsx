@@ -1,20 +1,17 @@
 import { LocationHelpProps, usePlayerId, usePlayerName, useRules } from '@gamepark/react-game'
 import { MaterialType } from '@gamepark/sur-les-traces-de-darwin/material/MaterialType'
-import { Theory } from '@gamepark/sur-les-traces-de-darwin/material/Theory'
 import { PlayerColor } from '@gamepark/sur-les-traces-de-darwin/PlayerColor'
 import { MAX_COMPASSES, MAX_GUIDES, NotebookHelper } from '@gamepark/sur-les-traces-de-darwin/rules/helpers/NotebookHelper'
-import { PUBLICATION_VP, ScoreHelper } from '@gamepark/sur-les-traces-de-darwin/rules/helpers/ScoreHelper'
+import { ScoreHelper } from '@gamepark/sur-les-traces-de-darwin/rules/helpers/ScoreHelper'
 import { SurLesTracesDeDarwinRules } from '@gamepark/sur-les-traces-de-darwin/SurLesTracesDeDarwinRules'
 import { FC } from 'react'
 import { Trans, useTranslation } from 'react-i18next'
-import chart from '../../images/icons/chart.webp'
+import guideIcon from '../../images/icons/guide-icon.jpg'
 import beagle from '../../images/tokens/beagle.webp'
-import compass from '../../images/tokens/compass.webp'
-import publication from '../../images/tokens/publication-1.webp'
-import guide from '../../images/tokens/guide-1.jpg'
 import { GuideActions } from './HelpActions'
-import { ChapterLink, PieceLink, TopicLink } from './HelpLink'
-import { HelpTopic, NotebookReminder } from './helpTopics'
+import { PieceLink } from './HelpLink'
+import { NotebookReminder } from './helpTopics'
+import { ChartRule, CompassRule, PublicationRule, PublicationScoreRule } from './RuleLines'
 import { SheetIcon, SheetLine, SheetSection, SpecimenSheet } from './SpecimenSheet'
 
 /** The help of a rule reminder printed at the foot of a notebook */
@@ -51,7 +48,7 @@ const GuidesReminderHelp: FC<{ player: PlayerColor; closeDialog: () => void }> =
     >
       <SheetSection title={t('help.reminder.guides.when', 'At the start of your turn')}>
         <SheetLine
-          icon={<SheetIcon src={guide} round />}
+          icon={<SheetIcon src={guideIcon} oval />}
           now={mine ? t('help.guide.count', { defaultValue: 'You have {count} of 2.', count: guides }) : t('help.guide.count.other', { defaultValue: '{player} has {count} of 2.', player: name, count: guides })}
         >
           <Trans i18nKey="help.reminder.guides.spend" defaults="You may give back one <guide>Guide</guide> to the board, a single one per turn ({max} at most in your notebook)." values={{ max: MAX_GUIDES }} components={guideLink} />
@@ -72,24 +69,10 @@ const ChartReminderHelp: FC<{ player: PlayerColor }> = ({ player }) => {
   return (
     <SpecimenSheet title={t('help.reminder.chart', 'Charting')} subtitle={t('help.reminder.subtitle', 'Reminder printed in the notebook')}>
       <SheetSection title={t('help.at-the-end', 'At the end of the game')}>
-        <SheetLine
-          icon={<SheetIcon src={chart} />}
+        <ChartRule
           now={mine ? t('help.reminder.chart.now', { defaultValue: 'Now: {vp} VP for you.', vp }) : t('help.reminder.chart.now.other', { defaultValue: 'Now: {vp} VP for {player}.', vp, player: name })}
-        >
-          <Trans
-            i18nKey="help.reminder.chart.rule"
-            defaults="Your Compasses × the <icons>Chart icons</icons> visible in your notebook = VP."
-            components={{ icons: <TopicLink topic={HelpTopic.TileIcons} /> }}
-          />
-        </SheetLine>
-        <SheetLine icon={<SheetIcon src={compass} />} now={t('help.reminder.compasses', { defaultValue: '{count, plural, one {# Compass} other {# Compasses}} of {max}.', count: compasses, max: MAX_COMPASSES })}>
-          <Trans
-            i18nKey="help.reminder.chart.compass"
-            defaults="Each animal with a Compass icon gives one, laid on these spaces: {max} at most. See the <compass>Compass</compass>."
-            values={{ max: MAX_COMPASSES }}
-            components={{ compass: <PieceLink type={MaterialType.Compass} /> }}
-          />
-        </SheetLine>
+        />
+        <CompassRule now={t('help.reminder.compasses', { defaultValue: '{count, plural, one {# Compass} other {# Compasses}} of {max}.', count: compasses, max: MAX_COMPASSES })} />
       </SheetSection>
     </SpecimenSheet>
   )
@@ -103,21 +86,12 @@ const PublicationReminderHelp: FC<{ player: PlayerColor }> = ({ player }) => {
   return (
     <SpecimenSheet title={t('help.reminder.publications', 'Publications')} subtitle={t('help.reminder.subtitle', 'Reminder printed in the notebook')}>
       <SheetSection title={t('help.reminder.publications.write', 'Write a Publication')}>
-        <SheetLine
-          icon={<SheetIcon src={publication} />}
+        <PublicationRule
           now={mine ? t('help.publication.count', { defaultValue: 'You wrote {count}.', count }) : t('help.publication.count.other', { defaultValue: '{player} wrote {count}.', player: name, count })}
-        >
-          <Trans
-            i18nKey="help.reminder.publications.rule"
-            defaults="Fill the 4 spaces of a row (a <cls>class</cls>) or of a column (an <eco>ecosystem</eco>): write a <piece>Publication</piece>, laid on this book. Only once per row and per column."
-            components={{ cls: <TopicLink topic={HelpTopic.AnimalClasses} />, eco: <TopicLink topic={HelpTopic.Ecosystems} />, piece: <PieceLink type={MaterialType.Publication} id={1} /> }}
-          />
-        </SheetLine>
+        />
       </SheetSection>
       <SheetSection title={t('help.at-the-end', 'At the end of the game')}>
-        <SheetLine icon={<SheetIcon src={publication} />}>
-          <Trans i18nKey="help.publication.end" defaults="{vp} VP per Publication; <chapter/> counts them too." values={{ vp: PUBLICATION_VP }} components={{ chapter: <ChapterLink theory={Theory.Recapitulation} /> }} />
-        </SheetLine>
+        <PublicationScoreRule />
       </SheetSection>
     </SpecimenSheet>
   )

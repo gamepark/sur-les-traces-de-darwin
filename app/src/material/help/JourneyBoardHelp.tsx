@@ -5,9 +5,9 @@ import { SurLesTracesDeDarwinRules } from '@gamepark/sur-les-traces-de-darwin/Su
 import { FC } from 'react'
 import { Trans, useTranslation } from 'react-i18next'
 import theoryBack from '../../images/theories/theory-back.webp'
+import guideIcon from '../../images/icons/guide-icon.jpg'
 import beagle from '../../images/tokens/beagle.webp'
 import compass from '../../images/tokens/compass.webp'
-import guide from '../../images/tokens/guide-1.jpg'
 import publication from '../../images/tokens/publication-1.webp'
 import { PieceLink, TopicLink } from './HelpLink'
 import { HelpTopic } from './helpTopics'
@@ -35,7 +35,7 @@ export const JourneyBoardHelp: FC = () => {
         <SheetLine icon={<SheetIcon src={beagle} />}>
           {t('help.journey.sail', 'Then the Beagle sails forward, following the arrows, as many spaces as the distance of the tile you took: 1, 2 or 3.')}
         </SheetLine>
-        <SheetLine icon={<SheetIcon src={guide} round />}>
+        <SheetLine icon={<SheetIcon src={guideIcon} oval />}>
           <Trans
             i18nKey="help.journey.guide"
             defaults="Before that, a <guide>Guide</guide> lets you Sail it one space back or forward, or Probe the 3 facing tiles."
@@ -60,7 +60,7 @@ export const JourneyBoardHelp: FC = () => {
         </SheetLine>
       </SheetSection>
       <SheetSection title={t('help.journey.supplies', 'The supplies')}>
-        <SheetLine icon={<SheetIcon src={guide} round />}>
+        <SheetLine icon={<SheetIcon src={guideIcon} oval />}>
           <Trans i18nKey="help.journey.supply.guides" defaults="In the medallion, the <piece>Guides</piece> to hire." components={{ piece: <PieceLink type={MaterialType.Guide} id={1} /> }} />
         </SheetLine>
         <SheetLine icon={<SheetIcon src={publication} />}>

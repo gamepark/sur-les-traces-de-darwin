@@ -9,7 +9,6 @@ import { PUBLICATION_VP } from '@gamepark/sur-les-traces-de-darwin/rules/helpers
 import { SurLesTracesDeDarwinRules } from '@gamepark/sur-les-traces-de-darwin/SurLesTracesDeDarwinRules'
 import { FC, ReactNode } from 'react'
 import { Trans, useTranslation } from 'react-i18next'
-import chart from '../../images/icons/chart.webp'
 import guideIcon from '../../images/icons/guide-icon.jpg'
 import { discoveryIcons } from './discoveryIcons'
 import emblematicIcon from '../../images/icons/emblematic.webp'
@@ -18,6 +17,8 @@ import compass from '../../images/tokens/compass.webp'
 import darwin from '../../images/tokens/darwin.webp'
 import publication from '../../images/tokens/publication-1.webp'
 import { TileActions } from './HelpActions'
+import { ChartRule } from './RuleLines'
+import { TileIconLink } from './TileIconLink'
 import { ChapterLink, PieceLink, TopicLink } from './HelpLink'
 import { HelpTopic } from './helpTopics'
 import { className, ecosystemName, theoryChapter } from './labels'
@@ -177,11 +178,7 @@ const AnimalHelp: FC<{ tile: Tile; location?: AnimalLocation; actions: ReactNode
             <Trans i18nKey="help.discovery" defaults="<icons>Discovery</icons>: {vp} VP while it is visible." values={{ vp: discovery }} components={links} />
           </SheetLine>
         )}
-        {isChart && (
-          <SheetLine icon={<SheetIcon src={chart} />} now={notebook && t('help.chart.now', { defaultValue: 'You have {count} Compasses.', count: notebook.compassCount })}>
-            <Trans i18nKey="help.chart" defaults="<icons>Chart</icons>: 1 VP per <compass>Compass</compass> while it is visible." components={links} />
-          </SheetLine>
-        )}
+        {isChart && <ChartRule now={notebook && t('help.chart.now', { defaultValue: 'You have {count} Compasses.', count: notebook.compassCount })} />}
         {emblematic && <SheetLine icon={<SheetIcon src={emblematicIcon} />}><Trans i18nKey="help.emblematic.end" defaults="Counts for <chapter/> (emblematic animals) while it is visible." components={{ chapter: <ChapterLink theory={Theory.Conclusion} /> }} /></SheetLine>}
         <SheetLine
           icon={<SheetIcon src={theoryBack} />}
@@ -235,9 +232,9 @@ const CharacterHelp: FC<{ tile: Tile; owner?: number; actions: ReactNode }> = ({
         )}
       </SheetSection>
       <SheetSection title={t('help.at-the-end', 'At the end of the game')}>
-        {isChart && <SheetLine icon={<SheetIcon src={chart} />}><Trans i18nKey="help.chart" defaults="<icons>Chart</icons>: 1 VP per <compass>Compass</compass> while it is visible." components={links} /></SheetLine>}
+        {isChart && <ChartRule />}
         {!!discovery && <SheetLine icon={<SheetIcon src={discoveryIcons[discovery]} />}>{t('help.character.vp', { defaultValue: '{vp} VP in the Discoveries category.', vp: discovery })}</SheetLine>}
-        {!!guides && <SheetLine icon={<SheetIcon src={guideIcon} oval />}><Trans i18nKey="help.guide-icon" defaults="Each <icons>Guide</icons> icon counts for <chapter/>." components={{ ...links, chapter: <ChapterLink theory={Theory.MorphologyAndEmbryology} /> }} /></SheetLine>}
+        {!!guides && <SheetLine icon={<SheetIcon src={guideIcon} oval />}><Trans i18nKey="help.guide-icon" defaults="Each <icon/> counts for <chapter/>." components={{ icon: <TileIconLink icon="guide" />, chapter: <ChapterLink theory={Theory.MorphologyAndEmbryology} /> }} /></SheetLine>}
         <SheetLine>{t('help.character.limit', 'A naturalist may be inspired by 3 characters at most.')}</SheetLine>
       </SheetSection>
     </SpecimenSheet>

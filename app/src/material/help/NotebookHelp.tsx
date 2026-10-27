@@ -5,9 +5,9 @@ import { MAX_CHARACTERS, MAX_THEORIES } from '@gamepark/sur-les-traces-de-darwin
 import { FC } from 'react'
 import { Trans, useTranslation } from 'react-i18next'
 import character from '../../images/icons/character.jpg'
+import guideIcon from '../../images/icons/guide-icon.jpg'
 import chart from '../../images/icons/chart.webp'
 import theoryBack from '../../images/theories/theory-back.webp'
-import guide from '../../images/tokens/guide-1.jpg'
 import publication from '../../images/tokens/publication-1.webp'
 import { HelpLink, PieceLink, TopicLink } from './HelpLink'
 import { HelpTopic, NotebookReminder, reminderHelp } from './helpTopics'
@@ -47,7 +47,7 @@ export const NotebookHelp: FC<MaterialHelpProps> = ({ item }) => {
         </SheetLine>
       </SheetSection>
       <SheetSection title={t('help.notebook.reminders', 'At the foot of the notebook')}>
-        <SheetLine icon={<SheetIcon src={guide} round />}>
+        <SheetLine icon={<SheetIcon src={guideIcon} oval />}>
           <Trans i18nKey="help.notebook.guides" defaults="Your Guides, and the reminder <reminder>Using a Guide</reminder>." components={{ reminder: <HelpLink move={reminderHelp(player, NotebookReminder.Guides)} /> }} />
         </SheetLine>
         <SheetLine icon={<SheetIcon src={chart} />}>
