@@ -97,12 +97,12 @@ export class SurveySpaceLocator extends OnNotebookLocator {
 const DARWIN_ON_BAND_SCALE = 0.6
 const DARWIN_TOKEN_WIDTH = 4.24
 
-/** The Darwin token straddles the right end of the band of the naturalist who controls it, above the band (laid 10 em up), standing straight */
+/** The Darwin token straddles the right end of the band of the naturalist who controls it, above the band (laid 1 em up), standing straight */
 export class DarwinTokenSpaceLocator extends Locator {
   getCoordinates(location: Location, context: MaterialContext) {
     const { x, y, scale, rotation } = getNotebookPlacement(location.player!, context)
     const onBand = { x: (BOARD_WIDTH * scale) / 2 - (DARWIN_TOKEN_WIDTH * DARWIN_ON_BAND_SCALE) / 2 - 0.15, y: -(BOARD_HEIGHT * scale) / 2 - BAND_HEIGHT / 2 }
-    return { ...rotateAround({ x, y }, onBand, rotation), z: 11 }
+    return { ...rotateAround({ x, y }, onBand, rotation), z: 2 }
   }
 
   placeItem(item: MaterialItem, context: ItemContext) {

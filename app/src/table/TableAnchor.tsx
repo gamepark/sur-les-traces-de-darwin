@@ -6,7 +6,8 @@ import { FC, HTMLAttributes } from 'react'
 import { tablePosition } from '../locators/TableLayout'
 
 /**
- * Lays its content on the table at the given coordinates (its top left corner), in table em, above the material.
+ * Lays its content on the table at the given coordinates (its top left corner), in table em, just above the material:
+ * low enough for a piece flying to a notebook to pass over it.
  * The styles given to the anchor apply to its inner wrapper, so that a font size does not move it.
  */
 export const TableAnchor: FC<{ position: XYCoordinates } & HTMLAttributes<HTMLDivElement>> = ({ position, children, ...props }) => {
@@ -20,5 +21,5 @@ export const TableAnchor: FC<{ position: XYCoordinates } & HTMLAttributes<HTMLDi
 
 const anchorCss = css`
   position: absolute;
-  transform: translateZ(10em);
+  transform: translateZ(1em);
 `
