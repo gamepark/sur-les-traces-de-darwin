@@ -52,7 +52,7 @@ export const Badge: FC<{ icon?: ReactNode; children?: ReactNode }> = ({ icon, ch
 )
 
 /** A small picture of the material, in a square box so that any shape keeps its proportions */
-export const SheetIcon: FC<{ src: string; round?: boolean }> = ({ src, round }) => <img src={src} alt="" css={[iconCss, round && roundCss]} />
+export const SheetIcon: FC<{ src: string; round?: boolean; oval?: boolean }> = ({ src, round, oval }) => <img src={src} alt="" css={[iconCss, round && roundCss, oval && ovalCss]} />
 
 const sheetCss = css`
   min-width: 26em;
@@ -170,5 +170,13 @@ const roundCss = css`
   && {
     border-radius: 50%;
     object-fit: cover;
+  }
+`
+
+/** An oval printed icon (the Guide icon of the tiles): its own proportions, the ellipse drawn by the CSS */
+const ovalCss = css`
+  && {
+    width: auto;
+    border-radius: 50%;
   }
 `

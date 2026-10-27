@@ -1,4 +1,3 @@
-import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
 import { getEnumValues } from '@gamepark/rules-api'
 import { MaterialType } from '@gamepark/sur-les-traces-de-darwin/material/MaterialType'
 import { Theory, TheoryDescriptions, TheoryScoring } from '@gamepark/sur-les-traces-de-darwin/material/Theory'
@@ -8,12 +7,13 @@ import { Trans, useTranslation } from 'react-i18next'
 import chart from '../../images/icons/chart.webp'
 import discovery from '../../images/icons/discovery.webp'
 import emblematic from '../../images/icons/emblematic.webp'
+import guideIcon from '../../images/icons/guide-icon.jpg'
 import theoryBack from '../../images/theories/theory-back.webp'
 import compass from '../../images/tokens/compass.webp'
-import guide from '../../images/tokens/guide-1.jpg'
 import publication from '../../images/tokens/publication-1.webp'
 import { ChapterLink, PieceLink } from './HelpLink'
-import { className, classIcons, ecosystemIcons, ecosystemName } from './labels'
+import { className, ecosystemName } from './labels'
+import { ClassIcon, EcosystemIcon } from './LabelIcons'
 import { Badge, SheetIcon, SheetLine, SheetSection, SpecimenSheet } from './SpecimenSheet'
 
 /** The chapters that count a family of animals, each one a link to its help */
@@ -39,7 +39,7 @@ export const EcosystemsHelp: FC = () => {
       title={t('help.ecosystems.title', 'Ecosystems')}
       subtitle={t('help.ecosystems.subtitle', 'The 4 columns of your notebook')}
       badges={getEnumValues(Ecosystem).map((ecosystem) => (
-        <Badge key={ecosystem} icon={<FontAwesomeIcon icon={ecosystemIcons[ecosystem]} />}>
+        <Badge key={ecosystem} icon={<EcosystemIcon ecosystem={ecosystem} />}>
           {ecosystemName(t, ecosystem)}
         </Badge>
       ))}
@@ -67,7 +67,7 @@ export const AnimalClassesHelp: FC = () => {
       title={t('help.classes.title', 'Classes')}
       subtitle={t('help.classes.subtitle', 'The 4 rows of your notebook')}
       badges={getEnumValues(AnimalClass).map((animalClass) => (
-        <Badge key={animalClass} icon={<FontAwesomeIcon icon={classIcons[animalClass]} />}>
+        <Badge key={animalClass} icon={<ClassIcon animalClass={animalClass} />}>
           {className(t, animalClass)}
         </Badge>
       ))}
@@ -96,7 +96,7 @@ export const TileIconsHelp: FC = () => {
         <SheetLine icon={<SheetIcon src={compass} />}>
           <Trans i18nKey="help.icons.compass" defaults="Compass: take a <piece>Compass</piece> (5 at most)." components={{ piece: <PieceLink type={MaterialType.Compass} /> }} />
         </SheetLine>
-        <SheetLine icon={<SheetIcon src={guide} round />}>
+        <SheetLine icon={<SheetIcon src={guideIcon} oval />}>
           <Trans i18nKey="help.icons.guide" defaults="Guide: hire a <piece>Guide</piece> (2 at most), to Sail or Probe later." components={{ piece: <PieceLink type={MaterialType.Guide} id={1} /> }} />
         </SheetLine>
         <SheetLine icon={<SheetIcon src={emblematic} />}>
@@ -113,7 +113,7 @@ export const TileIconsHelp: FC = () => {
         <SheetLine icon={<SheetIcon src={emblematic} />}>
           <Trans i18nKey="help.icons.emblematic.end" defaults="Crown: counts for <chapter/> while it is visible." components={{ chapter: <ChapterLink theory={Theory.Conclusion} /> }} />
         </SheetLine>
-        <SheetLine icon={<SheetIcon src={guide} round />}>
+        <SheetLine icon={<SheetIcon src={guideIcon} oval />}>
           <Trans i18nKey="help.icons.guide.end" defaults="Guide: counts for <chapter/> while it is visible." components={{ chapter: <ChapterLink theory={Theory.MorphologyAndEmbryology} /> }} />
         </SheetLine>
       </SheetSection>

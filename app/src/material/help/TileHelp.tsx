@@ -1,4 +1,3 @@
-import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
 import { MaterialHelpProps, usePlayerId, usePlayerName, useRules } from '@gamepark/react-game'
 import { LocationType } from '@gamepark/sur-les-traces-de-darwin/material/LocationType'
 import { MaterialType } from '@gamepark/sur-les-traces-de-darwin/material/MaterialType'
@@ -11,6 +10,7 @@ import { SurLesTracesDeDarwinRules } from '@gamepark/sur-les-traces-de-darwin/Su
 import { FC, ReactNode } from 'react'
 import { Trans, useTranslation } from 'react-i18next'
 import chart from '../../images/icons/chart.webp'
+import guideIcon from '../../images/icons/guide-icon.jpg'
 import { discoveryIcons } from './discoveryIcons'
 import emblematicIcon from '../../images/icons/emblematic.webp'
 import theoryBack from '../../images/theories/theory-back.webp'
@@ -21,7 +21,8 @@ import publication from '../../images/tokens/publication-1.webp'
 import { TileActions } from './HelpActions'
 import { ChapterLink, PieceLink, TopicLink } from './HelpLink'
 import { HelpTopic } from './helpTopics'
-import { className, classIcons, ecosystemIcons, ecosystemName, theoryChapter } from './labels'
+import { className, ecosystemName, theoryChapter } from './labels'
+import { ClassIcon, EcosystemIcon } from './LabelIcons'
 import { Badge, SheetIcon, SheetLine, SheetSection, SpecimenSheet } from './SpecimenSheet'
 import { animalFacts, characterFacts } from './tileFacts'
 
@@ -109,10 +110,10 @@ const AnimalHelp: FC<{ tile: Tile; location?: AnimalLocation; actions: ReactNode
       badges={
         <>
           <TopicLink topic={HelpTopic.Ecosystems}>
-            <Badge icon={<FontAwesomeIcon icon={ecosystemIcons[ecosystem!]} />}>{ecosystemName(t, ecosystem!)}</Badge>
+            <Badge icon={<EcosystemIcon ecosystem={ecosystem!} />}>{ecosystemName(t, ecosystem!)}</Badge>
           </TopicLink>
           <TopicLink topic={HelpTopic.AnimalClasses}>
-            <Badge icon={<FontAwesomeIcon icon={classIcons[animalClass!]} />}>{className(t, animalClass!)}</Badge>
+            <Badge icon={<ClassIcon animalClass={animalClass!} />}>{className(t, animalClass!)}</Badge>
           </TopicLink>
         </>
       }
@@ -237,7 +238,7 @@ const CharacterHelp: FC<{ tile: Tile; owner?: number; actions: ReactNode }> = ({
       <SheetSection title={t('help.at-the-end', 'At the end of the game')}>
         {isChart && <SheetLine icon={<SheetIcon src={chart} />}><Trans i18nKey="help.chart" defaults="<icons>Chart</icons>: 1 VP per <compass>Compass</compass> while it is visible." components={links} /></SheetLine>}
         {!!discovery && <SheetLine icon={<SheetIcon src={discoveryIcons[discovery]} />}>{t('help.character.vp', { defaultValue: '{vp} VP in the Discoveries category.', vp: discovery })}</SheetLine>}
-        {!!guides && <SheetLine icon={<SheetIcon src={guide} round />}><Trans i18nKey="help.guide-icon" defaults="Each Guide <icons>icon</icons> counts for <chapter/>." components={{ ...links, chapter: <ChapterLink theory={Theory.MorphologyAndEmbryology} /> }} /></SheetLine>}
+        {!!guides && <SheetLine icon={<SheetIcon src={guideIcon} oval />}><Trans i18nKey="help.guide-icon" defaults="Each <icons>Guide</icons> icon counts for <chapter/>." components={{ ...links, chapter: <ChapterLink theory={Theory.MorphologyAndEmbryology} /> }} /></SheetLine>}
         <SheetLine>{t('help.character.limit', 'A naturalist may be inspired by 3 characters at most.')}</SheetLine>
       </SheetSection>
     </SpecimenSheet>

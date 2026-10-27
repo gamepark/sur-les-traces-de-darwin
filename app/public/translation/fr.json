@@ -216,7 +216,7 @@
   "help.theory.full": "Vous en aurez 7 : vous en rendrez une.",
   "help.take-theory": "Prenez une Théorie, exposée ou au sommet de la pioche.",
   "help.character.vp": "{vp} PV dans la catégorie Découvertes.",
-  "help.guide-icon": "Chaque <icons>icône</icons> Guide compte pour le <chapter/>.",
+  "help.guide-icon": "Chaque icône <icons>Guide</icons> compte pour le <chapter/>.",
   "help.character.limit": "Un naturaliste s’inspire de 3 personnages au plus.",
   "help.theory.class": "{vp} PV par {class} étudié, recouverts compris.",
   "help.theory.ecosystem": "{vp} PV par animal d’{ecosystem} étudié, recouverts compris.",

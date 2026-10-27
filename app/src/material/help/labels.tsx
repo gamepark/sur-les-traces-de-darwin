@@ -1,29 +1,6 @@
-import { faBug } from '@fortawesome/free-solid-svg-icons/faBug'
-import { faDove } from '@fortawesome/free-solid-svg-icons/faDove'
-import { faDragon } from '@fortawesome/free-solid-svg-icons/faDragon'
-import { faEarthAfrica } from '@fortawesome/free-solid-svg-icons/faEarthAfrica'
-import { faEarthAmericas } from '@fortawesome/free-solid-svg-icons/faEarthAmericas'
-import { faEarthAsia } from '@fortawesome/free-solid-svg-icons/faEarthAsia'
-import { faEarthOceania } from '@fortawesome/free-solid-svg-icons/faEarthOceania'
-import { faPaw } from '@fortawesome/free-solid-svg-icons/faPaw'
-import { IconDefinition } from '@fortawesome/fontawesome-svg-core'
 import { Theory } from '@gamepark/sur-les-traces-de-darwin/material/Theory'
 import { AnimalClass, Ecosystem } from '@gamepark/sur-les-traces-de-darwin/material/Tile'
 import { TFunction } from 'i18next'
-
-export const ecosystemIcons: Record<Ecosystem, IconDefinition> = {
-  [Ecosystem.America]: faEarthAmericas,
-  [Ecosystem.Africa]: faEarthAfrica,
-  [Ecosystem.Asia]: faEarthAsia,
-  [Ecosystem.Oceania]: faEarthOceania
-}
-
-export const classIcons: Record<AnimalClass, IconDefinition> = {
-  [AnimalClass.Bird]: faDove,
-  [AnimalClass.Mammal]: faPaw,
-  [AnimalClass.Reptile]: faDragon,
-  [AnimalClass.Arthropod]: faBug
-}
 
 const ecosystemNames: Record<Ecosystem, string> = {
   [Ecosystem.America]: 'America',
