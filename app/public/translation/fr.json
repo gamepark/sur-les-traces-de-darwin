@@ -1,5 +1,4 @@
 {
-  "Name": "Sur les traces de Darwin",
   "header.study.me": "Étudiez un animal ou inspirez-vous d'un personnage face au Beagle",
   "header.study": "{player} doit étudier un animal ou s’inspirer d’un personnage",
   "header.theory.me": "Développez une Théorie : prenez-en une exposée ou celle du sommet de la pioche",
@@ -12,7 +11,6 @@
   "button.study": "Étudier",
   "button.inspire": "S'inspirer",
   "button.take-theory": "Prendre",
-  "button.return-theory": "Rendre",
   "band.view": "Voir ce carnet en grand",
   "band.active": "Doit jouer",
   "tile.1.name": "Ara hyacinthe",

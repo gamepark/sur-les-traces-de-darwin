@@ -2,6 +2,7 @@ import { css } from '@emotion/react'
 import { DevToolsHub, GameTable, GameTableNavigation, useRules } from '@gamepark/react-game'
 import { SurLesTracesDeDarwinRules } from '@gamepark/sur-les-traces-de-darwin/SurLesTracesDeDarwinRules'
 import { getTableBounds } from './locators/TableLayout'
+import { TileViewer } from './dev/TileViewer'
 import { DeckLabel } from './panels/DeckLabel'
 import { NotebookBands } from './panels/NotebookBands'
 import { ViewOnMyAction } from './panels/ViewOnMyAction'
@@ -16,7 +17,11 @@ export function GameDisplay() {
         <NotebookBands />
         <DeckLabel />
         <ViewOnMyAction />
-        {process.env.NODE_ENV === 'development' && <DevToolsHub fabBottom="calc(5em)" />}
+        {process.env.NODE_ENV === 'development' && (
+          <DevToolsHub fabBottom="calc(5em)">
+            <TileViewer />
+          </DevToolsHub>
+        )}
       </GameTable>
     </>
   )
