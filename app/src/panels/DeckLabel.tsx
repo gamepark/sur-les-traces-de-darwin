@@ -6,7 +6,7 @@ import { SurLesTracesDeDarwinRules } from '@gamepark/sur-les-traces-de-darwin/Su
 import { FC, useEffect, useRef, useState } from 'react'
 import { Trans } from 'react-i18next'
 import { slipCss } from '../material/sealStyles'
-import { TILE_DECK_ROTATION, tileDeckCoordinates } from '../locators/TableLayout'
+import { rotateAround, TILE_DECK_ROTATION, tileDeckCoordinates } from '../locators/TableLayout'
 import { TableAnchor } from '../table/TableAnchor'
 import { fellFont, wax } from '../theme/logbook'
 
@@ -19,10 +19,20 @@ export const DeckLabel: FC = () => {
   const count = rules.material(MaterialType.Tile).location(LocationType.TileDeck).length
   if (!count) return null
   return (
-    <TableAnchor position={{ x: tileDeckCoordinates.x - 3.4, y: tileDeckCoordinates.y + 1.2 }} z={5} css={labelCss}>
+    <TableAnchor position={labelPosition(count)} z={5} css={labelCss}>
       <Trans i18nKey="deck.count" defaults="{n, plural, one {<count/> tile} other {<count/> tiles}}" values={{ n: count }} components={{ count: <RollingNumber value={count} /> }} />
     </TableAnchor>
   )
+}
+
+/** The deck shows up to 20 tiles, each 0.05 em up and left of the one below: the slip follows the top tile, askew like it */
+const DECK_LIMIT = 20
+const DECK_GAP = -0.05
+
+const labelPosition = (count: number) => {
+  const shift = (Math.min(count, DECK_LIMIT) - 1) * DECK_GAP
+  const top = rotateAround(tileDeckCoordinates, { x: shift, y: shift }, TILE_DECK_ROTATION)
+  return { x: top.x - 3.4, y: top.y + 1.2 }
 }
 
 /**
