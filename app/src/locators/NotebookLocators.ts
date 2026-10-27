@@ -72,8 +72,14 @@ export class CharacterSpaceLocator extends OnNotebookLocator {
  * the banner on the beige band of its tab (from 91 px, every 171.4 px), its faded end on the tab
  */
 export class TheorySpaceLocator extends OnNotebookLocator {
+  /** A dragged Theory lands on the next free tab, not anywhere on the notebook */
+  locationDescription = new DropAreaDescription({ width: 6.16, height: 3.42 })
   positionOnParent = { x: 90.45, y: 7.804 }
   gap = { y: 3.428 }
+
+  getLocationCoordinates(location: Location, context: MaterialContext, index = location.x ?? this.countListItems(location, context)) {
+    return super.getLocationCoordinates(location, context, index)
+  }
 }
 
 /** The printed book, measured on the notebook image: 195 to 496 px wide, 47 to 284 px high; the first Publication covers it exactly */
