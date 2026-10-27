@@ -39,13 +39,16 @@ const RollingNumber: FC<{ value: number }> = ({ value }) => {
     const timeout = setTimeout(() => setPrevious(undefined), ROLL_DURATION)
     return () => clearTimeout(timeout)
   }, [value])
-  const digits = String(value)
-  const before = previous !== undefined ? String(previous).padStart(digits.length, ' ') : undefined
+  // Aligned on the units: from 10 to 9, the tens roll out to nothing while the units roll from 0 to 9
+  const width = Math.max(String(value).length, previous !== undefined ? String(previous).length : 0)
+  const digits = String(value).padStart(width, ' ')
+  const before = previous !== undefined ? String(previous).padStart(width, ' ') : undefined
   return (
     <span css={numberCss}>
       {[...digits].map((digit, index) => {
-        const old = before?.[before.length - digits.length + index]
-        return <RollingDigit key={`${index}-${digits.length}`} digit={digit} old={old !== undefined && old !== digit ? old : undefined} />
+        const old = before?.[index]
+        if (digit === ' ' && (old === undefined || old === ' ')) return null
+        return <RollingDigit key={width - index} digit={digit} old={old !== undefined && old !== digit ? old : undefined} />
       })}
     </span>
   )
@@ -55,11 +58,11 @@ const RollingDigit: FC<{ digit: string; old?: string }> = ({ digit, old }) => (
   <span css={windowCss}>
     {old !== undefined && (
       <span key={`out-${old}`} css={[digitCss, outCss]}>
-        {old}
+        {old === ' ' ? ' ' : old}
       </span>
     )}
     <span key={digit} css={[digitCss, old !== undefined && inCss]}>
-      {digit}
+      {digit === ' ' ? ' ' : digit}
     </span>
   </span>
 )
