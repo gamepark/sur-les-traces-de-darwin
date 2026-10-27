@@ -1,6 +1,6 @@
 {
   "name": "@gamepark/sur-les-traces-de-darwin",
-  "version": "0.0.0",
+  "version": "0.0.1",
   "description": "The rules of Sur les traces de Darwin adapted for Game Park",
   "sideEffects": false,
   "type": "module",
