@@ -16,7 +16,7 @@ export const StudyHeader = () => {
   return itsMe ? (
     <>{t('header.study.me', 'Study an animal or take inspiration from a character facing the Beagle')}</>
   ) : (
-    <>{t('header.study', { defaultValue: '{player} studies an animal or takes inspiration from a character', player: name })}</>
+    <>{t('header.study', { defaultValue: '{player} must study an animal or take inspiration from a character', player: name })}</>
   )
 }
 
@@ -26,7 +26,7 @@ export const DevelopTheoryHeader = () => {
   return itsMe ? (
     <>{t('header.theory.me', 'Develop a Theory: take one on display or from the draw pile')}</>
   ) : (
-    <>{t('header.theory', { defaultValue: '{player} develops a Theory', player: name })}</>
+    <>{t('header.theory', { defaultValue: '{player} must develop a Theory', player: name })}</>
   )
 }
 
@@ -36,7 +36,7 @@ export const ReturnTheoryHeader = () => {
   return itsMe ? (
     <>{t('header.return-theory.me', 'You have 7 Theories: return one to the bottom of the draw pile')}</>
   ) : (
-    <>{t('header.return-theory', { defaultValue: '{player} returns a Theory', player: name })}</>
+    <>{t('header.return-theory', { defaultValue: '{player} must return a Theory to the bottom of the draw pile', player: name })}</>
   )
 }
 
