@@ -5,6 +5,7 @@ import { LocationType } from '@gamepark/sur-les-traces-de-darwin/material/Locati
 import { PlayerColor } from '@gamepark/sur-les-traces-de-darwin/PlayerColor'
 import journey from '../images/boards/journey.jpg'
 import { getMainPlayer } from '../locators/TableLayout'
+import { JourneyBoardHelp } from './help/JourneyBoardHelp'
 import { NotebookHelp } from './help/NotebookHelp'
 import notebookBlue from '../images/boards/notebook-blue.jpg'
 import notebookGreen from '../images/boards/notebook-green.jpg'
@@ -17,6 +18,7 @@ export const BOARD_WIDTH = 33.32
 export const BOARD_HEIGHT = 23.32
 
 export class JourneyBoardDescription extends BoardDescription {
+  help = JourneyBoardHelp
   width = BOARD_WIDTH
   height = BOARD_HEIGHT
   image = journey

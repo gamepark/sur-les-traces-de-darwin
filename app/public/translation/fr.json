@@ -357,5 +357,21 @@
   "help.publication.count.other": "{player} en a écrit {count}.",
   "help.reminder.publications.rule": "Remplissez les 4 cases d’une ligne (une <cls>classe</cls>) ou d’une colonne (un <eco>écosystème</eco>) : écrivez une <piece>Publication</piece>, posée sur ce livre. Une seule fois par ligne et par colonne.",
   "button.return-theory.first": "Sous la pioche du haut",
-  "button.return-theory.second": "Sous la pioche du bas"
+  "button.return-theory.second": "Sous la pioche du bas",
+  "help.journey.title": "Le plateau Voyage",
+  "help.journey.subtitle": "Le voyage du HMS Beagle, 1831-1836",
+  "help.journey.story": "Cinq ans autour du monde : l’Amérique du Sud, les Galápagos, Tahiti, la Nouvelle-Zélande, l’Australie, puis le retour à Falmouth.",
+  "help.journey.voyage": "Le voyage",
+  "help.journey.facing": "9 tuiles sont posées sur le plateau. À votre tour, prenez l’une des 3 tuiles face au <beagle>Beagle</beagle>, dans la ligne ou la colonne devant lui : étudiez un animal ou inspirez-vous d’un personnage.",
+  "help.journey.sail": "Le Beagle avance ensuite en suivant les flèches, d’autant de cases que la distance de la tuile prise : 1, 2 ou 3.",
+  "help.journey.guide": "Avant cela, un <guide>guide</guide> permet de le faire Naviguer d’une case en avant ou en arrière, ou de Sonder les 3 tuiles face à lui.",
+  "help.journey.tiles": "Une tuile de la pioche remplit ensuite la case vide. Lisez les <icons>icônes des tuiles</icons> pour savoir ce qu’elles apportent.",
+  "help.journey.theories": "Sur le parchemin",
+  "help.journey.theories.text": "Deux pioches de <theory>Théories</theory> face cachée et 3 Théories exposées. Quand vous développez une Théorie, prenez-en une exposée ou celle du dessus d’une pioche.",
+  "help.journey.supplies": "Les réserves",
+  "help.journey.supply.guides": "Dans le médaillon, les <piece>guides</piece> à engager.",
+  "help.journey.supply.publications": "Sur le livre, les <piece>Publications</piece> à écrire.",
+  "help.journey.supply.compasses": "Dans la boussole, les <piece>boussoles</piece> à prendre.",
+  "help.journey.end": "Fin de la partie",
+  "help.journey.end.text": "La partie s’arrête quand la dernière tuile de la pioche est posée sur le plateau : chaque naturaliste a alors étudié ou s’est inspiré 12 fois."
 }
