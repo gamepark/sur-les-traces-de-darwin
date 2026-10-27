@@ -1,4 +1,5 @@
-import { DeckLocator, DropAreaDescription, ItemContext, Locator, PileLocator } from '@gamepark/react-game'
+import { tintedDropArea } from './dropArea'
+import { DeckLocator, ItemContext, Locator, PileLocator } from '@gamepark/react-game'
 import { Location, MaterialItem } from '@gamepark/rules-api'
 import { TheoryPile } from '@gamepark/sur-les-traces-de-darwin/rules/DevelopTheoryRule'
 import {
@@ -45,7 +46,7 @@ export class JourneySpaceLocator extends Locator {
 }
 
 export class BeagleSpaceLocator extends Locator {
-  locationDescription = new DropAreaDescription({ width: 3.6, height: 2.6, borderRadius: 1.3 })
+  locationDescription = tintedDropArea({ width: 3.6, height: 2.6, borderRadius: 1.3 })
 
   getCoordinates(location: Location) {
     return getBeagleSpaceCoordinates(location.x!)

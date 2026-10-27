@@ -1,4 +1,5 @@
-import { ItemContext, ListLocator, DropAreaDescription, Locator, MaterialContext } from '@gamepark/react-game'
+import { tintedDropArea } from './dropArea'
+import { ItemContext, ListLocator, Locator, MaterialContext } from '@gamepark/react-game'
 import { Location, MaterialItem } from '@gamepark/rules-api'
 import { MaterialType } from '@gamepark/sur-les-traces-de-darwin/material/MaterialType'
 import { BAND_HEIGHT, BOARD_HEIGHT, BOARD_WIDTH, getNotebookPlacement, rotateAround, zoomOnHover } from './TableLayout'
@@ -38,7 +39,7 @@ abstract class OnNotebookLocator extends ListLocator {
 }
 
 /** The printed space of a tile, where a dragged tile can be dropped */
-const tileSpace = new DropAreaDescription({ width: 4.5, height: 4.5, borderRadius: 0.4 })
+const tileSpace = tintedDropArea({ width: 4.5, height: 4.5, borderRadius: 0.4 })
 
 /** Each animal studied on a space is laid a little further on the pile */
 const STACK_SHIFT = 0.15
@@ -73,7 +74,7 @@ export class CharacterSpaceLocator extends OnNotebookLocator {
  */
 export class TheorySpaceLocator extends OnNotebookLocator {
   /** A dragged Theory lands on the next free tab, not anywhere on the notebook */
-  locationDescription = new DropAreaDescription({ width: 6.16, height: 3.42 })
+  locationDescription = tintedDropArea({ width: 6.16, height: 3.42 })
   positionOnParent = { x: 90.45, y: 7.804 }
   gap = { y: 3.428 }
 
