@@ -16,7 +16,6 @@ import emblematicIcon from '../../images/icons/emblematic.webp'
 import theoryBack from '../../images/theories/theory-back.webp'
 import compass from '../../images/tokens/compass.webp'
 import darwin from '../../images/tokens/darwin.webp'
-import guide from '../../images/tokens/guide-1.jpg'
 import publication from '../../images/tokens/publication-1.webp'
 import { TileActions } from './HelpActions'
 import { ChapterLink, PieceLink, TopicLink } from './HelpLink'
@@ -141,7 +140,7 @@ const AnimalHelp: FC<{ tile: Tile; location?: AnimalLocation; actions: ReactNode
           )}
           {!!guides && (
             <SheetLine
-              icon={<SheetIcon src={guide} round />}
+              icon={<SheetIcon src={guideIcon} oval />}
               now={notebook && (notebook.guides.length >= MAX_GUIDES ? t('help.guide.full', 'You already have 2: you hire none.') : t('help.guide.now', { defaultValue: 'You will have {count} of 2.', count: notebook.guides.length + 1 }))}
             >
               <Trans i18nKey="help.hire-guide" defaults="Hire a <guide>Guide</guide>: later, it lets you Sail or Probe." components={links} />
@@ -228,7 +227,7 @@ const CharacterHelp: FC<{ tile: Tile; owner?: number; actions: ReactNode }> = ({
         )}
         {!!guides && (
           <SheetLine
-            icon={<SheetIcon src={guide} round />}
+            icon={<SheetIcon src={guideIcon} oval />}
             now={notebook && (notebook.guides.length >= MAX_GUIDES ? t('help.guide.full', 'You already have 2: you hire none.') : t('help.guide.now', { defaultValue: 'You will have {count} of 2.', count: Math.min(MAX_GUIDES, notebook.guides.length + guides) }))}
           >
             {guides > 1 ? <Trans i18nKey="help.hire-guides" defaults="Hire 2 <guide>Guides</guide>." components={links} /> : <Trans i18nKey="help.hire-guide" defaults="Hire a <guide>Guide</guide>: later, it lets you Sail or Probe." components={links} />}

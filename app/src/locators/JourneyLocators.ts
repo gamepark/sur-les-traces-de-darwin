@@ -51,20 +51,22 @@ export class BeagleSpaceLocator extends Locator {
     return getBeagleSpaceCoordinates(location.x!)
   }
 
-  /** The bow follows the arrows: right along the top, down the right side, left along the bottom, up the left side */
+  /**
+   * The Beagle sails round the board with its hull on the side of the arrows, towards the grid: a quarter turn more on
+   * each side (upside down along the bottom), so that its bow always follows the arrows.
+   */
   getRotateZ(location: Location) {
-    return (Math.floor(location.x! / 3) % 2 ? 90 : 0) + JOURNEY_ROTATION
+    return Math.floor(location.x! / 3) * 90 + JOURNEY_ROTATION
   }
 
   /**
-   * The Beagle is printed with its bow to the left. Along the top and down the right side it sails the other way: a half
-   * turn about the vertical axis, part of the move, so that it turns about on its way, never once it has arrived; sailing
-   * back with a Guide turns it about too. The framework drops the rotations to lay the buttons, so they are not mirrored.
+   * The Beagle is printed with its bow to the left: turned about (a half turn about the vertical axis) it sails forward.
+   * Sailing back with a Guide it shows its printed side, bow backwards. The turn is part of the move, never done once
+   * arrived; the framework drops the rotations to lay the buttons, so they are not mirrored.
    */
   placeItem(item: MaterialItem, context: ItemContext) {
     const transform = super.placeItem(item, context)
-    const bowRight = (Math.floor(item.location.x! / 3) < 2) !== !!item.location.rotation
-    transform.push(`rotateY(${bowRight ? 180 : 0}deg)`)
+    transform.push(`rotateY(${item.location.rotation ? 0 : 180}deg)`)
     return transform
   }
 }
