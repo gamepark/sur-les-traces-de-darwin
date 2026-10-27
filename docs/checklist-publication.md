@@ -22,7 +22,7 @@ Checklist officielle Game Park (`step-by-step-example/checklist.md`), état au 2
   rend sa Théorie la moins utile ; 40 parties complètes de 2 à 5 joueurs vont au bout sans boucle (test).
 - **Temps** : 45 s ajoutées à chaque tour (une partie dure environ 30 minutes).
 - **Sons** : ceux du framework par défaut, son du carton pour toutes les pièces (tuiles, Théories, jetons, Beagle).
-- **Favicon** : le D calligraphié du titre, encre sur parchemin (png 96, ico, svg). **Avatar** : la tête de Darwin, tirée du jeton Darwin (320, 96, 64).
+- **Favicon** : le D calligraphié du titre, encre sur parchemin (png 96, ico, svg). **Avatar** : le même D, en carré (320, 96, 64).
 - **Outils de dev** : visionneuse des 69 tuiles dans le DevToolsHub, avec contrôle des textes manquants.
 
 ## Reste à faire
