@@ -31,7 +31,7 @@ const slipLabelCss = css`
   height: 100%;
   color: ${wax};
   font-family: ${fellFont};
-  font-size: 1.1em;
+  font-size: 0.85em;
   box-shadow: 0 0.04em 0.12em rgba(60, 38, 10, 0.3);
 `
 
