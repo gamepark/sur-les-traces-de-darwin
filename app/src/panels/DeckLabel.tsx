@@ -19,24 +19,19 @@ export const DeckLabel: FC = () => {
   const count = rules.material(MaterialType.Tile).location(LocationType.TileDeck).length
   if (!count) return null
   return (
-    <TableAnchor position={labelPosition(count)} z={5} css={labelCss}>
+    <TableAnchor position={labelPosition} z={5} css={labelCss}>
       <Trans i18nKey="deck.count" defaults="{n, plural, one {<count/> tile} other {<count/> tiles}}" values={{ n: count }} components={{ count: <RollingNumber value={count} /> }} />
     </TableAnchor>
   )
 }
 
 /**
- * The deck shows up to 20 tiles, each 0.05 em up and left of the one below. The slip lies across the bottom left corner
- * of the top tile, askew like it: its top left corner (the anchor) a little left of and above that corner.
+ * The slip lies across the bottom left corner of the bottom tile of the draw pile, askew like it: that tile never moves,
+ * so the slip stays in place while the pile shrinks. Its top left corner (the anchor) is a little left of and above
+ * that corner.
  */
-const DECK_LIMIT = 20
-const DECK_GAP = -0.05
 const HALF_TILE = 4.47 / 2
-
-const labelPosition = (count: number) => {
-  const shift = (Math.min(count, DECK_LIMIT) - 1) * DECK_GAP
-  return rotateAround(tileDeckCoordinates, { x: shift - HALF_TILE - 0.9, y: shift + HALF_TILE - 0.55 }, TILE_DECK_ROTATION)
-}
+const labelPosition = rotateAround(tileDeckCoordinates, { x: -HALF_TILE - 0.9, y: HALF_TILE - 0.55 }, TILE_DECK_ROTATION)
 
 /**
  * A number that rolls like an odometer when it changes: only the digits that change roll, the old one going up and out,
