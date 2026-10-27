@@ -18,20 +18,23 @@ Checklist officielle Game Park (`step-by-step-example/checklist.md`), état au 2
 - **Images publiques** : boîte 3D (rendu de l'éditeur), couverture 1920 × 1080, images des 5 couleurs de joueur.
 - **Options** : 2 à 5 joueurs, 5 couleurs, libellés dans les 6 langues.
 - **Build de production** : passe.
+- **IA des adversaires** : bot léger (`SurLesTracesDeDarwinBot`) : dépense rarement un guide, remplit plutôt ses cases vides,
+  rend sa Théorie la moins utile ; 40 parties complètes de 2 à 5 joueurs vont au bout sans boucle (test).
+- **Temps** : 45 s ajoutées à chaque tour (une partie dure environ 30 minutes).
+- **Sons** : ceux du framework par défaut, son du carton pour toutes les pièces (tuiles, Théories, jetons, Beagle).
+- **Favicon** : le chimpanzé du logo, crème sur rouge cire (png 96, ico, svg). L'avatar reste celui de Game Park,
+  comme pour Paper Tales.
 - **Outils de dev** : visionneuse des 69 tuiles dans le DevToolsHub, avec contrôle des textes manquants.
 
 ## Reste à faire
 
 | Point | Qui | Remarque |
 |---|---|---|
-| Tutoriel | dev | pas commencé |
-| IA des adversaires (tutoriel et parties contre les bots) | dev | pas commencée |
+| Tutoriel | dev | pas prévu pour l'instant |
 | Journal de partie | dev | design à revoir (version de travail en place) |
 | Règle en français `rules-fr.pdf` | éditeur | seule la règle anglaise a été fournie |
-| Favicon et avatar | dev | encore ceux du modèle Game Park ; favicon à générer sur realfavicongenerator.net |
 | Traduction anglaise relue, puis de, es, it, ru | dev | passe de traduction à lancer avant la mise en ligne |
 | Relecture automatique des textes | dev | |
-| Sons, `giveTime` | dev | |
 | Questions ouvertes à l'éditeur | éditeur | `docs/questions-editeur.md` |
 | Test et validation par l'éditeur | éditeur | |
 | Réglages côté plateforme (abonnement, classé) | Game Park | base de la plateforme, pas dans le code |
