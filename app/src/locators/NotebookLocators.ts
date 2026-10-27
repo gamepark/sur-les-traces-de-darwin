@@ -81,9 +81,10 @@ export class PublicationSpaceLocator extends OnNotebookLocator {
   gap = { x: 0.15, y: -0.12, z: 0.05 }
 }
 
+/** The 2 printed Guide ovals, measured on the notebook image: centred at 232.5 px and 449 px, at 2138 px */
 export class GuideSpaceLocator extends OnNotebookLocator {
-  positionOnParent = { x: 7.35, y: 92.24 }
-  gap = { x: 2.16 }
+  positionOnParent = { x: 6.98, y: 91.68 }
+  gap = { x: 2.165 }
 }
 
 /** The 5 printed Compass outlines, measured on the notebook image: centred at 2012.5 px then every 196.8 px, at 2207 px */
