@@ -22,8 +22,7 @@ Checklist officielle Game Park (`step-by-step-example/checklist.md`), état au 2
   rend sa Théorie la moins utile ; 40 parties complètes de 2 à 5 joueurs vont au bout sans boucle (test).
 - **Temps** : 45 s ajoutées à chaque tour (une partie dure environ 30 minutes).
 - **Sons** : ceux du framework par défaut, son du carton pour toutes les pièces (tuiles, Théories, jetons, Beagle).
-- **Favicon** : le chimpanzé du logo, crème sur rouge cire (png 96, ico, svg). L'avatar reste celui de Game Park,
-  comme pour Paper Tales.
+- **Favicon et avatar** : la tête de Darwin, tirée du jeton Darwin (favicon png 96, ico, svg ; avatar 320, 96, 64).
 - **Outils de dev** : visionneuse des 69 tuiles dans le DevToolsHub, avec contrôle des textes manquants.
 
 ## Reste à faire
@@ -33,7 +32,7 @@ Checklist officielle Game Park (`step-by-step-example/checklist.md`), état au 2
 | Tutoriel | dev | pas prévu pour l'instant |
 | Journal de partie | dev | design à revoir (version de travail en place) |
 | Règle en français `rules-fr.pdf` | éditeur | seule la règle anglaise a été fournie |
-| Traduction anglaise relue, puis de, es, it, ru | dev | passe de traduction à lancer avant la mise en ligne |
+| Traduction de, es, it, ru | dev | l'anglais est fait (368 clés, vocabulaire de rules-en.pdf) |
 | Relecture automatique des textes | dev | |
 | Questions ouvertes à l'éditeur | éditeur | `docs/questions-editeur.md` |
 | Test et validation par l'éditeur | éditeur | |
