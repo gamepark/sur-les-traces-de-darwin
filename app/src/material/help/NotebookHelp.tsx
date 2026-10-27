@@ -4,6 +4,7 @@ import { PlayerColor } from '@gamepark/sur-les-traces-de-darwin/PlayerColor'
 import { MAX_CHARACTERS, MAX_THEORIES } from '@gamepark/sur-les-traces-de-darwin/rules/helpers/NotebookHelper'
 import { FC } from 'react'
 import { Trans, useTranslation } from 'react-i18next'
+import character from '../../images/icons/character.jpg'
 import chart from '../../images/icons/chart.webp'
 import theoryBack from '../../images/theories/theory-back.webp'
 import guide from '../../images/tokens/guide-1.jpg'
@@ -40,7 +41,7 @@ export const NotebookHelp: FC<MaterialHelpProps> = ({ item }) => {
         </SheetLine>
       </SheetSection>
       <SheetSection title={t('help.notebook.sides', 'Along the edges')}>
-        <SheetLine>{t('help.notebook.characters', { defaultValue: 'On the left, the characters who inspired you: {max} at most.', max: MAX_CHARACTERS })}</SheetLine>
+        <SheetLine icon={<SheetIcon src={character} round />}>{t('help.notebook.characters', { defaultValue: 'On the left, the characters who inspired you: {max} at most.', max: MAX_CHARACTERS })}</SheetLine>
         <SheetLine icon={<SheetIcon src={theoryBack} />}>
           {t('help.notebook.theories', { defaultValue: 'On the right, your Theories: {max} at most.', max: MAX_THEORIES })}
         </SheetLine>

@@ -48,8 +48,13 @@ export class NotebookDescription extends BoardDescription<PlayerColor> {
     return item.location.player !== undefined && context.rules.isTurnToPlay(item.location.player) ? activeNotebookCss : undefined
   }
 
+  /**
+   * The framework redraws a static item only when the item changes: the notebook shown large is written in each of them
+   * (location.y), so that a change of view moves them all
+   */
   getStaticItems(context: MaterialContext) {
-    return context.rules.players.map((player) => ({ id: player, location: { type: LocationType.Notebook, player } }))
+    const main = context.rules.players.indexOf(getMainPlayer(context))
+    return context.rules.players.map((player) => ({ id: player, location: { type: LocationType.Notebook, player, y: main } }))
   }
 
   /** A click on a small notebook shows it large, like its band; on the notebook shown large, it opens its help */
