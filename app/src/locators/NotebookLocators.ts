@@ -86,7 +86,7 @@ export class TheorySpaceLocator extends OnNotebookLocator {
 /** The printed book, measured on the notebook image: 195 to 496 px wide, 47 to 284 px high; the first Publication covers it exactly */
 export class PublicationSpaceLocator extends OnNotebookLocator {
   positionOnParent = { x: 10.42, y: 7.1 }
-  gap = { x: 0.15, y: -0.12, z: 0.05 }
+  gap = { z: 0.05 }
 }
 
 /** The 2 printed Guide ovals, measured on the notebook image: centred at 232.5 px and 449 px, at 2138 px */
