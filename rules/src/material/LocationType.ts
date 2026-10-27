@@ -17,5 +17,6 @@ export enum LocationType {
   PublicationSpace,
   GuideSpace,
   SurveySpace,
-  DarwinTokenSpace
+  DarwinTokenSpace,
+  NotebookReminder
 }

@@ -23,6 +23,7 @@ import {
   SurveySpaceLocator,
   TheorySpaceLocator
 } from './NotebookLocators'
+import { NotebookReminderLocator } from './NotebookReminderLocator'
 
 export const Locators: Partial<Record<LocationType, Locator<PlayerColor, MaterialType, LocationType>>> = {
   [LocationType.JourneyBoard]: new JourneyBoardLocator(),
@@ -41,5 +42,6 @@ export const Locators: Partial<Record<LocationType, Locator<PlayerColor, Materia
   [LocationType.PublicationSpace]: new PublicationSpaceLocator(),
   [LocationType.GuideSpace]: new GuideSpaceLocator(),
   [LocationType.SurveySpace]: new SurveySpaceLocator(),
-  [LocationType.DarwinTokenSpace]: new DarwinTokenSpaceLocator()
+  [LocationType.DarwinTokenSpace]: new DarwinTokenSpaceLocator(),
+  [LocationType.NotebookReminder]: new NotebookReminderLocator()
 }
