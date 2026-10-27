@@ -15,7 +15,7 @@ export const PublicationCount: FC<{ location: Location }> = ({ location }) => {
   return (
     <span css={slipLabelCss}>
       <small css={timesCss}>×</small>
-      {count}
+      <span css={figureCss(count)}>{count}</span>
     </span>
   )
 }
@@ -27,6 +27,7 @@ const slipLabelCss = css`
   justify-content: center;
   gap: 0.05em;
   padding: 0 0.35em 0 0.15em;
+  line-height: 1;
   width: 100%;
   height: 100%;
   color: ${wax};
@@ -38,4 +39,15 @@ const slipLabelCss = css`
 /** The sign stays small, so that the number has room */
 const timesCss = css`
   font-size: 0.65em;
+`
+
+/**
+ * The old-style figures of the logbook serif are not on one line: 3, 4, 5, 7 and 9 hang below it, the others sit on it.
+ * The hanging ones are lifted to look centred in the slip, like the others.
+ */
+const figureCss = (count: number) => ([3, 4, 5, 7, 9].includes(count) ? hangingCss : undefined)
+
+const hangingCss = css`
+  display: inline-block;
+  translate: 0 -0.12em;
 `
