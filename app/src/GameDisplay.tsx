@@ -4,6 +4,7 @@ import { SurLesTracesDeDarwinRules } from '@gamepark/sur-les-traces-de-darwin/Su
 import { getTableBounds } from './locators/TableLayout'
 import { DeckLabel } from './panels/DeckLabel'
 import { NotebookBands } from './panels/NotebookBands'
+import { ViewOnMyAction } from './panels/ViewOnMyAction'
 
 export function GameDisplay() {
   const rules = useRules<SurLesTracesDeDarwinRules>()!
@@ -14,6 +15,7 @@ export function GameDisplay() {
         <GameTableNavigation />
         <NotebookBands />
         <DeckLabel />
+        <ViewOnMyAction />
         {process.env.NODE_ENV === 'development' && <DevToolsHub fabBottom="calc(5em)" />}
       </GameTable>
     </>
