@@ -1,5 +1,5 @@
-import { DeckLocator, DropAreaDescription, Locator, PileLocator } from '@gamepark/react-game'
-import { Location } from '@gamepark/rules-api'
+import { DeckLocator, DropAreaDescription, ItemContext, Locator, PileLocator } from '@gamepark/react-game'
+import { Location, MaterialItem } from '@gamepark/rules-api'
 import {
   compassSupplyOnBoard,
   getBeagleSpaceCoordinates,
@@ -50,8 +50,22 @@ export class BeagleSpaceLocator extends Locator {
     return getBeagleSpaceCoordinates(location.x!)
   }
 
-  /** The Beagle keeps its heading all around the board: it only turns about when it sails back (see BeagleDescription) */
-  rotateZ = JOURNEY_ROTATION
+  /** The bow follows the arrows: right along the top, down the right side, left along the bottom, up the left side */
+  getRotateZ(location: Location) {
+    return (Math.floor(location.x! / 3) % 2 ? 90 : 0) + JOURNEY_ROTATION
+  }
+
+  /**
+   * Facing left (the bottom and the left side, or any side after sailing back with a Guide) is a half turn about the
+   * vertical axis, part of the move: the Beagle turns about on its way, never once it has arrived. The framework drops
+   * the rotations to lay the buttons, so they are not mirrored.
+   */
+  placeItem(item: MaterialItem, context: ItemContext) {
+    const transform = super.placeItem(item, context)
+    const facingLeft = (Math.floor(item.location.x! / 3) >= 2) !== !!item.location.rotation
+    transform.push(`rotateY(${facingLeft ? 180 : 0}deg)`)
+    return transform
+  }
 }
 
 /** No offset between the cards of the pile: the top card lies exactly on the dashed space of the scroll */

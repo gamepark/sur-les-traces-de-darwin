@@ -23,12 +23,9 @@ export class BeagleDescription extends TokenDescription {
     return false
   }
 
-  /**
-   * The Beagle keeps its heading; after sailing back with a Guide it faces the other way (location.rotation), until it
-   * moves forward again. Only the figure is mirrored, not its buttons, and it turns about smoothly.
-   */
-  getItemExtraCss(item: MaterialItem) {
-    return [turnAboutCss, item.location.rotation && mirrored]
+  /** Turned about (see BeagleSpaceLocator), the figure shows its mirrored face rather than nothing */
+  getItemExtraCss() {
+    return visibleBackCss
   }
 
   /** Use a Guide (rulebook p. 9): Sail one space back or forward (a button on each space), or Probe the 3 facing tiles */
@@ -67,19 +64,13 @@ const sailLabelPosition = (space: number, dx: number) => {
   return dx < 0 ? 'left' : 'right'
 }
 
-const turnAboutCss = css`
-  > * > * {
-    transition: scale 0.5s ease-in-out;
-
-    @media (prefers-reduced-motion: reduce) {
-      transition: none;
-    }
-  }
-`
-
-const mirrored = css`
-  > * > * {
-    scale: -1 1;
+const visibleBackCss = css`
+  &&,
+  &&::before,
+  &&::after,
+  && *,
+  && *::before,
+  && *::after {
     backface-visibility: visible;
   }
 `
