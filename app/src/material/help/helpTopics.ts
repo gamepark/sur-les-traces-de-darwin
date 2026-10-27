@@ -20,7 +20,8 @@ export const materialHelp = (itemType: MaterialType, id?: number) =>
 /** The rule reminders printed at the foot of the notebook (location.id of a NotebookReminder location) */
 export enum NotebookReminder {
   Guides = 1,
-  Chart
+  Chart,
+  Publication
 }
 
 export const reminderHelp = (player: PlayerColor, reminder: NotebookReminder) =>

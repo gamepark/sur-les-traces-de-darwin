@@ -6,20 +6,20 @@ import { NotebookReminder } from '../material/help/helpTopics'
 import { NotebookReminderHelp } from '../material/help/NotebookReminderHelp'
 import { BOARD_HEIGHT, BOARD_WIDTH, getMainPlayer, getNotebookPlacement, rotateAround } from './TableLayout'
 
-/** The two scrolls, measured on the notebook image (3331 × 2332 px, 100 px per cm): 2075 to 2320 px high */
-const reminders: Record<NotebookReminder, { x: number; width: number }> = {
-  [NotebookReminder.Guides]: { x: 615, width: 815 },
-  [NotebookReminder.Chart]: { x: 1840, width: 1460 }
+/** The reminders, measured on the notebook image (3331 × 2332 px, 100 px per cm): the two scrolls at its foot, the coloured panel of the book */
+const reminders: Record<NotebookReminder, { x: number; y: number; width: number; height: number }> = {
+  [NotebookReminder.Guides]: { x: 615, y: 2075, width: 815, height: 245 },
+  [NotebookReminder.Chart]: { x: 1840, y: 2075, width: 1460, height: 245 },
+  [NotebookReminder.Publication]: { x: 77, y: 0, width: 540, height: 378 }
 }
-const TOP = 2075
-const HEIGHT = 245
 
 class NotebookReminderDescription extends LocationDescription {
   help = NotebookReminderHelp
   borderRadius = 0.3
 
   getLocationSize(location: Location) {
-    return { width: reminders[location.id as NotebookReminder].width / 100, height: HEIGHT / 100 }
+    const { width, height } = reminders[location.id as NotebookReminder]
+    return { width: width / 100, height: height / 100 }
   }
 }
 
@@ -33,14 +33,15 @@ export class NotebookReminderLocator extends Locator {
 
   getLocations(context: MaterialContext) {
     const player = getMainPlayer(context)
-    return [NotebookReminder.Guides, NotebookReminder.Chart].map((id) => ({ type: LocationType.NotebookReminder, player, id }))
+    return [NotebookReminder.Guides, NotebookReminder.Chart, NotebookReminder.Publication].map((id) => ({ type: LocationType.NotebookReminder, player, id }))
   }
 
   getCoordinates(location: Location, context: MaterialContext) {
     const { x, y, scale, rotation } = getNotebookPlacement(location.player as PlayerColor, context)
-    const { x: left, width } = reminders[location.id as NotebookReminder]
-    const offset = { x: ((left + width / 2) / 100 - BOARD_WIDTH / 2) * scale, y: ((TOP + HEIGHT / 2) / 100 - BOARD_HEIGHT / 2) * scale }
-    return { ...rotateAround({ x, y }, offset, rotation), z: 1 }
+    const area = reminders[location.id as NotebookReminder]
+    const offset = { x: ((area.x + area.width / 2) / 100 - BOARD_WIDTH / 2) * scale, y: ((area.y + area.height / 2) / 100 - BOARD_HEIGHT / 2) * scale }
+    // Just above the notebook, under the pieces laid on it: a Guide, a Compass or a Publication keeps its own help
+    return { ...rotateAround({ x, y }, offset, rotation), z: 0.02 }
   }
 
   getRotateZ(location: Location, context: MaterialContext) {

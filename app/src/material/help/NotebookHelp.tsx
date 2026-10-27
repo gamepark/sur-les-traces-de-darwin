@@ -32,7 +32,11 @@ export const NotebookHelp: FC<MaterialHelpProps> = ({ item }) => {
           />
         </SheetLine>
         <SheetLine icon={<SheetIcon src={publication} />}>
-          <Trans i18nKey="help.notebook.publication" defaults="A full row or column writes a <piece>Publication</piece>, laid on the book at the top left." components={{ piece: <PieceLink type={MaterialType.Publication} id={1} /> }} />
+          <Trans
+            i18nKey="help.notebook.publication"
+            defaults="A full row or column writes a <piece>Publication</piece>, laid on the book at the top left: see the reminder <reminder>Publications</reminder>."
+            components={{ piece: <PieceLink type={MaterialType.Publication} id={1} />, reminder: <HelpLink move={reminderHelp(player, NotebookReminder.Publication)} /> }}
+          />
         </SheetLine>
       </SheetSection>
       <SheetSection title={t('help.notebook.sides', 'Along the edges')}>
