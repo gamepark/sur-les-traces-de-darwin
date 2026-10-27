@@ -32,7 +32,8 @@ export const theme: Partial<GameTheme> = {
     disabled: inkSoft
   },
   buttons: waxButtonCss,
-  dropArea: { backgroundColor: 'rgba(163, 22, 26, 0.3)' },
+  /* Where a dragged piece can land: a leaf green, the colour players expect for « yes, here » */
+  dropArea: { backgroundColor: 'rgba(76, 145, 60, 0.45)' },
   header: {
     bar: css`
       background: linear-gradient(180deg, #f6e9c9, ${parchmentDeep});
