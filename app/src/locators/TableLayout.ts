@@ -54,8 +54,9 @@ export const darwinSpaces: XYCoordinates[] = [
   { x: 5.34, y: -5.38 },
   { x: 1.26, y: -5.38 }
 ]
-const advancedRows = [0.4, 3.72, 7.0, 10.22]
-export const advancedPublicationSlots: XYCoordinates[] = [...advancedRows.map((y) => ({ x: 1.2, y })), ...advancedRows.map((y) => ({ x: 6.02, y }))]
+/** The centres of the 8 printed book outlines (322 × 273 px), found on the board image: the books are centred in them */
+const advancedRows = [0.5, 3.63, 6.75, 9.89]
+export const advancedPublicationSlots: XYCoordinates[] = [...advancedRows.map((y) => ({ x: 1.2, y })), ...advancedRows.map((y) => ({ x: 6.1, y }))]
 export const classificationBagCoordinates = { x: englandBoardCenter.x - 4.5, y: 30.6 }
 export const envelopeSupplyCoordinates = { x: englandBoardCenter.x + 1.2, y: 30.4 }
 
