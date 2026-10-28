@@ -25,40 +25,16 @@ contributed the most to the Origin of Species!
 
 **FR**
 
-À votre tour, faites deux choses :
-
-1. **Étudiez un animal ou inspirez-vous d'un personnage.** Prenez l'une des 3 tuiles face au Beagle. Un animal va
-   dans votre carnet, sur la case de son écosystème (colonne) et de sa classe (ligne), et donne aussitôt son bonus :
-   une boussole, un guide ou le jeton Darwin. Un personnage se pose sur le côté de votre carnet (3 au plus).
-2. **Voyage du Beagle.** Le Beagle avance, en suivant les flèches, d'autant de cases que la distance de la tuile prise
-   (1, 2 ou 3), puis une tuile de la pioche remplit la case vide.
-
-Avant de choisir, vous pouvez dépenser un guide pour faire **Naviguer** le Beagle d'une case en avant ou en arrière, ou
-**Sonder** les 3 tuiles face à lui pour en révéler 3 nouvelles.
-
-Étudier un animal sur une case déjà occupée le pose par-dessus et vous fait **développer une Théorie** (6 au plus).
-Remplir une ligne ou une colonne de votre carnet vous fait **écrire une Publication**.
-
-La partie s'arrête quand la dernière tuile de la pioche est posée : chaque naturaliste a alors joué 12 tuiles. On
-compte les Découvertes, la Carte (boussoles × icônes Carte visibles), les Publications (5 PV chacune), les Théories et
-le jeton Darwin (2 PV). En cas d'égalité, le plus de points en Théories l'emporte.
+À votre tour, prenez l'une des 3 tuiles face au Beagle : étudiez un animal en le posant dans votre carnet, ou
+inspirez-vous d'un personnage. Le Beagle avance ensuite d'autant de cases que la distance de la tuile. Complétez des
+lignes pour écrire des Publications, recouvrez des animaux pour développer des Théories. Le plus de points de victoire
+l'emporte.
 
 **EN**
 
-On your turn, do two things:
+On your turn, take one of the 3 tiles facing the Beagle: study an animal by placing it in your notebook, or take
+inspiration from a character. The Beagle then sails as many spaces as the distance of the tile. Complete rows to write
+Publications, cover animals to develop Theories. The most Victory Points wins.
 
-1. **Study an Animal or take inspiration from a Character.** Take one of the 3 tiles facing the Beagle. An animal goes
-   on the space of your notebook matching its ecosystem (column) and its class (row), and gives its immediate bonus: a
-   Compass, a Guide or the Darwin token. A character goes on the side of your notebook (3 at most).
-2. **Voyage of the Beagle.** The Beagle moves forward, following the arrows, as many spaces as the distance of the tile
-   you took (1, 2 or 3), then a tile from the draw pile fills the empty space.
-
-Before choosing, you may use a Guide to **Sail** the Beagle one space back or forward, or **Probe** the 3 tiles facing
-it to reveal 3 new ones.
-
-Studying an animal on an occupied space stacks it on top and lets you **develop a Theory** (6 at most). Completing a
-row or a column of your notebook lets you **write a Publication**.
-
-The game ends when the last tile of the draw pile is placed: each naturalist has then played 12 tiles. Score
-Discoveries, Chart (Compasses × visible Chart icons), Publications (5 VP each), Theories and the Darwin token (2 VP).
-In case of a tie, the most VP in Theories wins.
+Textes officiels de l'éditeur (à copier depuis la page) : https://sorryweare.fr/fr/game/sur-les-traces-de-darwin/ et
+https://sorryweare.fr/en/game/in-the-footsteps-of-darwin/
