@@ -8,18 +8,21 @@ import { FC, useEffect, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { className, ecosystemName } from '../material/help/labels'
 import { animalFacts, characterFacts } from '../material/help/tileFacts'
-import { tileImages } from '../material/TileImages'
+import { frenchTileImages, tileImages } from '../material/TileImages'
 import { entryCss, headerCss, issueCss, listCss, storyCss, summaryCss, tagsCss, toggleCss } from './viewer.css'
 import displayMaterialHelp = MaterialMoveBuilder.displayMaterialHelp
 
 type Kind = 'animals' | 'characters'
 const languages = ['fr', 'en']
 
+/** The tiles of the edition of a language: the French edition has its own print */
+const editionImages = (lng: string) => (lng.startsWith('fr') ? frenchTileImages : tileImages)
+
 /** What is missing for a tile in a language: its image, its name, its story (and the occupation of a character) */
 const tileIssues = (i18n: I18n, lng: string, tile: Tile) => {
   const issues: string[] = []
   const exists = (key: string) => i18n.exists(key, { lng, fallbackLng: false })
-  if (!tileImages[tile]) issues.push('image')
+  if (!editionImages(lng)[tile]) issues.push('image')
   if (!exists(`tile.${tile}.name`)) issues.push(`${lng} : nom`)
   if (!exists(`tile.${tile}.story`)) issues.push(`${lng} : histoire`)
   if (isCharacter(tile) && !exists(`tile.${tile}.occupation`)) issues.push(`${lng} : métier`)
@@ -104,7 +107,7 @@ const TileEntry: FC<{ tile: Tile; lng: string; i18n: I18n }> = ({ tile, lng, i18
   return (
     <div css={entryCss} data-issue={issues.length > 0}>
       <PlayMoveButton move={displayMaterialHelp(MaterialType.Tile, { id: tile })} transient css={imageButtonCss}>
-        <img src={tileImages[tile]} alt="" css={imageCss} />
+        <img src={editionImages(lng)[tile]} alt="" css={imageCss} />
       </PlayMoveButton>
       <div>
         <h3>{t(`tile.${tile}.name`, animal?.name ?? character?.name ?? '')}</h3>

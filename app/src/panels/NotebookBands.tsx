@@ -10,7 +10,7 @@ import { NotebookHelper } from '@gamepark/sur-les-traces-de-darwin/rules/helpers
 import { SurLesTracesDeDarwinRules } from '@gamepark/sur-les-traces-de-darwin/SurLesTracesDeDarwinRules'
 import { FC } from 'react'
 import { useTranslation } from 'react-i18next'
-import theory from '../images/theories/theory-back.webp'
+import { theoryBackImage } from '../material/backImages'
 import compass from '../images/tokens/compass.webp'
 import guide from '../images/tokens/guide-1.jpg'
 import publication from '../images/tokens/publication-1.webp'
@@ -101,7 +101,7 @@ const NotebookBand: FC<{ player: PlayerColor; eye?: 'view' | 'viewed' }> = ({ pl
     { image: guide, value: notebook.guides.length, round: true },
     { image: compass, value: notebook.compassCount },
     { image: publication, value: notebook.publications.length },
-    { image: theory, value: notebook.theories.length, wide: true }
+    { image: theoryBackImage(), value: notebook.theories.length, wide: true }
   ]
   return (
     <div css={[bandCss, active && activeCss, darwin && darwinRoomCss]} style={{ backgroundColor: leather[player] }}>

@@ -13,7 +13,7 @@ import beagle from '../images/tokens/beagle.webp'
 import compass from '../images/tokens/compass.webp'
 import darwin from '../images/tokens/darwin.webp'
 import { theoryDescription } from '../material/TheoryDescription'
-import { tileImages } from '../material/TileImages'
+import { tileImage } from '../material/TileImages'
 import { guideDescription, publicationDescription } from '../material/TokenDescriptions'
 import { leather } from '../panels/leather'
 import { isGain } from './logHelpers'
@@ -38,7 +38,7 @@ export const FirstStopLog: FC<{ game: MaterialGame }> = ({ game }) =>
 
 export const StopLog: FC<MaterialLogProps<StartPlayerTurn>> = ({ move }) => <Stop player={move.player as PlayerColor} />
 
-const TileThumb: FC<{ tile: Tile }> = ({ tile }) => <img src={tileImages[tile]} alt="" css={thumbCss} />
+const TileThumb: FC<{ tile: Tile }> = ({ tile }) => <img src={tileImage(tile)} alt="" css={thumbCss} />
 
 /** An animal studied (rulebook p. 7), laid over the one already on its space if any (p. 10) */
 export const StudyLog: FC<MaterialLogProps<MoveItem>> = ({ move, context }) => {

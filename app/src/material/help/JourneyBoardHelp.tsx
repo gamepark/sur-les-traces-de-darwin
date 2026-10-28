@@ -4,7 +4,7 @@ import { MaterialType } from '@gamepark/sur-les-traces-de-darwin/material/Materi
 import { SurLesTracesDeDarwinRules } from '@gamepark/sur-les-traces-de-darwin/SurLesTracesDeDarwinRules'
 import { FC } from 'react'
 import { Trans, useTranslation } from 'react-i18next'
-import theoryBack from '../../images/theories/theory-back.webp'
+import { theoryBackImage } from '../backImages'
 import guideIcon from '../../images/icons/guide-icon.jpg'
 import beagle from '../../images/tokens/beagle.webp'
 import compass from '../../images/tokens/compass.webp'
@@ -51,7 +51,7 @@ export const JourneyBoardHelp: FC = () => {
         </SheetLine>
       </SheetSection>
       <SheetSection title={t('help.journey.theories', 'On the scroll')}>
-        <SheetLine icon={<SheetIcon src={theoryBack} />}>
+        <SheetLine icon={<SheetIcon src={theoryBackImage()} />}>
           <Trans
             i18nKey="help.journey.theories.text"
             defaults="Two face-down draw piles of <theory>Theories</theory> and 3 on display. When you develop a Theory, take one on display or from the top of a pile."

@@ -7,7 +7,7 @@ import { Trans, useTranslation } from 'react-i18next'
 import character from '../../images/icons/character.jpg'
 import guideIcon from '../../images/icons/guide-icon.jpg'
 import chart from '../../images/icons/chart.webp'
-import theoryBack from '../../images/theories/theory-back.webp'
+import { theoryBackImage } from '../backImages'
 import publication from '../../images/tokens/publication-1.webp'
 import { HelpLink, PieceLink, TopicLink } from './HelpLink'
 import { HelpTopic, NotebookReminder, reminderHelp } from './helpTopics'
@@ -42,7 +42,7 @@ export const NotebookHelp: FC<MaterialHelpProps> = ({ item }) => {
       </SheetSection>
       <SheetSection title={t('help.notebook.sides', 'Along the edges')}>
         <SheetLine icon={<SheetIcon src={character} round />}>{t('help.notebook.characters', { defaultValue: 'On the left, the characters who inspired you: {max} at most.', max: MAX_CHARACTERS })}</SheetLine>
-        <SheetLine icon={<SheetIcon src={theoryBack} />}>
+        <SheetLine icon={<SheetIcon src={theoryBackImage()} />}>
           {t('help.notebook.theories', { defaultValue: 'On the right, your Theories: {max} at most.', max: MAX_THEORIES })}
         </SheetLine>
       </SheetSection>

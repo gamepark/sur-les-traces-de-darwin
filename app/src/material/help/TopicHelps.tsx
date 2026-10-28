@@ -7,7 +7,7 @@ import { Trans, useTranslation } from 'react-i18next'
 import discovery from '../../images/icons/discovery.webp'
 import emblematic from '../../images/icons/emblematic.webp'
 import guideIcon from '../../images/icons/guide-icon.jpg'
-import theoryBack from '../../images/theories/theory-back.webp'
+import { theoryBackImage } from '../backImages'
 import publication from '../../images/tokens/publication-1.webp'
 import { ChapterLink, PieceLink } from './HelpLink'
 import { className, ecosystemName } from './labels'
@@ -51,7 +51,7 @@ export const EcosystemsHelp: FC = () => {
         <SheetLine icon={<SheetIcon src={publication} />}>
           <Trans i18nKey="help.ecosystems.publication" defaults="Fill the 4 spaces of a column: write a <piece>Publication</piece>." components={{ piece: publicationLink }} />
         </SheetLine>
-        <SheetLine icon={<SheetIcon src={theoryBack} />}>
+        <SheetLine icon={<SheetIcon src={theoryBackImage()} />}>
           <Trans i18nKey="help.ecosystems.theories" defaults="The Theories that count the animals of an ecosystem: <chapters/>." components={{ chapters: <Chapters scoring={TheoryScoring.Ecosystem} /> }} />
         </SheetLine>
       </SheetSection>
@@ -79,7 +79,7 @@ export const AnimalClassesHelp: FC = () => {
         <SheetLine icon={<SheetIcon src={publication} />}>
           <Trans i18nKey="help.classes.publication" defaults="Fill the 4 spaces of a row: write a <piece>Publication</piece>." components={{ piece: publicationLink }} />
         </SheetLine>
-        <SheetLine icon={<SheetIcon src={theoryBack} />}>
+        <SheetLine icon={<SheetIcon src={theoryBackImage()} />}>
           <Trans i18nKey="help.classes.theories" defaults="The Theories that count the animals of a class: <chapters/>." components={{ chapters: <Chapters scoring={TheoryScoring.AnimalClass} /> }} />
         </SheetLine>
       </SheetSection>

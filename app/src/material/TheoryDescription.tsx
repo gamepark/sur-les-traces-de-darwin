@@ -25,6 +25,8 @@ import chapter14 from '../images/theories/chapter-14.webp'
 import chapter15 from '../images/theories/chapter-15.webp'
 import chapter16 from '../images/theories/chapter-16.webp'
 import back from '../images/theories/theory-back.webp'
+import { theoryBackImage } from './backImages'
+import { isFrenchEdition } from './edition'
 import { hoveredItemMenuAboveCss } from './hoverMenuCss'
 import { TheoryHelp } from './help/TheoryHelp'
 import { SealButton } from './SealButton'
@@ -61,6 +63,19 @@ export class TheoryDescription extends TokenDescription {
   }
   backImage = back
   transparency = true
+
+  /** The banners print the titles of the chapters: drawn from the edition of the language played */
+  getImage(theory: Theory) {
+    return isFrenchEdition() ? frenchChapters[theory] : this.images[theory]
+  }
+
+  getImages() {
+    return [...Object.values(isFrenchEdition() ? frenchChapters : this.images), theoryBackImage()]
+  }
+
+  getBackImage() {
+    return theoryBackImage()
+  }
 
   menuAlwaysVisible = true
   help = TheoryHelp
@@ -104,3 +119,10 @@ export class TheoryDescription extends TokenDescription {
 }
 
 export const theoryDescription = new TheoryDescription()
+
+const frenchChapterFiles = import.meta.glob<string>('../images/fr/theories/chapter-*.webp', { eager: true, import: 'default' })
+
+/** The French banners, by chapter: the Theory is the number of its chapter */
+const frenchChapters = Object.fromEntries(
+  Object.entries(frenchChapterFiles).map(([file, image]) => [Number(file.match(/chapter-(\d+)/)![1]), image])
+) as Record<Theory, string>

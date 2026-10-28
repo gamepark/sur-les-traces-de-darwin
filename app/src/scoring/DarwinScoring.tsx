@@ -6,7 +6,7 @@ import { SurLesTracesDeDarwinRules } from '@gamepark/sur-les-traces-de-darwin/Su
 import { Trans } from 'react-i18next'
 import chart from '../images/icons/chart.webp'
 import discovery from '../images/icons/discovery.webp'
-import theory from '../images/theories/theory-back.webp'
+import { theoryBackImage } from '../material/backImages'
 import darwin from '../images/tokens/darwin.webp'
 import publication from '../images/tokens/publication-1.webp'
 import { fellFont, wax } from '../theme/logbook'
@@ -52,7 +52,7 @@ export class DarwinScoring implements ScoringDescription<PlayerColor, SurLesTrac
         )
       case ScoringKey.Theories:
         return (
-          <Header icon={theory} wide>
+          <Header icon={theoryBackImage()} wide>
             <Trans i18nKey="scoring.theories" defaults="Theories (break a tie)" />
           </Header>
         )

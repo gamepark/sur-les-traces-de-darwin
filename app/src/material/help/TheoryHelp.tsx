@@ -8,7 +8,7 @@ import { SurLesTracesDeDarwinRules } from '@gamepark/sur-les-traces-de-darwin/Su
 import { TFunction } from 'i18next'
 import { FC } from 'react'
 import { Trans, useTranslation } from 'react-i18next'
-import theoryBack from '../../images/theories/theory-back.webp'
+import { theoryBackImage } from '../backImages'
 import { TheoryActions } from './HelpActions'
 import { TileIconLink } from './TileIconLink'
 import { className, ecosystemName, theoryChapter, theoryTitle } from './labels'
@@ -57,7 +57,7 @@ export const TheoryHelp: FC<MaterialHelpProps> = ({ item, itemIndex, closeDialog
         actions={<TheoryActions itemIndex={itemIndex} closeDialog={closeDialog} />}
       >
         <SheetSection title={t('help.theory-deck.when', 'When you develop a Theory')}>
-          <SheetLine icon={<SheetIcon src={theoryBack} />}>{t('help.theory-deck.take', 'You may take the Theory on top of this pile, without knowing it, rather than one on display.')}</SheetLine>
+          <SheetLine icon={<SheetIcon src={theoryBackImage()} />}>{t('help.theory-deck.take', 'You may take the Theory on top of this pile, without knowing it, rather than one on display.')}</SheetLine>
         </SheetSection>
       </SpecimenSheet>
     )
@@ -74,7 +74,7 @@ export const TheoryHelp: FC<MaterialHelpProps> = ({ item, itemIndex, closeDialog
     >
       <SheetSection title={t('help.at-the-end', 'At the end of the game')}>
         <SheetLine
-          icon={<SheetIcon src={theoryBack} />}
+          icon={<SheetIcon src={theoryBackImage()} />}
           now={
             value !== undefined &&
             (owner === undefined || owner === me

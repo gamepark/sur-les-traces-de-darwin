@@ -12,7 +12,7 @@ import { Trans, useTranslation } from 'react-i18next'
 import guideIcon from '../../images/icons/guide-icon.jpg'
 import { discoveryIcons } from './discoveryIcons'
 import emblematicIcon from '../../images/icons/emblematic.webp'
-import theoryBack from '../../images/theories/theory-back.webp'
+import { theoryBackImage } from '../backImages'
 import compass from '../../images/tokens/compass.webp'
 import darwin from '../../images/tokens/darwin.webp'
 import publication from '../../images/tokens/publication-1.webp'
@@ -121,7 +121,7 @@ const AnimalHelp: FC<{ tile: Tile; location?: AnimalLocation; actions: ReactNode
       {owner !== undefined && (
         <SheetSection title={owner === me ? t('help.in-my-notebook', 'In your notebook') : t('help.in-notebook', { defaultValue: 'In the notebook of {player}', player: ownerName })}>
           {covered ? (
-            <SheetLine icon={<SheetIcon src={theoryBack} />}>
+            <SheetLine icon={<SheetIcon src={theoryBackImage()} />}>
               {t('help.covered', 'Covered by another animal: its VP and its icons no longer count, but it still counts for the Theories of class, ecosystem and quarter.')}
             </SheetLine>
           ) : (
@@ -154,7 +154,7 @@ const AnimalHelp: FC<{ tile: Tile; location?: AnimalLocation; actions: ReactNode
           )}
           {onBoard && notebook && top !== undefined && (
             <SheetLine
-              icon={<SheetIcon src={theoryBack} />}
+              icon={<SheetIcon src={theoryBackImage()} />}
               now={topDiscovery ? t('help.covers.vp', { defaultValue: '{animal} will lose its {vp} VP.', animal: t(`tile.${top}.name`, animalFacts[top]!.name), vp: topDiscovery }) : undefined}
             >
               {t('help.covers', {
@@ -181,7 +181,7 @@ const AnimalHelp: FC<{ tile: Tile; location?: AnimalLocation; actions: ReactNode
         {isChart && <ChartRule now={notebook && t('help.chart.now', { defaultValue: 'You have {count} Compasses.', count: notebook.compassCount })} />}
         {emblematic && <SheetLine icon={<SheetIcon src={emblematicIcon} />}><Trans i18nKey="help.emblematic.end" defaults="Counts for <chapter/> (emblematic animals) while it is visible." components={{ chapter: <ChapterLink theory={Theory.Conclusion} /> }} /></SheetLine>}
         <SheetLine
-          icon={<SheetIcon src={theoryBack} />}
+          icon={<SheetIcon src={theoryBackImage()} />}
           now={counting?.length ? t('help.theories.now', { defaultValue: 'It counts for your {chapters}.', chapters: counting.map((theory) => theoryChapter(t, theory)).join(', ') }) : undefined}
         >
           <Trans
@@ -213,7 +213,7 @@ const CharacterHelp: FC<{ tile: Tile; owner?: number; actions: ReactNode }> = ({
       <SheetSection title={t('help.when-inspired', 'When you take inspiration from him')}>
         {tooMany && <SheetLine>{t('help.characters.full', 'You were already inspired by 3 characters: you cannot take this one.')}</SheetLine>}
         {theory && (
-          <SheetLine icon={<SheetIcon src={theoryBack} />} now={notebook && notebook.theories.length >= MAX_THEORIES ? t('help.theory.full', 'You will have 7: you will return one.') : undefined}>
+          <SheetLine icon={<SheetIcon src={theoryBackImage()} />} now={notebook && notebook.theories.length >= MAX_THEORIES ? t('help.theory.full', 'You will have 7: you will return one.') : undefined}>
             {t('help.take-theory', 'Take a Theory, on display or from the top of a draw pile.')}
           </SheetLine>
         )}

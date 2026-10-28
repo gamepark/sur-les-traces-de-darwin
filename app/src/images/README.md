@@ -2,6 +2,11 @@
 
 Source: the publisher's print files (`DARWIN PDF FILES`, English edition), outside the repo.
 
+`fr/` holds the French edition of the pieces that print text (tiles and their back, Theories and their back, the
+journey board, the notebooks), from the French print files (`boardgame_front_FR.pdf`, `playerboard_front_FR.pdf`,
+`Punchboard_front_FR.pdf`, `Punchboard_back_FR.pdf`), cut with the same recipe at the same sizes. The descriptions draw
+them when the game is played in French (`material/edition.ts`). The other pieces carry no text and are shared.
+
 | Folder | Content | Source | Resolution |
 |--------|---------|--------|------------|
 | `boards/` | Journey board, the 5 notebooks (blue, green, yellow, red, purple) | `Boardgame_Front_EN.pdf`, `Playerboard_Front_EN.pdf` pages 1-5 | 50 px/cm, cropped on the trim frame |

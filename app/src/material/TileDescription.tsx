@@ -4,7 +4,9 @@ import { LocationType } from '@gamepark/sur-les-traces-de-darwin/material/Locati
 import { MaterialType } from '@gamepark/sur-les-traces-de-darwin/material/MaterialType'
 import { isCharacter, Tile } from '@gamepark/sur-les-traces-de-darwin/material/Tile'
 import back from '../images/tiles/tile-back.jpg'
-import { tileImages } from './TileImages'
+import { tileBackImage } from './backImages'
+import { byEdition } from './edition'
+import { frenchTileImages, tileImage, tileImages } from './TileImages'
 import { hoveredItemMenuAboveCss } from './hoverMenuCss'
 import { TileHelp } from './help/TileHelp'
 import { TileSeal } from './TileSeal'
@@ -24,6 +26,19 @@ export class TileDescription extends TokenDescription {
   borderRadius = 0.25
   images = tileImages
   backImage = back
+
+  /** The tiles print the names of the animals and characters: drawn from the edition of the language played */
+  getImage(tile: Tile) {
+    return tileImage(tile)
+  }
+
+  getImages() {
+    return [...Object.values(byEdition(tileImages, frenchTileImages)), tileBackImage()]
+  }
+
+  getBackImage() {
+    return tileBackImage()
+  }
   menuAlwaysVisible = true
   help = TileHelp
 

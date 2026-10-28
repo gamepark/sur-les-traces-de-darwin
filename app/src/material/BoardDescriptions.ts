@@ -12,6 +12,13 @@ import notebookGreen from '../images/boards/notebook-green.jpg'
 import notebookPurple from '../images/boards/notebook-purple.jpg'
 import notebookRed from '../images/boards/notebook-red.jpg'
 import notebookYellow from '../images/boards/notebook-yellow.jpg'
+import frenchJourney from '../images/fr/boards/journey.jpg'
+import frenchNotebookBlue from '../images/fr/boards/notebook-blue.jpg'
+import frenchNotebookGreen from '../images/fr/boards/notebook-green.jpg'
+import frenchNotebookPurple from '../images/fr/boards/notebook-purple.jpg'
+import frenchNotebookRed from '../images/fr/boards/notebook-red.jpg'
+import frenchNotebookYellow from '../images/fr/boards/notebook-yellow.jpg'
+import { byEdition } from './edition'
 
 /** Both boards are printed at 50 px per cm: 1 em = 1 cm */
 export const BOARD_WIDTH = 33.32
@@ -23,6 +30,15 @@ export class JourneyBoardDescription extends BoardDescription {
   height = BOARD_HEIGHT
   image = journey
   staticItem = { location: { type: LocationType.JourneyBoard } }
+
+  /** The board prints the title of the game and of the book: drawn from the edition of the language played */
+  getImage() {
+    return byEdition(journey, frenchJourney)
+  }
+
+  getImages() {
+    return [byEdition(journey, frenchJourney)]
+  }
 
   getFrontExtraCss() {
     return onDeskCss
@@ -39,6 +55,15 @@ export class NotebookDescription extends BoardDescription<PlayerColor> {
     [PlayerColor.Yellow]: notebookYellow,
     [PlayerColor.Red]: notebookRed,
     [PlayerColor.Purple]: notebookPurple
+  }
+
+  /** The notebooks print a few words: drawn from the edition of the language played */
+  getImage(player: PlayerColor) {
+    return byEdition(this.images, frenchNotebooks)[player]
+  }
+
+  getImages() {
+    return Object.values(byEdition(this.images, frenchNotebooks))
   }
 
   getFrontExtraCss() {
@@ -85,3 +110,11 @@ const activeNotebookCss = css`
 
 export const journeyBoardDescription = new JourneyBoardDescription()
 export const notebookDescription = new NotebookDescription()
+
+const frenchNotebooks: Record<PlayerColor, string> = {
+  [PlayerColor.Blue]: frenchNotebookBlue,
+  [PlayerColor.Green]: frenchNotebookGreen,
+  [PlayerColor.Yellow]: frenchNotebookYellow,
+  [PlayerColor.Red]: frenchNotebookRed,
+  [PlayerColor.Purple]: frenchNotebookPurple
+}
