@@ -417,7 +417,7 @@
   "help.england.title": "England",
   "help.england.story": "England, 1856: Darwin is writing On the Origin of Species, and corresponds with the scientists of his time.",
   "help.england.correspondence": "Send a correspondence",
-  "help.england.once": "Once per turn, before or after the Beagle sails, you may take a tile of this board by paying Envelopes. It goes into your notebook and gives its bonus, like a tile of the Journey board.",
+  "help.england.once": "Once per turn, before or after the Beagle sails, pay <env/> to take a tile of this board: it goes into your notebook and gives its bonus.",
   "help.england.character": "<b>A Character</b>: {cost} <env/>, on top of one of the 2 lower piles.",
   "help.england.animal": "<b>An Animal</b>: {cost} <env/>, on top of one of the 2 upper piles.",
   "help.characters.full.short": "You already have 3 characters.",

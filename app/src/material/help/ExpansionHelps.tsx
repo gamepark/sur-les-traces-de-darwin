@@ -108,7 +108,11 @@ export const EnglandBoardHelp: FC<MaterialHelpProps> = () => {
     >
       <SheetSection title={t('help.england.correspondence', 'Send a correspondence')}>
         <SheetLine now={envelopes !== undefined ? <EnvelopeCount count={envelopes} /> : undefined}>
-          {t('help.england.once', 'Once per turn, before or after the Beagle sails, you may take a tile of this board by paying Envelopes. It goes into your notebook and gives its bonus, like a tile of the Journey board.')}
+          <Trans
+            i18nKey="help.england.once"
+            defaults="Once per turn, before or after the Beagle sails, pay <env/> to take a tile of this board: it goes into your notebook and gives its bonus."
+            components={envelopeComponents}
+          />
         </SheetLine>
         <SheetLine now={notebook && !notebook.canTakeCharacter ? t('help.characters.full.short', 'You already have 3 characters.') : undefined}>
           <Trans i18nKey="help.england.character" defaults="<b>A Character</b>: {cost} <env/>, on top of one of the 2 lower piles." values={{ cost: CHARACTER_COST }} components={envelopeComponents} />

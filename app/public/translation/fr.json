@@ -417,7 +417,7 @@
   "help.england.title": "Angleterre",
   "help.england.story": "Angleterre, 1856 : Darwin rédige L’Origine des espèces et correspond avec les scientifiques de son temps.",
   "help.england.correspondence": "Envoyer une correspondance",
-  "help.england.once": "Une fois par tour, avant ou après le déplacement du Beagle, vous pouvez prendre une tuile de ce plateau en payant des Enveloppes. Elle va dans votre carnet et donne son bonus, comme une tuile du plateau Voyage.",
+  "help.england.once": "Une fois par tour, avant ou après le déplacement du Beagle, payez des <env/> pour prendre une tuile de ce plateau : elle va dans votre carnet et donne son bonus.",
   "help.england.character": "<b>Un Personnage</b> : {cost} <env/>, sur le dessus de l’une des 2 piles du bas.",
   "help.england.animal": "<b>Un Animal</b> : {cost} <env/>, sur le dessus de l’une des 2 piles du haut.",
   "help.characters.full.short": "Vous avez déjà 3 personnages.",
