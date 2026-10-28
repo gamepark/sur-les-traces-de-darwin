@@ -2,7 +2,10 @@ import { getEnumValues } from '@gamepark/rules-api'
 import { MaterialType } from '@gamepark/sur-les-traces-de-darwin/material/MaterialType'
 import { Theory, TheoryDescriptions, TheoryScoring } from '@gamepark/sur-les-traces-de-darwin/material/Theory'
 import { AnimalClass, Ecosystem } from '@gamepark/sur-les-traces-de-darwin/material/Tile'
+import { useRules } from '@gamepark/react-game'
+import { SurLesTracesDeDarwinRules } from '@gamepark/sur-les-traces-de-darwin/SurLesTracesDeDarwinRules'
 import { FC, Fragment } from 'react'
+import { isCorrespondences } from '../../expansion'
 import { Trans, useTranslation } from 'react-i18next'
 import discovery from '../../images/icons/discovery.webp'
 import emblematic from '../../images/icons/emblematic.webp'
@@ -88,6 +91,7 @@ export const AnimalClassesHelp: FC = () => {
 }
 
 export const TileIconsHelp: FC = () => {
+  const rules = useRules<SurLesTracesDeDarwinRules>()!
   const { t } = useTranslation()
   return (
     <SpecimenSheet title={t('help.icons.title', 'The icons of the tiles')} subtitle={t('help.icons.subtitle', 'What an animal or a character brings')}>
@@ -95,11 +99,19 @@ export const TileIconsHelp: FC = () => {
         <CompassRule />
         <GuideRule />
         <SheetLine icon={<SheetIcon src={emblematic} />}>
-          <Trans
-            i18nKey="help.icons.emblematic"
-            defaults="Crown: an emblematic animal. Take the <piece>Darwin token</piece>, from whoever holds it."
-            components={{ piece: <PieceLink type={MaterialType.DarwinToken} /> }}
-          />
+          {isCorrespondences(rules) ? (
+            <Trans
+              i18nKey="help.icons.emblematic.england"
+              defaults="Crown: the <piece>Darwin token</piece> moves one space on the England board; you get what is drawn on its new space."
+              components={{ piece: <PieceLink type={MaterialType.DarwinToken} /> }}
+            />
+          ) : (
+            <Trans
+              i18nKey="help.icons.emblematic"
+              defaults="Crown: an emblematic animal. Take the <piece>Darwin token</piece>, from whoever holds it."
+              components={{ piece: <PieceLink type={MaterialType.DarwinToken} /> }}
+            />
+          )}
         </SheetLine>
       </SheetSection>
       <SheetSection title={t('help.at-the-end', 'At the end of the game')}>

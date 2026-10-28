@@ -456,5 +456,6 @@
   "help.classification.score": "{count, plural, =0 {No Classification turned over yet.} one {1 Classification turned over: {vp} VP.} other {# Classifications turned over: {vp} VP.}}",
   "help.classification.now": "Now",
   "help.advanced-publication.get": "How to get it",
-  "help.advanced-publication.bonus": "When you take it"
+  "help.advanced-publication.bonus": "When you take it",
+  "help.icons.emblematic.england": "Crown: the <piece>Darwin token</piece> moves one space on the England board; you get what is drawn on its new space."
 }

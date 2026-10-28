@@ -456,5 +456,6 @@
   "help.classification.score": "{count, plural, =0 {Aucune Classification retournée pour l’instant.} one {1 Classification retournée : {vp} PV.} other {# Classifications retournées : {vp} PV.}}",
   "help.classification.now": "Maintenant",
   "help.advanced-publication.get": "Comment l’obtenir",
-  "help.advanced-publication.bonus": "Quand vous la prenez"
+  "help.advanced-publication.bonus": "Quand vous la prenez",
+  "help.icons.emblematic.england": "Couronne : le <piece>pion Darwin</piece> avance d’une case sur le plateau Angleterre ; vous gagnez ce qui est dessiné sur sa nouvelle case."
 }
