@@ -24,9 +24,9 @@ export class TheoryDeckCountLocator extends Locator {
       .map((id) => ({ type: LocationType.TheoryDeckCount, id }))
   }
 
-  getCoordinates(location: Location) {
+  getCoordinates(location: Location, context: MaterialContext) {
     const pile = theoryDeckOnBoard[location.id as number]
-    return { ...onJourneyBoard({ x: pile.x + 2.3, y: pile.y + 1.35 }), z: 2 }
+    return { ...onJourneyBoard({ x: pile.x + 2.3, y: pile.y + 1.35 }, context), z: 2 }
   }
 
   rotateZ = JOURNEY_ROTATION - 5

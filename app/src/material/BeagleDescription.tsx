@@ -29,17 +29,17 @@ export class BeagleDescription extends TokenDescription {
   }
 
   /** Use a Guide (rulebook p. 9): Sail one space back or forward (a button on each space), or Probe the 3 facing tiles */
-  getItemMenu(item: MaterialItem, _context: ItemContext, legalMoves: MaterialMove[]) {
+  getItemMenu(item: MaterialItem, context: ItemContext, legalMoves: MaterialMove[]) {
     const sails = legalMoves.filter(isMoveItemType(MaterialType.Beagle))
     const probe = legalMoves.find(isMoveItemTypeAtOnce(MaterialType.Tile))
     if (!sails.length && !probe) return null
     const space = item.location.x!
-    const from = getBeagleSpaceCoordinates(space)
+    const from = getBeagleSpaceCoordinates(space, context)
     const outside = getBeagleOutside(space)
     return (
       <>
         {sails.map((move) => {
-          const to = getBeagleSpaceCoordinates(move.location.x!)
+          const to = getBeagleSpaceCoordinates(move.location.x!, context)
           return (
             <SealButton key={move.location.x} move={move} x={to.x - from.x} y={to.y - from.y} label={<Trans i18nKey="button.sail" defaults="Sail" />} labelPosition={sailLabelPosition(move.location.x!, to.x - from.x)}>
               <img src={guide} css={guideIcon} alt="" />

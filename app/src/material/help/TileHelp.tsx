@@ -238,7 +238,7 @@ const CharacterHelp: FC<{ tile: Tile; owner?: number; actions: ReactNode }> = ({
       <SheetSection title={t('help.at-the-end', 'At the end of the game')}>
         {isChart && <ChartRule />}
         {!!discovery && <SheetLine icon={<SheetIcon src={discoveryIcons[discovery]} />}>{t('help.character.vp', { defaultValue: '{vp} VP in the Discoveries category.', vp: discovery })}</SheetLine>}
-        {!!guides && <SheetLine icon={<SheetIcon src={guideIcon} oval />}><Trans i18nKey="help.guide-icon" defaults="Each <icon/> counts for <chapter/>." components={{ icon: <TileIconLink icon="guide" />, chapter: <ChapterLink theory={Theory.MorphologyAndEmbryology} /> }} /></SheetLine>}
+        {!!guides && <SheetLine><Trans i18nKey="help.guide-icon" defaults="Each <icon/> counts for <chapter/>." components={{ icon: <TileIconLink icon="guide" />, chapter: <ChapterLink theory={Theory.MorphologyAndEmbryology} /> }} /></SheetLine>}
         <SheetLine>{t('help.character.limit', 'A naturalist may be inspired by 3 characters at most.')}</SheetLine>
       </SheetSection>
     </SpecimenSheet>

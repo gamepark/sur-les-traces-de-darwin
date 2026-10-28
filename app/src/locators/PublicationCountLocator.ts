@@ -35,7 +35,7 @@ export class PublicationCountLocator extends Locator {
   }
 
   getCoordinates(location: Location, context: MaterialContext) {
-    if (location.player === undefined) return { ...onJourneyBoard({ x: publicationSupplyOnBoard.x + 1.5, y: publicationSupplyOnBoard.y + 1.1 }), z: 2 }
+    if (location.player === undefined) return { ...onJourneyBoard({ x: publicationSupplyOnBoard.x + 1.5, y: publicationSupplyOnBoard.y + 1.1 }, context), z: 2 }
     const { x, y, scale, rotation } = getNotebookPlacement(location.player as PlayerColor, context)
     return { ...rotateAround({ x, y }, { x: ON_BOOK.x * scale, y: ON_BOOK.y * scale }, rotation), z: 1 }
   }

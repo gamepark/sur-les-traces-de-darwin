@@ -1,5 +1,5 @@
 import { tintedDropArea } from './dropArea'
-import { DeckLocator, ItemContext, Locator, PileLocator } from '@gamepark/react-game'
+import { DeckLocator, ItemContext, Locator, MaterialContext, PileLocator } from '@gamepark/react-game'
 import { Location, MaterialItem } from '@gamepark/rules-api'
 import { TheoryPile } from '@gamepark/sur-les-traces-de-darwin/rules/DevelopTheoryRule'
 import {
@@ -10,6 +10,7 @@ import {
   journeyBoardCenter,
   journeyColumns,
   journeyRows,
+  onBoards,
   onJourneyBoard,
   publicationSupplyOnBoard,
   theoryDeckOnBoard,
@@ -21,8 +22,11 @@ import {
 
 /** The Journey board lies a little askew on the desk: everything on it turns with it */
 export class JourneyBoardLocator extends Locator {
-  coordinates = journeyBoardCenter
   rotateZ = JOURNEY_ROTATION
+
+  getCoordinates(_location: Location, context: MaterialContext) {
+    return onBoards(journeyBoardCenter, context)
+  }
 }
 
 export class TileDeckLocator extends DeckLocator {
@@ -36,8 +40,8 @@ export class TileDeckLocator extends DeckLocator {
 export class JourneySpaceLocator extends Locator {
   rotateZ = JOURNEY_ROTATION
 
-  getCoordinates(location: Location) {
-    return onJourneyBoard({ x: journeyColumns[location.x!], y: journeyRows[location.y!] })
+  getCoordinates(location: Location, context: MaterialContext) {
+    return onJourneyBoard({ x: journeyColumns[location.x!], y: journeyRows[location.y!] }, context)
   }
 
   getHoverTransform() {
@@ -48,8 +52,8 @@ export class JourneySpaceLocator extends Locator {
 export class BeagleSpaceLocator extends Locator {
   locationDescription = tintedDropArea({ width: 3.6, height: 2.6, borderRadius: 1.3 })
 
-  getCoordinates(location: Location) {
-    return getBeagleSpaceCoordinates(location.x!)
+  getCoordinates(location: Location, context: MaterialContext) {
+    return getBeagleSpaceCoordinates(location.x!, context)
   }
 
   /**
@@ -75,8 +79,8 @@ export class TheoryDeckLocator extends DeckLocator {
   /** The help of a draw pile or of a supply of identical pieces is not browsed from piece to piece */
   navigationSorts = []
 
-  getCoordinates(location: Location) {
-    return onJourneyBoard(theoryDeckOnBoard[(location.id as TheoryPile) ?? TheoryPile.First])
+  getCoordinates(location: Location, context: MaterialContext) {
+    return onJourneyBoard(theoryDeckOnBoard[(location.id as TheoryPile) ?? TheoryPile.First], context)
   }
 
   rotateZ = JOURNEY_ROTATION
@@ -86,8 +90,8 @@ export class TheoryDeckLocator extends DeckLocator {
 export class TheoryDisplayLocator extends Locator {
   rotateZ = JOURNEY_ROTATION
 
-  getCoordinates(location: Location) {
-    return onJourneyBoard(theoryDisplayOnBoard[location.x!])
+  getCoordinates(location: Location, context: MaterialContext) {
+    return onJourneyBoard(theoryDisplayOnBoard[location.x!], context)
   }
 
   getHoverTransform() {
@@ -96,19 +100,28 @@ export class TheoryDisplayLocator extends Locator {
 }
 
 export class GuideSupplyLocator extends PileLocator {
-  coordinates = onJourneyBoard(guideSupplyOnBoard)
   radius = 1.2
+
+  getCoordinates(_location: Location, context: MaterialContext) {
+    return onJourneyBoard(guideSupplyOnBoard, context)
+  }
 }
 
 export class PublicationSupplyLocator extends DeckLocator {
   /** The help of a draw pile or of a supply of identical pieces is not browsed from piece to piece */
   navigationSorts = []
 
-  coordinates = onJourneyBoard(publicationSupplyOnBoard)
   rotateZ = JOURNEY_ROTATION
+
+  getCoordinates(_location: Location, context: MaterialContext) {
+    return onJourneyBoard(publicationSupplyOnBoard, context)
+  }
 }
 
 export class CompassSupplyLocator extends PileLocator {
-  coordinates = onJourneyBoard(compassSupplyOnBoard)
   radius = 1.5
+
+  getCoordinates(_location: Location, context: MaterialContext) {
+    return onJourneyBoard(compassSupplyOnBoard, context)
+  }
 }

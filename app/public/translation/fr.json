@@ -435,7 +435,7 @@
   "help.classification.bag": "{count, plural, =0 {Le sac est vide} one {# jeton dans le sac} other {# jetons dans le sac}}",
   "help.classification.character": "Personnages",
   "help.classification.draw": "Quand vous le piochez",
-  "help.classification.space": "Si une tuile occupe déjà sa case, retournez-le aussitôt sur sa face 2 PV. Sinon, il attend sur la case : la prochaine tuile placée là le retourne.",
+  "help.classification.space": "Si une tuile occupe déjà sa case, retournez-le aussitôt sur sa face <vp/>. Sinon, il attend sur la case : la prochaine tuile placée là le retourne.",
   "help.classification.validated": "Validé.",
   "help.classification.waiting": "Pas encore validé.",
   "help.classification.vp": "{vp} PV par Classification validée.",
@@ -445,5 +445,6 @@
   "help.advanced-publication.line": "Le premier à compléter {line} dans son carnet la prend, à la place d’une Publication de 5 PV.",
   "help.advanced-publication.first": "Le premier à compléter une classe ou un écosystème dans son carnet la prend, à la place d’une Publication de 5 PV.",
   "help.advanced-publication.score": "Publications : {vp} PV au total.",
-  "scoring.classifications": "Classifications"
+  "scoring.classifications": "Classifications",
+  "help.bag.title": "Le sac de Classifications"
 }

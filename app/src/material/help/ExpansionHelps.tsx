@@ -16,16 +16,18 @@ import { ANIMAL_COST, CHARACTER_COST, EnglandHelper } from '@gamepark/sur-les-tr
 import { NotebookHelper } from '@gamepark/sur-les-traces-de-darwin/rules/helpers/NotebookHelper'
 import { ScoreHelper } from '@gamepark/sur-les-traces-de-darwin/rules/helpers/ScoreHelper'
 import { SurLesTracesDeDarwinRules } from '@gamepark/sur-les-traces-de-darwin/SurLesTracesDeDarwinRules'
+import { css } from '@emotion/react'
 import { FC, ReactNode } from 'react'
-import { useTranslation } from 'react-i18next'
+import { Trans, useTranslation } from 'react-i18next'
 import { isCorrespondences } from '../../expansion'
 import emblematicIcon from '../../images/icons/emblematic.webp'
 import guideIcon from '../../images/icons/guide-icon.jpg'
-import bag from '../../images/tokens/bag.webp'
+import classificationIcon from '../../images/icons/classification.webp'
+import envelopeIcon from '../../images/icons/envelope.webp'
 import compass from '../../images/tokens/compass.webp'
-import envelope from '../../images/tokens/envelope.jpg'
 import publication from '../../images/tokens/publication-1.webp'
 import { theoryBackImage } from '../backImages'
+import classificationBack from '../../images/tokens/classification-back.jpg'
 import { className, ecosystemName } from './labels'
 import { ClassIcon, EcosystemIcon } from './LabelIcons'
 import { Badge, SheetIcon, SheetLine, SheetSection, SpecimenSheet } from './SpecimenSheet'
@@ -42,11 +44,11 @@ export const BonusLine: FC<{ bonus: Bonus; count?: number }> = ({ bonus, count =
   const { t } = useTranslation()
   const lines: Partial<Record<Bonus, { icon: ReactNode; text: string }>> = {
     [Bonus.Correspondence]: {
-      icon: <SheetIcon src={envelope} />,
+      icon: <SheetIcon src={envelopeIcon} />,
       text: t('help.bonus.correspondence', { defaultValue: '{count, plural, one {Correspondence: take an Envelope.} other {Correspondence: take # Envelopes.}}', count })
     },
     [Bonus.Classification]: {
-      icon: <SheetIcon src={bag} />,
+      icon: <SheetIcon src={classificationIcon} />,
       text: t('help.bonus.classification', {
         defaultValue: '{count, plural, one {Classification: draw a token from the bag and place it on its space of your notebook.} other {Classification: draw # tokens from the bag and place them on their spaces of your notebook.}}',
         count
@@ -66,6 +68,17 @@ export const BonusLine: FC<{ bonus: Bonus; count?: number }> = ({ bonus, count =
   if (!line) return null
   return <SheetLine icon={line.icon}>{line.text}</SheetLine>
 }
+
+/** A list of bonuses, the repeated ones on a single line with their count */
+export const BonusLines: FC<{ bonuses: Bonus[] }> = ({ bonuses }) => (
+  <>
+    {bonuses
+      .filter((bonus, index) => bonuses.indexOf(bonus) === index)
+      .map((bonus) => (
+        <BonusLine key={bonus} bonus={bonus} count={bonuses.filter((other) => other === bonus).length} />
+      ))}
+  </>
+)
 
 /** The bonuses of a tile that the base game does not have: the crown moves the Darwin token when the expansion is played */
 export const ExpansionTileLines: FC<{ tile: Tile }> = ({ tile }) => {
@@ -92,7 +105,7 @@ export const EnglandBoardHelp: FC<MaterialHelpProps> = () => {
       story={t('help.england.story', 'England, 1856: Darwin is writing On the Origin of Species, and corresponds with the scientists of his time.')}
     >
       <SheetSection title={t('help.england.correspondence', 'Send a correspondence')}>
-        <SheetLine icon={<SheetIcon src={envelope} />} now={envelopes !== undefined ? t('help.envelope.count', { defaultValue: 'You have {count} Envelopes.', count: envelopes }) : undefined}>
+        <SheetLine now={envelopes !== undefined ? t('help.envelope.count', { defaultValue: 'You have {count} Envelopes.', count: envelopes }) : undefined}>
           {t('help.england.once', 'Once per turn, before or after the Beagle sails, spend Envelopes:')}
         </SheetLine>
         <SheetLine now={notebook && !notebook.canTakeCharacter ? t('help.characters.full.short', 'You already have 3 characters.') : undefined}>
@@ -125,7 +138,7 @@ export const EnvelopeHelp: FC<MaterialHelpProps> = ({ item }) => {
         <BonusLine bonus={Bonus.Correspondence} />
       </SheetSection>
       <SheetSection title={t('help.england.correspondence', 'Send a correspondence')}>
-        <SheetLine icon={<SheetIcon src={envelope} />} now={envelopes !== undefined ? t('help.envelope.count', { defaultValue: 'You have {count} Envelopes.', count: envelopes }) : undefined}>
+        <SheetLine now={envelopes !== undefined ? t('help.envelope.count', { defaultValue: 'You have {count} Envelopes.', count: envelopes }) : undefined}>
           {t('help.envelope.spend', {
             defaultValue: 'Once per turn: {character} Envelopes for a Character of England, {animal} for an Animal.',
             character: CHARACTER_COST,
@@ -162,7 +175,7 @@ export const ClassificationHelp: FC<MaterialHelpProps> = ({ item }) => {
     >
       <SheetSection title={t('help.classification.draw', 'When you draw it')}>
         <BonusLine bonus={Bonus.Classification} />
-        <SheetLine>{t('help.classification.space', 'If a tile already lies on its space, turn it over at once on its 2 VP side. Otherwise, it waits there: the next tile placed on that space turns it over.')}</SheetLine>
+        <SheetLine><ClassificationSpaceRule /></SheetLine>
       </SheetSection>
       <SheetSection title={t('help.at-the-end', 'At the end of the game')}>
         <SheetLine now={item.location?.type === LocationType.ClassificationSpace ? (validated ? t('help.classification.validated', 'Validated.') : t('help.classification.waiting', 'Not validated yet.')) : undefined}>
@@ -195,7 +208,7 @@ export const AdvancedPublicationHelp: FC<MaterialHelpProps> = ({ item }) => {
             ? t('help.advanced-publication.line', { defaultValue: 'The first to complete {line} in their notebook takes it, instead of a Publication worth 5 VP.', line })
             : t('help.advanced-publication.first', 'The first to complete an animal class or an ecosystem in their notebook takes it, instead of a Publication worth 5 VP.')}
         </SheetLine>
-        {descriptor?.bonuses.map((bonus, index) => <BonusLine key={index} bonus={bonus} />)}
+        {descriptor && <BonusLines bonuses={descriptor.bonuses} />}
       </SheetSection>
       {owner !== undefined && score && (
         <SheetSection title={owner === me ? t('help.in-my-notebook', 'In your notebook') : t('help.in-notebook', { defaultValue: 'In the notebook of {player}', player: ownerName })}>
@@ -205,3 +218,45 @@ export const AdvancedPublicationHelp: FC<MaterialHelpProps> = ({ item }) => {
     </SpecimenSheet>
   )
 }
+
+/** The cloth bag: the Classifications in it are not seen, its help is the only one */
+export const BagHelp: FC = () => {
+  const { t } = useTranslation()
+  const rules = useRules<SurLesTracesDeDarwinRules>()!
+  const inBag = rules.material(MaterialType.Classification).location(LocationType.ClassificationBag).length
+  return (
+    <SpecimenSheet
+      title={t('help.bag.title', 'The bag of Classifications')}
+      subtitle={t('help.classification.bag', { defaultValue: '{count, plural, =0 {The bag is empty} one {# token in the bag} other {# tokens in the bag}}', count: inBag })}
+    >
+      <SheetSection title={t('help.classification.draw', 'When you draw it')}>
+        <BonusLine bonus={Bonus.Classification} />
+        <SheetLine><ClassificationSpaceRule /></SheetLine>
+      </SheetSection>
+      <SheetSection title={t('help.at-the-end', 'At the end of the game')}>
+        <SheetLine>{t('help.classification.vp', { defaultValue: '{vp} VP for each Classification validated.', vp: CLASSIFICATION_VP })}</SheetLine>
+      </SheetSection>
+    </SpecimenSheet>
+  )
+}
+
+/** Where a Classification goes once drawn: its 2 VP side drawn in the sentence */
+const ClassificationSpaceRule: FC = () => (
+  <Trans
+    i18nKey="help.classification.space"
+    defaults="If a tile already lies on its space, turn it over at once on its <vp/> side. Otherwise, it waits there: the next tile placed on that space turns it over."
+    components={{ vp: <img src={classificationBack} alt="2" css={inlineTokenCss} /> }}
+  />
+)
+
+/* The framework shrinks the images of a help text: && passes it */
+const inlineTokenCss = css`
+  && {
+    height: 1.4em;
+    width: 1.4em;
+    top: 0;
+    margin: 0 0.1em;
+    border-radius: 50%;
+    vertical-align: -0.35em;
+  }
+`

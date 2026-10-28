@@ -64,6 +64,11 @@ export class ClassificationDescription extends TokenDescription {
   ) as Record<Classification, string>
   backImage = classificationBack
 
+  /** In the bag, a token has neither front nor back: only the bag is seen */
+  getImage(id: Classification) {
+    return id === undefined ? undefined : super.getImage(id)
+  }
+
   isFlipped(item: Partial<MaterialItem>, context: MaterialContext) {
     return !!item.location?.rotation || super.isFlipped(item, context)
   }
@@ -104,4 +109,5 @@ export const advancedPublicationDescription = new AdvancedPublicationDescription
 
 const inBagCss = css`
   opacity: 0;
+  pointer-events: none;
 `

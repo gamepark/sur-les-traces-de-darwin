@@ -435,7 +435,7 @@
   "help.classification.bag": "{count, plural, =0 {The bag is empty} one {# token in the bag} other {# tokens in the bag}}",
   "help.classification.character": "Characters",
   "help.classification.draw": "When you draw it",
-  "help.classification.space": "If a tile already lies on its space, turn it over at once on its 2 VP side. Otherwise, it waits there: the next tile placed on that space turns it over.",
+  "help.classification.space": "If a tile already lies on its space, turn it over at once on its <vp/> side. Otherwise, it waits there: the next tile placed on that space turns it over.",
   "help.classification.validated": "Validated.",
   "help.classification.waiting": "Not validated yet.",
   "help.classification.vp": "{vp} VP for each Classification validated.",
@@ -445,5 +445,6 @@
   "help.advanced-publication.line": "The first to complete {line} in their notebook takes it, instead of a Publication worth 5 VP.",
   "help.advanced-publication.first": "The first to complete an animal class or an ecosystem in their notebook takes it, instead of a Publication worth 5 VP.",
   "help.advanced-publication.score": "Publications: {vp} VP in all.",
-  "scoring.classifications": "Classifications"
+  "scoring.classifications": "Classifications",
+  "help.bag.title": "The bag of Classifications"
 }

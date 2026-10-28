@@ -1,6 +1,7 @@
 import { MaterialContext } from '@gamepark/react-game'
 import { XYCoordinates } from '@gamepark/rules-api'
 import { PlayerColor } from '@gamepark/sur-les-traces-de-darwin/PlayerColor'
+import { isCorrespondences } from '../expansion'
 
 /**
  * The naturalist's desk: the Journey board and my notebook laid a little askew on the sketch paper, the opponents'
@@ -57,11 +58,21 @@ export const darwinSpaces: XYCoordinates[] = [
 /** The centres of the 8 printed book outlines (322 × 273 px), found on the board image: the books are centred in them */
 const advancedRows = [0.5, 3.63, 6.75, 9.89]
 export const advancedPublicationSlots: XYCoordinates[] = [...advancedRows.map((y) => ({ x: 1.2, y })), ...advancedRows.map((y) => ({ x: 6.1, y }))]
-export const classificationBagCoordinates = { x: englandBoardCenter.x - 4.5, y: 30.6 }
-export const envelopeSupplyCoordinates = { x: englandBoardCenter.x + 1.2, y: 30.4 }
+/** The Envelopes under the tile draw pile, the bag on their left, centred on the pile and the Envelopes together */
+export const classificationBagCoordinates = { x: englandBoardCenter.x - 1, y: 33.4 }
+export const envelopeSupplyCoordinates = { x: -0.3, y: 36.8 }
+
+/** With the Correspondances expansion, the two boards lie higher on the desk: the bag and the Envelopes take the room below */
+const BOARDS_LIFT = 2
+
+/** A point of the boards, on the desk: lifted with them when the expansion is played */
+export const onBoards = ({ x, y }: XYCoordinates, context: MaterialContext) => ({ x, y: y - (isCorrespondences(context.rules) ? BOARDS_LIFT : 0) })
 
 /** On the England board, turned with it, and above its thickness */
-export const onEnglandBoard = ({ x, y }: XYCoordinates) => ({ ...rotateAround(englandBoardCenter, { x: x * ENGLAND_SCALE, y: y * ENGLAND_SCALE }, ENGLAND_ROTATION), z: 0.1 })
+export const onEnglandBoard = ({ x, y }: XYCoordinates, context: MaterialContext) => ({
+  ...onBoards(rotateAround(englandBoardCenter, { x: x * ENGLAND_SCALE, y: y * ENGLAND_SCALE }, ENGLAND_ROTATION), context),
+  z: 0.1
+})
 
 export const getTableBounds = (players: number, expansion = false) => ({
   xMin: -3.5 - (expansion ? ENGLAND_ROOM : 0),
@@ -85,21 +96,24 @@ export const publicationSupplyOnBoard = { x: -12.6, y: 0.76 }
 export const compassSupplyOnBoard = { x: -12.78, y: 7.29 }
 
 /** On the Journey board, turned with it, and above its thickness so that the board does not catch the pointer */
-export const onJourneyBoard = (offset: XYCoordinates) => ({ ...rotateAround(journeyBoardCenter, offset, JOURNEY_ROTATION), z: 0.1 })
+export const onJourneyBoard = (offset: XYCoordinates, context: MaterialContext) => ({
+  ...onBoards(rotateAround(journeyBoardCenter, offset, JOURNEY_ROTATION), context),
+  z: 0.1
+})
 
 /** The Beagle sails clockwise on the arrows printed around the grid: above, right, below then left of it */
 /** Above the tiles (z), clear of the grid */
-export const getBeagleSpaceCoordinates = (space: number) => {
+export const getBeagleSpaceCoordinates = (space: number, context: MaterialContext) => {
   const k = space % 3
   switch (Math.floor(space / 3)) {
     case 0:
-      return { ...onJourneyBoard({ x: journeyColumns[k], y: -7.25 }), z: 0.5 }
+      return { ...onJourneyBoard({ x: journeyColumns[k], y: -7.25 }, context), z: 0.5 }
     case 1:
-      return { ...onJourneyBoard({ x: 9.55, y: journeyRows[k] }), z: 0.5 }
+      return { ...onJourneyBoard({ x: 9.55, y: journeyRows[k] }, context), z: 0.5 }
     case 2:
-      return { ...onJourneyBoard({ x: journeyColumns[2 - k], y: 10.24 }), z: 0.5 }
+      return { ...onJourneyBoard({ x: journeyColumns[2 - k], y: 10.24 }, context), z: 0.5 }
     default:
-      return { ...onJourneyBoard({ x: -8.29, y: journeyRows[2 - k] }), z: 0.5 }
+      return { ...onJourneyBoard({ x: -8.29, y: journeyRows[2 - k] }, context), z: 0.5 }
   }
 }
 
