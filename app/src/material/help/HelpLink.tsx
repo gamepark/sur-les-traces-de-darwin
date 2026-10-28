@@ -3,7 +3,7 @@ import { PlayMoveButton } from '@gamepark/react-game'
 import { MaterialType } from '@gamepark/sur-les-traces-de-darwin/material/MaterialType'
 import { Theory } from '@gamepark/sur-les-traces-de-darwin/material/Theory'
 import { MaterialMove } from '@gamepark/rules-api'
-import { FC, ReactNode } from 'react'
+import { FC, Fragment, ReactNode } from 'react'
 import { useTranslation } from 'react-i18next'
 import { wax } from '../../theme/logbook'
 import { HelpTopic, materialHelp, topicHelp } from './helpTopics'
@@ -37,6 +37,21 @@ export const PieceLink: FC<{ type: MaterialType; id?: number; bare?: boolean; ch
 export const ChapterLink: FC<{ theory: Theory }> = ({ theory }) => {
   const { t } = useTranslation()
   return <PieceLink type={MaterialType.Theory} id={theory}>{theoryChapter(t, theory)}</PieceLink>
+}
+
+/** Several chapters, each one a link to its Theory: "Chapters III, VII and XII" */
+export const ChapterList: FC<{ theories: Theory[] }> = ({ theories }) => {
+  const { t } = useTranslation()
+  return (
+    <>
+      {theories.map((theory, index) => (
+        <Fragment key={theory}>
+          {index > 0 && (index === theories.length - 1 ? ` ${t('help.and', 'and')} ` : ', ')}
+          <ChapterLink theory={theory} />
+        </Fragment>
+      ))}
+    </>
+  )
 }
 
 const linkCss = css`

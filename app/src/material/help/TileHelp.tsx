@@ -1,3 +1,4 @@
+import { getEnumValues } from '@gamepark/rules-api'
 import { MaterialHelpProps, usePlayerId, usePlayerName, useRules } from '@gamepark/react-game'
 import { LocationType } from '@gamepark/sur-les-traces-de-darwin/material/LocationType'
 import { MaterialType } from '@gamepark/sur-les-traces-de-darwin/material/MaterialType'
@@ -21,7 +22,7 @@ import { ExpansionTileLines } from './ExpansionHelps'
 import { TileActions } from './HelpActions'
 import { ChartRule, CompassLink } from './RuleLines'
 import { TileIconLink } from './TileIconLink'
-import { ChapterLink, PieceLink, TopicLink } from './HelpLink'
+import { ChapterLink, ChapterList, PieceLink, TopicLink } from './HelpLink'
 import { HelpTopic } from './helpTopics'
 import { theoryChapter } from './labels'
 import { ClassPill, EcosystemPill } from './LabelPills'
@@ -92,6 +93,13 @@ const AnimalHelp: FC<{ tile: Tile; location?: AnimalLocation; actions: ReactNode
     const q = TheoryDescriptions[theory].quarter!
     return (q === 1 || q === 2) === y < 2 && (q === 1 || q === 3) === x < 2
   }
+  // The 3 Theories this animal counts for, even covered: its ecosystem, its class, its quarter of the notebook
+  const animalTheories = getEnumValues(Theory).filter((theory) => {
+    const { scoring, animalClass: c, ecosystem: e } = TheoryDescriptions[theory]
+    if (scoring === TheoryScoring.AnimalClass) return c === animalClass
+    if (scoring === TheoryScoring.Ecosystem) return e === ecosystem
+    return scoring === TheoryScoring.Quarter && quarterOf(theory)
+  })
   const counting = notebook?.theories.getItems<Theory>().map((theory) => theory.id).filter((theory, index, all) => all.indexOf(theory) === index).filter((theory) => {
     const { scoring, animalClass: c, ecosystem: e } = TheoryDescriptions[theory]
     if (scoring === TheoryScoring.AnimalClass) return c === animalClass
@@ -187,9 +195,9 @@ const AnimalHelp: FC<{ tile: Tile; location?: AnimalLocation; actions: ReactNode
         {emblematic && <SheetLine icon={<SheetIcon src={emblematicIcon} />}><Trans i18nKey="help.emblematic.end" defaults="Counts for <chapter/> (emblematic animals) while it is visible." components={{ chapter: <ChapterLink theory={Theory.Conclusion} /> }} /></SheetLine>}
         <SheetLine
           icon={<SheetIcon src={theoryBackImage()} />}
-          now={counting?.length ? t('help.theories.now', { defaultValue: 'It counts for your {chapters}.', chapters: counting.map((theory) => theoryChapter(t, theory)).join(', ') }) : undefined}
+          now={counting?.length ? t('help.theories.now', { defaultValue: 'You have: {chapters}.', chapters: counting.map((theory) => theoryChapter(t, theory)).join(', ') }) : undefined}
         >
-          <Trans i18nKey="help.theories" defaults="Even covered, it counts for the Theories <eco/> and <cls/>, and for those of its quarter of the notebook." components={pills} />
+          <Trans i18nKey="help.theories" defaults="Even covered, it counts for: <chapters/>." components={{ chapters: <ChapterList theories={animalTheories} /> }} />
         </SheetLine>
       </SheetSection>
     </SpecimenSheet>

@@ -206,8 +206,8 @@
   "help.discovery": "You score these VP, as long as it is not covered.",
   "help.chart.now": "You have {count} <compass/>.",
   "help.emblematic.end": "Counts for <chapter/> (emblematic animals) while it is visible.",
-  "help.theories": "Even covered, it counts for the Theories <eco/> and <cls/>, and for those of its quarter of the notebook.",
-  "help.theories.now": "It counts for your {chapters}.",
+  "help.theories": "Even covered, it counts for: <chapters/>.",
+  "help.theories.now": "You have: {chapters}.",
   "help.when-inspired": "When you take inspiration from this character",
   "help.characters.full": "You were already inspired by 3 characters: you cannot take this one.",
   "help.theory.full": "You will have 7: you will return one.",
@@ -215,8 +215,8 @@
   "help.character.vp": "You score these VP.",
   "help.guide-icon": "Each <icon/> counts for <chapter/>.",
   "help.character.limit": "A naturalist may be inspired by 3 characters at most.",
-  "help.theory.class": "{vp} VP per animal of the class {class} you studied, covered ones included.",
-  "help.theory.ecosystem": "{vp} VP per animal of {ecosystem} you studied, covered ones included.",
+  "help.theory.class": "{vp} VP per animal <cls/> you studied, covered ones included.",
+  "help.theory.ecosystem": "{vp} VP per animal <eco/> you studied, covered ones included.",
   "help.theory.quarter.1": "{vp} VP per animal you studied in the top left quarter of your notebook, covered ones included.",
   "help.theory.quarter.2": "{vp} VP per animal you studied in the top right quarter of your notebook, covered ones included.",
   "help.theory.quarter.3": "{vp} VP per animal you studied in the bottom left quarter of your notebook, covered ones included.",
@@ -233,7 +233,7 @@
   "help.theory.now": "Now: {vp} VP for you.",
   "help.theory.now.other": "Now: {vp} VP for {player}.",
   "help.theory.how": "How to develop it",
-  "help.theory.develop": "Study an animal on a space of your notebook that already holds one: you take a Theory, on display or from the top of a draw pile. Charles Darwin gives one too.",
+  "help.theory.develop": "Study an animal on a space of your notebook that already holds one: you take a Theory, on display or from the top of a draw pile. <darwin>Charles Darwin</darwin> gives one too.",
   "help.theory.max": "You may own both copies of a Theory, but no more than 6 Theories: with a 7th, return one under a draw pile.",
   "help.guide.title": "Guide",
   "help.guide.story": "A local guide who knows the coasts and the paths: with him, the Beagle goes where you need it.",
@@ -457,5 +457,6 @@
   "help.classification.now": "Now",
   "help.advanced-publication.get": "How to get it",
   "help.advanced-publication.bonus": "When you take it",
-  "help.icons.emblematic.england": "Crown: the <piece>Darwin token</piece> moves one space on the England board; you get what is drawn on its new space."
+  "help.icons.emblematic.england": "Crown: the <piece>Darwin token</piece> moves one space on the England board; you get what is drawn on its new space.",
+  "help.and": "and"
 }

@@ -9,9 +9,12 @@ import { TFunction } from 'i18next'
 import { FC } from 'react'
 import { Trans, useTranslation } from 'react-i18next'
 import { theoryBackImage } from '../backImages'
+import { Tile } from '@gamepark/sur-les-traces-de-darwin/material/Tile'
 import { TheoryActions } from './HelpActions'
+import { PieceLink } from './HelpLink'
+import { ClassPill, EcosystemPill } from './LabelPills'
 import { TileIconLink } from './TileIconLink'
-import { className, ecosystemName, theoryChapter, theoryTitle } from './labels'
+import { theoryChapter, theoryTitle } from './labels'
 import { SheetIcon, SheetLine, SheetSection, SpecimenSheet } from './SpecimenSheet'
 
 const quarterNames = ['top left', 'top right', 'bottom left', 'bottom right']
@@ -21,9 +24,23 @@ const theoryRule = (t: TFunction, theory: Theory) => {
   const { vp, scoring, animalClass, ecosystem, quarter } = TheoryDescriptions[theory]
   switch (scoring) {
     case TheoryScoring.AnimalClass:
-      return t('help.theory.class', { defaultValue: '{vp} VP per animal of the class {class} you studied, covered ones included.', vp, class: className(t, animalClass!) })
+      return (
+        <Trans
+          i18nKey="help.theory.class"
+          defaults="{vp} VP per animal <cls/> you studied, covered ones included."
+          values={{ vp }}
+          components={{ cls: <ClassPill animalClass={animalClass!} inline /> }}
+        />
+      )
     case TheoryScoring.Ecosystem:
-      return t('help.theory.ecosystem', { defaultValue: '{vp} VP per animal of {ecosystem} you studied, covered ones included.', vp, ecosystem: ecosystemName(t, ecosystem!) })
+      return (
+        <Trans
+          i18nKey="help.theory.ecosystem"
+          defaults="{vp} VP per animal <eco/> you studied, covered ones included."
+          values={{ vp }}
+          components={{ eco: <EcosystemPill ecosystem={ecosystem!} inline /> }}
+        />
+      )
     case TheoryScoring.Quarter:
       return t(`help.theory.quarter.${quarter}`, {
         defaultValue: `{vp} VP per animal you studied in the ${quarterNames[quarter! - 1]} quarter of your notebook, covered ones included.`,
@@ -86,7 +103,13 @@ export const TheoryHelp: FC<MaterialHelpProps> = ({ item, itemIndex, closeDialog
         </SheetLine>
       </SheetSection>
       <SheetSection title={t('help.theory.how', 'How to develop it')}>
-        <SheetLine>{t('help.theory.develop', 'Study an animal on a space of your notebook that already holds one: you take a Theory, on display or from the top of a draw pile. Charles Darwin gives one too.')}</SheetLine>
+        <SheetLine>
+          <Trans
+            i18nKey="help.theory.develop"
+            defaults="Study an animal on a space of your notebook that already holds one: you take a Theory, on display or from the top of a draw pile. <darwin>Charles Darwin</darwin> gives one too."
+            components={{ darwin: <PieceLink type={MaterialType.Tile} id={Tile.CharlesDarwin} /> }}
+          />
+        </SheetLine>
         <SheetLine>{t('help.theory.max', 'You may own both copies of a Theory, but no more than 6 Theories: with a 7th, return one under a draw pile.')}</SheetLine>
       </SheetSection>
     </SpecimenSheet>

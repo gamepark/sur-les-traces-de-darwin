@@ -206,8 +206,8 @@
   "help.discovery": "Vous marquez ces PV, tant qu’il n’est pas recouvert.",
   "help.chart.now": "Vous avez {count} <compass/>.",
   "help.emblematic.end": "Compte pour le <chapter/> (animaux emblématiques) tant qu’il reste visible.",
-  "help.theories": "Même recouvert, il compte pour les Théories <eco/> et <cls/>, et pour celles de son quart du carnet.",
-  "help.theories.now": "Vos Théories concernées : {chapters}.",
+  "help.theories": "Même recouvert, il compte pour : <chapters/>.",
+  "help.theories.now": "Vous en avez : {chapters}.",
   "help.when-inspired": "Si vous vous en inspirez",
   "help.characters.full": "Vous vous êtes déjà inspiré de 3 personnages : vous ne pouvez pas prendre celui-ci.",
   "help.theory.full": "Vous en aurez 7 : vous en rendrez une.",
@@ -215,8 +215,8 @@
   "help.character.vp": "Vous marquez ces PV.",
   "help.guide-icon": "Chaque <icon/> compte pour le <chapter/>.",
   "help.character.limit": "Un naturaliste s’inspire de 3 personnages au plus.",
-  "help.theory.class": "{vp} PV par {class} étudié, recouverts compris.",
-  "help.theory.ecosystem": "{vp} PV par animal d’{ecosystem} étudié, recouverts compris.",
+  "help.theory.class": "{vp} PV par animal <cls/> étudié, recouverts compris.",
+  "help.theory.ecosystem": "{vp} PV par animal <eco/> étudié, recouverts compris.",
   "help.theory.quarter.1": "{vp} PV par animal étudié dans le quart haut gauche de votre carnet, recouverts compris.",
   "help.theory.quarter.2": "{vp} PV par animal étudié dans le quart haut droit de votre carnet, recouverts compris.",
   "help.theory.quarter.3": "{vp} PV par animal étudié dans le quart bas gauche de votre carnet, recouverts compris.",
@@ -233,7 +233,7 @@
   "help.theory.now": "En ce moment : {vp} PV pour vous.",
   "help.theory.now.other": "En ce moment : {vp} PV pour {player}.",
   "help.theory.how": "Comment la développer",
-  "help.theory.develop": "Étudiez un animal sur une case de votre carnet déjà occupée : prenez une Théorie, exposée ou au sommet d’une pioche. Charles Darwin en donne une aussi.",
+  "help.theory.develop": "Étudiez un animal sur une case de votre carnet déjà occupée : prenez une Théorie, exposée ou au sommet d’une pioche. <darwin>Charles Darwin</darwin> en donne une aussi.",
   "help.theory.max": "Vous pouvez avoir les deux exemplaires d’une Théorie, mais pas plus de 6 Théories : avec une 7ᵉ, remettez-en une sous une pioche.",
   "help.guide.title": "Guide",
   "help.guide.story": "Un guide local qui connaît les côtes et les sentiers : avec lui, le Beagle va où vous en avez besoin.",
@@ -457,5 +457,6 @@
   "help.classification.now": "Maintenant",
   "help.advanced-publication.get": "Comment l’obtenir",
   "help.advanced-publication.bonus": "Quand vous la prenez",
-  "help.icons.emblematic.england": "Couronne : le <piece>pion Darwin</piece> avance d’une case sur le plateau Angleterre ; vous gagnez ce qui est dessiné sur sa nouvelle case."
+  "help.icons.emblematic.england": "Couronne : le <piece>pion Darwin</piece> avance d’une case sur le plateau Angleterre ; vous gagnez ce qui est dessiné sur sa nouvelle case.",
+  "help.and": "et"
 }

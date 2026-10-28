@@ -4,7 +4,7 @@ import { Theory, TheoryDescriptions, TheoryScoring } from '@gamepark/sur-les-tra
 import { AnimalClass, Ecosystem } from '@gamepark/sur-les-traces-de-darwin/material/Tile'
 import { useRules } from '@gamepark/react-game'
 import { SurLesTracesDeDarwinRules } from '@gamepark/sur-les-traces-de-darwin/SurLesTracesDeDarwinRules'
-import { FC, Fragment } from 'react'
+import { FC } from 'react'
 import { isCorrespondences } from '../../expansion'
 import { Trans, useTranslation } from 'react-i18next'
 import discovery from '../../images/icons/discovery.webp'
@@ -12,7 +12,7 @@ import emblematic from '../../images/icons/emblematic.webp'
 import guideIcon from '../../images/icons/guide-icon.jpg'
 import { theoryBackImage } from '../backImages'
 import publication from '../../images/tokens/publication-1.webp'
-import { ChapterLink, PieceLink } from './HelpLink'
+import { ChapterLink, ChapterList, PieceLink } from './HelpLink'
 import { className, ecosystemName } from './labels'
 import { ClassIcon, EcosystemIcon } from './LabelIcons'
 import { ChartRule, CompassRule, GuideRule } from './RuleLines'
@@ -20,16 +20,7 @@ import { Badge, SheetIcon, SheetLine, SheetSection, SpecimenSheet } from './Spec
 
 /** The chapters that count a family of animals, each one a link to its help */
 const Chapters: FC<{ scoring: TheoryScoring }> = ({ scoring }) => (
-  <>
-    {getEnumValues(Theory)
-      .filter((theory) => TheoryDescriptions[theory].scoring === scoring)
-      .map((theory, index) => (
-        <Fragment key={theory}>
-          {index > 0 && ', '}
-          <ChapterLink theory={theory} />
-        </Fragment>
-      ))}
-  </>
+  <ChapterList theories={getEnumValues(Theory).filter((theory) => TheoryDescriptions[theory].scoring === scoring)} />
 )
 
 const publicationLink = <PieceLink type={MaterialType.Publication} id={1} />
