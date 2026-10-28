@@ -366,5 +366,7 @@
   "help.rule.guide": "Each <icon/> of an animal or a character hires a <guide>Guide</guide>: {max} at most, to Sail or Probe later.",
   "help.rule.publication": "Fill the 4 spaces of a row (a <cls>class</cls>) or of a column (an <eco>ecosystem</eco>): write a <piece>Publication</piece>. Only once per row and per column.",
   "help.publication.supply": "{count, plural, =0 {No Publication left on the board} one {# Publication left on the board} other {# Publications left on the board}}",
-  "help.theory-deck.count": "{count, plural, =0 {No Theory left} one {# Theory left} other {# Theories left}}"
+  "help.theory-deck.count": "{count, plural, =0 {No Theory left} one {# Theory left} other {# Theories left}}",
+  "help.publication.mine": "{count, plural, one {Your Publication} other {Your # Publications}}",
+  "help.publication.theirs": "{count, plural, one {The Publication of {player}} other {The # Publications of {player}}}"
 }

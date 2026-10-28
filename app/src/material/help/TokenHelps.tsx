@@ -12,6 +12,7 @@ import emblematic from '../../images/icons/emblematic.webp'
 import beagle from '../../images/tokens/beagle.webp'
 import darwin from '../../images/tokens/darwin.webp'
 import { GuideActions } from './HelpActions'
+import { PublicationShelf } from './PublicationShelf'
 import { TileIconLink } from './TileIconLink'
 import { PieceLink } from './HelpLink'
 import { ChartRule, CompassRule, GuideRule, PublicationRule, PublicationScoreRule } from './RuleLines'
@@ -78,6 +79,7 @@ export const PublicationHelp: FC<MaterialHelpProps> = ({ item }) => {
       title={t('help.publication.title', 'Publication')}
       subtitle={t('help.publication.supply', { defaultValue: '{count, plural, =0 {No Publication left on the board} one {# Publication left on the board} other {# Publications left on the board}}', count: supply })}
       story={t('help.publication.story', 'Your findings, published in the journals of the Royal Society of London.')}>
+      {item.location?.type === LocationType.PublicationSpace && <PublicationShelf player={item.location.player as PlayerColor} />}
       <SheetSection title={t('help.publication.write', 'Write a Publication')}>
         <PublicationRule now={notebook && t('help.publication.count', { defaultValue: 'You wrote {count}.', count: notebook.publications.length })} />
       </SheetSection>

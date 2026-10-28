@@ -366,5 +366,7 @@
   "help.rule.guide": "Chaque <icon/> d’un animal ou d’un personnage engage un <guide>guide</guide> : {max} au plus, pour Naviguer ou Sonder plus tard.",
   "help.rule.publication": "Remplissez les 4 cases d’une ligne (une <cls>classe</cls>) ou d’une colonne (un <eco>écosystème</eco>) : écrivez une <piece>Publication</piece>. Une seule fois par ligne et par colonne.",
   "help.publication.supply": "{count, plural, =0 {Plus aucune Publication sur le plateau} one {Il reste # Publication sur le plateau} other {Il reste # Publications sur le plateau}}",
-  "help.theory-deck.count": "{count, plural, =0 {Plus aucune Théorie} one {Il reste # Théorie} other {Il reste # Théories}}"
+  "help.theory-deck.count": "{count, plural, =0 {Plus aucune Théorie} one {Il reste # Théorie} other {Il reste # Théories}}",
+  "help.publication.mine": "{count, plural, one {Votre Publication} other {Vos # Publications}}",
+  "help.publication.theirs": "{count, plural, one {La Publication de {player}} other {Les # Publications de {player}}}"
 }
