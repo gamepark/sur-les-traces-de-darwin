@@ -7,8 +7,8 @@ import { SurLesTracesDeDarwinSetup } from '../SurLesTracesDeDarwinSetup'
 
 export type Game = MaterialGame<PlayerColor, MaterialType, LocationType>
 
-export const newGame = (players: number): Game =>
-  new SurLesTracesDeDarwinSetup().setup({ players: Array.from({ length: players }, (_, i) => ({ id: i + 1 })) })
+export const newGame = (players: number, correspondences = false): Game =>
+  new SurLesTracesDeDarwinSetup().setup({ players: Array.from({ length: players }, (_, i) => ({ id: i + 1 })), correspondences })
 
 /** Plays a move and its consequences depth first, as the framework does */
 export const playMove = (rules: SurLesTracesDeDarwinRules, move: MaterialMove) => {
@@ -18,8 +18,12 @@ export const playMove = (rules: SurLesTracesDeDarwinRules, move: MaterialMove) =
   }
 }
 
-export const playRandomGame = (players: number, choose = (moves: MaterialMove[]) => moves[Math.floor(Math.random() * moves.length)]) => {
-  const game = newGame(players)
+export const playRandomGame = (
+  players: number,
+  choose = (moves: MaterialMove[]) => moves[Math.floor(Math.random() * moves.length)],
+  correspondences = false
+) => {
+  const game = newGame(players, correspondences)
   const rules = new SurLesTracesDeDarwinRules(game)
   let turns = 0
   while (!rules.isOver()) {

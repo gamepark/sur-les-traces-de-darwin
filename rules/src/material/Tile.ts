@@ -84,12 +84,35 @@ export enum Tile {
   PhillipIslandCentipede,
   GoliathStickInsect,
   GiantGippslandEarthworm,
+  // Correspondances expansion (a golden triangle in their top corner)
+  ChileanFlamingo,
+  GrizzlyBear,
+  TimberRattlesnake,
+  TitanBeetle,
+  AfricanFishEagle,
+  CommonHippopotamus,
+  LeopardTortoise,
+  MelonLadybird,
+  GiantIbis,
+  RedPanda,
+  CrocodileMonitor,
+  AsianGiantHornet,
+  SouthIslandTakahe,
+  TasmanianDevil,
+  FrillNeckedLizard,
+  CoconutCrab,
   // Characters
   CharlesDarwin = 101,
   RobertFitzRoy,
   JohnHenslow,
   RobertMcCormick,
-  ConradMartens
+  ConradMartens,
+  // Correspondances expansion
+  ThomasHuxley,
+  JosephHooker,
+  EmmaDarwin,
+  AlfredWallace,
+  AlexandrinaVictoria
 }
 
 /**
@@ -98,8 +121,13 @@ export enum Tile {
  * - chart: a Chart icon, worth the number of Compasses at the end of the game while visible
  * - survey: take a Compass token (max 5)
  * - guides: hire that many Guides (max 2 owned); also the Guide icons counted by Chapter XIV
- * - emblematic: take the Darwin token
+ * - emblematic: a crown: take the Darwin token; with the Correspondances expansion, move the Darwin token instead
  * - theory: take a Theory (Charles Darwin)
+ * Correspondances expansion (rules p. 4-5, 8):
+ * - correspondence: take that many Envelope tokens
+ * - classification: draw that many Classification tokens from the bag
+ * - publication: write a Publication (Alfred Wallace)
+ * - theorySwap: swap one of your Theories with one on display (Emma Darwin)
  */
 export type TileDescriptor = {
   ecosystem?: Ecosystem
@@ -110,6 +138,10 @@ export type TileDescriptor = {
   guides?: number
   emblematic?: boolean
   theory?: boolean
+  correspondence?: number
+  classification?: number
+  publication?: boolean
+  theorySwap?: boolean
 }
 
 const animal = (ecosystem: Ecosystem, animalClass: AnimalClass, bonus: Omit<TileDescriptor, 'ecosystem' | 'animalClass'> = {}): TileDescriptor => ({
@@ -190,12 +222,63 @@ export const TileDescriptions: Record<Tile, TileDescriptor> = {
   [Tile.GoliathStickInsect]: animal(Oceania, Arthropod, { chart: true }),
   [Tile.GiantGippslandEarthworm]: animal(Oceania, Arthropod, { guides: 1 }),
 
+  // Correspondances expansion, read on its punchboard
+  [Tile.ChileanFlamingo]: animal(America, Bird, { discovery: 1, correspondence: 1 }),
+  [Tile.GrizzlyBear]: animal(America, Mammal, { survey: true }),
+  [Tile.TimberRattlesnake]: animal(America, Reptile, { guides: 1, emblematic: true }),
+  [Tile.TitanBeetle]: animal(America, Arthropod, { discovery: 1, classification: 1 }),
+  [Tile.AfricanFishEagle]: animal(Africa, Bird, { discovery: 1, classification: 1 }),
+  [Tile.CommonHippopotamus]: animal(Africa, Mammal, { guides: 1, emblematic: true }),
+  [Tile.LeopardTortoise]: animal(Africa, Reptile, { survey: true }),
+  [Tile.MelonLadybird]: animal(Africa, Arthropod, { discovery: 1, correspondence: 1 }),
+  [Tile.GiantIbis]: animal(Asia, Bird, { discovery: 1, emblematic: true }),
+  [Tile.RedPanda]: animal(Asia, Mammal, { discovery: 1, correspondence: 1 }),
+  [Tile.CrocodileMonitor]: animal(Asia, Reptile, { discovery: 1, classification: 1 }),
+  [Tile.AsianGiantHornet]: animal(Asia, Arthropod, { survey: true }),
+  [Tile.SouthIslandTakahe]: animal(Oceania, Bird, { survey: true }),
+  [Tile.TasmanianDevil]: animal(Oceania, Mammal, { discovery: 1, classification: 1 }),
+  [Tile.FrillNeckedLizard]: animal(Oceania, Reptile, { discovery: 1, correspondence: 1 }),
+  [Tile.CoconutCrab]: animal(Oceania, Arthropod, { discovery: 1, emblematic: true }),
+
   // Characters (rulebook p. 12)
   [Tile.CharlesDarwin]: { theory: true, guides: 1 },
   [Tile.RobertFitzRoy]: { guides: 2 },
   [Tile.JohnHenslow]: { survey: true, guides: 1 },
   [Tile.RobertMcCormick]: { discovery: 4, guides: 1 },
-  [Tile.ConradMartens]: { chart: true, guides: 1 }
+  [Tile.ConradMartens]: { chart: true, guides: 1 },
+  // Correspondances expansion (rules p. 8)
+  [Tile.ThomasHuxley]: { discovery: 2, classification: 1, guides: 1 },
+  [Tile.JosephHooker]: { discovery: 4, correspondence: 1 },
+  [Tile.EmmaDarwin]: { discovery: 2, theorySwap: true },
+  [Tile.AlfredWallace]: { publication: true },
+  [Tile.AlexandrinaVictoria]: { discovery: 3, emblematic: true }
 }
 
 export const isCharacter = (tile: Tile) => tile > 100
+
+/** The tiles of the Correspondances expansion */
+export const expansionTiles: Tile[] = [
+  Tile.ChileanFlamingo,
+  Tile.GrizzlyBear,
+  Tile.TimberRattlesnake,
+  Tile.TitanBeetle,
+  Tile.AfricanFishEagle,
+  Tile.CommonHippopotamus,
+  Tile.LeopardTortoise,
+  Tile.MelonLadybird,
+  Tile.GiantIbis,
+  Tile.RedPanda,
+  Tile.CrocodileMonitor,
+  Tile.AsianGiantHornet,
+  Tile.SouthIslandTakahe,
+  Tile.TasmanianDevil,
+  Tile.FrillNeckedLizard,
+  Tile.CoconutCrab,
+  Tile.ThomasHuxley,
+  Tile.JosephHooker,
+  Tile.EmmaDarwin,
+  Tile.AlfredWallace,
+  Tile.AlexandrinaVictoria
+]
+
+export const isExpansionTile = (tile: Tile) => expansionTiles.includes(tile)

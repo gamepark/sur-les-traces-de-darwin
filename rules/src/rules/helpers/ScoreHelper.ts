@@ -1,4 +1,6 @@
 import { MaterialGame } from '@gamepark/rules-api'
+import { AdvancedPublication, AdvancedPublicationDescriptions } from '../../material/AdvancedPublication'
+import { CLASSIFICATION_VP } from '../../material/Classification'
 import { Theory, TheoryDescriptions, TheoryScoring, Quarter } from '../../material/Theory'
 import { TileDescriptions, Tile } from '../../material/Tile'
 import { LocationType } from '../../material/LocationType'
@@ -40,8 +42,20 @@ export class ScoreHelper extends NotebookHelper {
     return this.compassCount *this.visibleTileIds.filter((tile) => TileDescriptions[tile].chart).length
   }
 
+  /** 5 VP a Publication, and the value of each advanced Publication (Correspondances rules p. 7) */
   get publicationsScore() {
-    return this.publications.length * PUBLICATION_VP
+    const advanced = this.advancedPublications.getItems<AdvancedPublication>().reduce((sum, item) => sum + AdvancedPublicationDescriptions[item.id].vp, 0)
+    return this.publications.length * PUBLICATION_VP + advanced
+  }
+
+  /** The Publications of both kinds, counted by Chapter XV */
+  get publicationCount() {
+    return this.publications.length + this.advancedPublications.length
+  }
+
+  /** Correspondances rules p. 7: 2 VP for each Classification token validated */
+  get classificationsScore() {
+    return this.classifications.filter((item) => !!item.location.rotation).length * CLASSIFICATION_VP
   }
 
   get theoriesScore() {
@@ -63,7 +77,7 @@ export class ScoreHelper extends NotebookHelper {
       case TheoryScoring.GuideIcon:
         return vp * this.visibleGuideIcons
       case TheoryScoring.Publication:
-        return vp * this.publications.length
+        return vp * this.publicationCount
       case TheoryScoring.Emblematic:
         return vp * this.visibleTileIds.filter((tile) => TileDescriptions[tile].emblematic).length
     }
@@ -74,6 +88,6 @@ export class ScoreHelper extends NotebookHelper {
   }
 
   get score() {
-    return this.discoveries + this.chart + this.publicationsScore + this.theoriesScore + this.darwinToken
+    return this.discoveries + this.chart + this.publicationsScore + this.theoriesScore + this.darwinToken + this.classificationsScore
   }
 }

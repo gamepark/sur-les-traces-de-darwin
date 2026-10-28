@@ -21,7 +21,7 @@ export const theoryPiles = [TheoryPile.First, TheoryPile.Second]
  */
 export class DevelopTheoryRule extends PlayerTurnRule<PlayerColor, MaterialType, LocationType> {
   onRuleStart() {
-    if (this.getPlayerMoves().length === 0) return [this.startRule(RuleId.Voyage)]
+    if (this.getPlayerMoves().length === 0) return [this.startRule(RuleId.Bonus)]
     return []
   }
 
@@ -54,7 +54,7 @@ export class DevelopTheoryRule extends PlayerTurnRule<PlayerColor, MaterialType,
       }
     }
     const theories = new NotebookHelper(this.game, this.player).theories.length
-    moves.push(this.startRule(theories > MAX_THEORIES ? RuleId.ReturnTheory : RuleId.Voyage))
+    moves.push(this.startRule(theories > MAX_THEORIES ? RuleId.ReturnTheory : RuleId.Bonus))
     return moves
   }
 }

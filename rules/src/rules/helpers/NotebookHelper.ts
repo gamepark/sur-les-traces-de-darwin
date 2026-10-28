@@ -1,7 +1,7 @@
-import { MaterialGame, MaterialRulesPart } from '@gamepark/rules-api'
+import { Location, MaterialGame, MaterialRulesPart } from '@gamepark/rules-api'
 import { LocationType } from '../../material/LocationType'
 import { MaterialType } from '../../material/MaterialType'
-import { Tile, TileDescriptions } from '../../material/Tile'
+import { isCharacter, Tile, TileDescriptions } from '../../material/Tile'
 import { PlayerColor } from '../../PlayerColor'
 
 export const MAX_CHARACTERS = 3
@@ -43,6 +43,19 @@ export class NotebookHelper extends MaterialRulesPart<PlayerColor, MaterialType,
     return this.visibleTiles.getItems<Tile>().map((item) => item.id)
   }
 
+  /** Where a tile goes in the notebook: a character on the characters, an animal on the space of its ecosystem and class */
+  tileDestination(tile: Tile): Location<PlayerColor, LocationType> {
+    if (isCharacter(tile)) return { type: LocationType.CharacterSpace, player: this.player }
+    const { ecosystem, animalClass } = TileDescriptions[tile]
+    const x = ecosystem! - 1
+    const y = animalClass! - 1
+    return { type: LocationType.AnimalSpace, player: this.player, x, y, z: this.countSpace(x, y) }
+  }
+
+  get canTakeCharacter() {
+    return this.characters.length < MAX_CHARACTERS
+  }
+
   countSpace(x: number, y: number) {
     return this.animals.filter((item) => item.location.x === x && item.location.y === y).length
   }
@@ -66,6 +79,14 @@ export class NotebookHelper extends MaterialRulesPart<PlayerColor, MaterialType,
 
   get publications() {
     return this.material(MaterialType.Publication).location(LocationType.PublicationSpace).player(this.player)
+  }
+
+  get advancedPublications() {
+    return this.material(MaterialType.AdvancedPublication).location(LocationType.PublicationSpace).player(this.player)
+  }
+
+  get classifications() {
+    return this.material(MaterialType.Classification).location(LocationType.ClassificationSpace).player(this.player)
   }
 
   get hasDarwinToken() {

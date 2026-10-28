@@ -15,7 +15,7 @@ export class ReturnTheoryRule extends PlayerTurnRule<PlayerColor, MaterialType, 
 
   afterItemMove(move: ItemMove) {
     if (isMoveItem(move) && move.itemType === MaterialType.Theory) {
-      return [this.startRule(RuleId.Voyage)]
+      return [this.startRule(RuleId.Bonus)]
     }
     return []
   }

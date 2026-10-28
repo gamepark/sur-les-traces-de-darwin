@@ -5,8 +5,8 @@ import { SurLesTracesDeDarwinRules } from '../SurLesTracesDeDarwinRules'
 import { newGame, playMove } from './utils'
 
 /** A game played by the bot only, move by move as the framework asks it */
-const playBotGame = (players: number) => {
-  const game = newGame(players)
+const playBotGame = (players: number, correspondences = false) => {
+  const game = newGame(players, correspondences)
   const rules = new SurLesTracesDeDarwinRules(game)
   let moves = 0
   while (!rules.isOver()) {
@@ -26,6 +26,14 @@ describe('Bot', () => {
       expect(rules.isOver()).toBe(true)
       // 12 tiles per naturalist, a few Guides and Theories more: far from an endless game
       expect(moves).toBeLessThan(players * 12 * 4)
+    }
+  })
+
+  it.each([2, 3, 4, 5])('plays %i-player games of the Correspondances expansion to the end', (players) => {
+    for (let i = 0; i < 10; i++) {
+      const { rules, moves } = playBotGame(players, true)
+      expect(rules.isOver()).toBe(true)
+      expect(moves).toBeLessThan(players * 12 * 8)
     }
   })
 })

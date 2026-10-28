@@ -10,11 +10,15 @@ import {
 import { LocationType } from './material/LocationType'
 import { MaterialType } from './material/MaterialType'
 import { PlayerColor } from './PlayerColor'
+import { BonusRule } from './rules/BonusRule'
+import { CorrespondenceRule } from './rules/CorrespondenceRule'
 import { DevelopTheoryRule } from './rules/DevelopTheoryRule'
+import { EndTurnRule } from './rules/EndTurnRule'
 import { ScoreHelper } from './rules/helpers/ScoreHelper'
 import { ReturnTheoryRule } from './rules/ReturnTheoryRule'
 import { RuleId } from './rules/RuleId'
 import { StudyRule } from './rules/StudyRule'
+import { SwapTheoryRule } from './rules/SwapTheoryRule'
 import { VoyageRule } from './rules/VoyageRule'
 
 /**
@@ -31,25 +35,34 @@ export class SurLesTracesDeDarwinRules
     [RuleId.Study]: StudyRule,
     [RuleId.DevelopTheory]: DevelopTheoryRule,
     [RuleId.ReturnTheory]: ReturnTheoryRule,
-    [RuleId.Voyage]: VoyageRule
+    [RuleId.Voyage]: VoyageRule,
+    [RuleId.Bonus]: BonusRule,
+    [RuleId.SwapTheory]: SwapTheoryRule,
+    [RuleId.Correspondence]: CorrespondenceRule,
+    [RuleId.EndTurn]: EndTurnRule
   }
 
   hidingStrategies = {
     [MaterialType.Tile]: { [LocationType.TileDeck]: hideItemId },
-    [MaterialType.Theory]: { [LocationType.TheoryDeck]: hideItemId }
+    [MaterialType.Theory]: { [LocationType.TheoryDeck]: hideItemId },
+    [MaterialType.Classification]: { [LocationType.ClassificationBag]: hideItemId }
   }
 
   locationsStrategies = {
     [MaterialType.Tile]: {
       [LocationType.TileDeck]: new PositiveSequenceStrategy(),
-      [LocationType.CharacterSpace]: new PositiveSequenceStrategy()
+      [LocationType.CharacterSpace]: new PositiveSequenceStrategy(),
+      [LocationType.EnglandCharacterPile]: new PositiveSequenceStrategy(),
+      [LocationType.EnglandAnimalPile]: new PositiveSequenceStrategy()
     },
     [MaterialType.Theory]: {
       [LocationType.TheoryDeck]: new PositiveSequenceStrategy(),
       [LocationType.TheorySpace]: new PositiveSequenceStrategy()
     },
     [MaterialType.Guide]: { [LocationType.GuideSpace]: new PositiveSequenceStrategy() },
-    [MaterialType.Publication]: { [LocationType.PublicationSpace]: new PositiveSequenceStrategy() }
+    [MaterialType.Publication]: { [LocationType.PublicationSpace]: new PositiveSequenceStrategy() },
+    [MaterialType.AdvancedPublication]: { [LocationType.PublicationSpace]: new PositiveSequenceStrategy() },
+    [MaterialType.Classification]: { [LocationType.ClassificationBag]: new PositiveSequenceStrategy() }
   }
 
   getScore(player: PlayerColor) {

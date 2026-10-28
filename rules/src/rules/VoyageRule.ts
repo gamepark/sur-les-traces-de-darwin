@@ -8,7 +8,7 @@ import { RuleId } from './RuleId'
 
 /**
  * Rulebook p. 8: the Beagle moves forward as many spaces as the distance of the tile taken, then a new tile fills the
- * empty space. The game ends when the last tile of the draw pile is placed on the board (p. 11).
+ * empty space. With the Correspondances expansion, a correspondence may still be sent (rules p. 6).
  */
 export class VoyageRule extends PlayerTurnRule<PlayerColor, MaterialType, LocationType> {
   onRuleStart() {
@@ -24,11 +24,7 @@ export class VoyageRule extends PlayerTurnRule<PlayerColor, MaterialType, Locati
     }
     this.forget(Memory.GuideUsed)
     this.forget(Memory.BeagleMoves)
-    if (deck.length === 0) {
-      moves.push(this.endGame())
-    } else {
-      moves.push(this.startPlayerTurn(RuleId.Study, this.nextPlayer))
-    }
+    moves.push(this.startRule(RuleId.Correspondence))
     return moves
   }
 }

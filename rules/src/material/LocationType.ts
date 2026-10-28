@@ -20,5 +20,23 @@ export enum LocationType {
   DarwinTokenSpace,
   NotebookReminder,
   PublicationCount,
-  TheoryDeckCount
+  TheoryDeckCount,
+  // Correspondances expansion: England board
+  EnglandBoard,
+  /** The 2 face-up piles of Characters (id 1 and 2) */
+  EnglandCharacterPile,
+  /** The 2 face-up piles of Animals (id 1 and 2) */
+  EnglandAnimalPile,
+  /** The 4 spaces of the Darwin token, clockwise from the starting space (x 0 to 3) */
+  DarwinSpace,
+  /** The 8 slots of the advanced Publications (x, see AdvancedPublication) */
+  AdvancedPublicationSlot,
+  EnvelopeSupply,
+  ClassificationBag,
+  // Correspondances expansion: naturalist's notebook
+  EnvelopeSpace,
+  /** On a space of the notebook (x, y), or on the characters for the Character token (no x) */
+  ClassificationSpace,
+  /** A Classification just drawn, shown before it goes to its space (its identity is revealed by this move) */
+  ClassificationDraw
 }

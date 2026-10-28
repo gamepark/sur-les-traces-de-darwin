@@ -12,6 +12,8 @@ type PlayerOptions = { id: PlayerColor }
  */
 export type SurLesTracesDeDarwinOptions = {
   players: PlayerOptions[]
+  /** The Correspondances expansion (2025): England board, Envelopes, Classifications, advanced Publications */
+  correspondences?: boolean
 }
 
 /**
@@ -34,5 +36,8 @@ export type SurLesTracesDeDarwinOptions = {
 export const SurLesTracesDeDarwinOptionsSpecV2: OptionsSpecV2 = {
   specVersion: 2,
   players: { min: 2, max: 5 },
-  identities: { values: getEnumValues(PlayerColor) }
+  identities: { values: getEnumValues(PlayerColor) },
+  options: {
+    correspondences: { kind: 'boolean' }
+  }
 }

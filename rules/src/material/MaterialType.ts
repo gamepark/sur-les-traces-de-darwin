@@ -7,5 +7,10 @@ export enum MaterialType {
   Guide,
   Compass,
   Publication,
-  DarwinToken
+  DarwinToken,
+  // Correspondances expansion
+  EnglandBoard,
+  Envelope,
+  Classification,
+  AdvancedPublication
 }

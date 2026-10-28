@@ -71,7 +71,29 @@ const tileFiles: Record<Tile, string> = {
   [Tile.RobertFitzRoy]: 'characters/robert-fitzroy',
   [Tile.JohnHenslow]: 'characters/john-henslow',
   [Tile.RobertMcCormick]: 'characters/robert-mccormick',
-  [Tile.ConradMartens]: 'characters/conrad-martens'
+  [Tile.ConradMartens]: 'characters/conrad-martens',
+  // Correspondances expansion
+  [Tile.ChileanFlamingo]: 'animals/chilean-flamingo',
+  [Tile.GrizzlyBear]: 'animals/grizzly-bear',
+  [Tile.TimberRattlesnake]: 'animals/timber-rattlesnake',
+  [Tile.TitanBeetle]: 'animals/titan-beetle',
+  [Tile.AfricanFishEagle]: 'animals/african-fish-eagle',
+  [Tile.CommonHippopotamus]: 'animals/common-hippopotamus',
+  [Tile.LeopardTortoise]: 'animals/leopard-tortoise',
+  [Tile.MelonLadybird]: 'animals/melon-ladybird',
+  [Tile.GiantIbis]: 'animals/giant-ibis',
+  [Tile.RedPanda]: 'animals/red-panda',
+  [Tile.CrocodileMonitor]: 'animals/crocodile-monitor',
+  [Tile.AsianGiantHornet]: 'animals/asian-giant-hornet',
+  [Tile.SouthIslandTakahe]: 'animals/south-island-takahe',
+  [Tile.TasmanianDevil]: 'animals/tasmanian-devil',
+  [Tile.FrillNeckedLizard]: 'animals/frill-necked-lizard',
+  [Tile.CoconutCrab]: 'animals/coconut-crab',
+  [Tile.ThomasHuxley]: 'characters/thomas-huxley',
+  [Tile.JosephHooker]: 'characters/joseph-hooker',
+  [Tile.EmmaDarwin]: 'characters/emma-darwin',
+  [Tile.AlfredWallace]: 'characters/alfred-wallace',
+  [Tile.AlexandrinaVictoria]: 'characters/alexandrina-victoria'
 }
 
 const english = import.meta.glob<string>('../images/tiles/*/*.jpg', { eager: true, import: 'default' })
