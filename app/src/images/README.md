@@ -38,13 +38,17 @@ irregular shape is a transparent WebP with its shadow baked in.
 ## Correspondances expansion
 
 From `DARWIN EXTENSION` (publisher, 2025): `FR_PUNCH_DARWIN_EXT1_RECTO/VERSO.pdf`, `EN_PUNCH_DARWIN_EXT1_RECTO.pdf`,
-`GAMEBOARD_FRONT.pdf`. The cut lines of these punchboards are one compound path per page: the pieces are split by the
-connected components of its filled mask, then cut with the same recipe.
+`GAMEBOARD_FRONT.pdf`. Their images carry their own ICC profiles: they are rendered with the colour management of
+PyMuPDF on (`TOOLS.set_icc(True)`), without it their CMYK turns to neon cyans and pinks. The base game files, plain
+DeviceCMYK, render the same either way. The cut lines of these punchboards are one compound path per page: the pieces
+are told apart by the connected components of its filled mask; the alpha keeps the anti-aliased grey of that fill.
+Tiles, Classifications and the Envelope are cut 2 px inside their fully opaque part.
 
 - 16 Animal and 5 Character tiles, in English (`tiles/`) and in French (`fr/tiles/`).
 - `boards/england.jpg`: the England board, 170 × 240 mm, cut 0.4 mm inside its red frame. The red frame is the edge of
   the board: the dark blue one, with its corners cut at 45°, is the wrapping sheet folded under it, and the back
-  (164 × 234 mm) is the liner, 3 mm smaller on each side. The board is 6 mm higher than the Journey board.
+  (164 × 234 mm) is the liner, 3 mm smaller on each side. On the table, it is reduced to the height of the Journey board
+  (`ENGLAND_SCALE`), as they are laid side by side.
 - `tokens/classification-<id>.jpg` (17 faces, the value of the enum) and `classification-back.jpg` (2 VP): round,
   drawn by the CSS.
 - `tokens/envelope.jpg`: printed upright, turned to read across like in the rulebook.

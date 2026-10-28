@@ -36,10 +36,13 @@ export const rotateAround = (center: XYCoordinates, { x, y }: XYCoordinates, deg
 
 /**
  * Correspondances expansion: the England board is laid against the left edge of the Journey board, askew with it, as one
- * board (it is 6 mm higher: 3 mm overhang above and below); the bag of Classifications and the Envelopes below it. Positions measured on the board image, from its center.
+ * board, as high as it (its print is 240 mm high for 234: reduced by 2.5 %); the bag of Classifications and the Envelopes below it. Positions measured on the board image, from its center.
  */
-export const ENGLAND_WIDTH = 16.92
-export const ENGLAND_HEIGHT = 23.92
+/** The positions below are measured on the print of the board, from its centre: reduced with it */
+const ENGLAND_PRINT_HEIGHT = 23.92
+const ENGLAND_SCALE = BOARD_HEIGHT / ENGLAND_PRINT_HEIGHT
+export const ENGLAND_WIDTH = 16.92 * ENGLAND_SCALE
+export const ENGLAND_HEIGHT = BOARD_HEIGHT
 export const ENGLAND_ROTATION = JOURNEY_ROTATION
 const ENGLAND_ROOM = ENGLAND_WIDTH - 2.5
 export const englandBoardCenter = rotateAround(journeyBoardCenter, { x: -(BOARD_WIDTH + ENGLAND_WIDTH) / 2, y: 0 }, JOURNEY_ROTATION)
@@ -57,7 +60,7 @@ export const classificationBagCoordinates = { x: englandBoardCenter.x - 4.5, y: 
 export const envelopeSupplyCoordinates = { x: englandBoardCenter.x + 1.2, y: 30.4 }
 
 /** On the England board, turned with it, and above its thickness */
-export const onEnglandBoard = (offset: XYCoordinates) => ({ ...rotateAround(englandBoardCenter, offset, ENGLAND_ROTATION), z: 0.1 })
+export const onEnglandBoard = ({ x, y }: XYCoordinates) => ({ ...rotateAround(englandBoardCenter, { x: x * ENGLAND_SCALE, y: y * ENGLAND_SCALE }, ENGLAND_ROTATION), z: 0.1 })
 
 export const getTableBounds = (players: number, expansion = false) => ({
   xMin: -3.5 - (expansion ? ENGLAND_ROOM : 0),

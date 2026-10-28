@@ -41,8 +41,8 @@ export class EnglandBoardDescription extends BoardDescription {
 /** The Envelopes are identical: a single item with a quantity in each place */
 export class EnvelopeDescription extends TokenDescription {
   help = EnvelopeHelp
-  width = 2.6
-  height = 1.51
+  width = 2.59
+  height = 1.49
   borderRadius = 0.1
   image = envelope
 
