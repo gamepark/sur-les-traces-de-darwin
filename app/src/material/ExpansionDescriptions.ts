@@ -77,8 +77,8 @@ export class ClassificationDescription extends TokenDescription {
 /** The advanced Publications, open books like the Publications: an irregular shape with its shadow baked in */
 export class AdvancedPublicationDescription extends TokenDescription {
   help = AdvancedPublicationHelp
-  width = 3.3
-  height = 2.73
+  width = 3.4
+  height = 2.92
   images: Record<AdvancedPublication, string> = {
     [AdvancedPublication.RedPanda]: advancedPublication1,
     [AdvancedPublication.ChileanFlamingo]: advancedPublication2,

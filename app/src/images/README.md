@@ -42,11 +42,14 @@ From `DARWIN EXTENSION` (publisher, 2025): `FR_PUNCH_DARWIN_EXT1_RECTO/VERSO.pdf
 connected components of its filled mask, then cut with the same recipe.
 
 - 16 Animal and 5 Character tiles, in English (`tiles/`) and in French (`fr/tiles/`).
-- `boards/england.jpg`: the England board, 164 × 234 mm like its back (the front carries 3 mm of bleed on each side, up
-  to its red frame), cut 0.4 mm inside: as high as the Journey board.
+- `boards/england.jpg`: the England board, 170 × 240 mm, cut 0.4 mm inside its red frame. The red frame is the edge of
+  the board: the dark blue one, with its corners cut at 45°, is the wrapping sheet folded under it, and the back
+  (164 × 234 mm) is the liner, 3 mm smaller on each side. The board is 6 mm higher than the Journey board.
 - `tokens/classification-<id>.jpg` (17 faces, the value of the enum) and `classification-back.jpg` (2 VP): round,
   drawn by the CSS.
 - `tokens/envelope.jpg`: printed upright, turned to read across like in the rulebook.
 - `tokens/advanced-publication-<id>.webp`: open books like the Publications, turned to read across (value on the left
-  page), cardboard shadow; the bridges of the die-cut are dropped by an opening of the alpha.
+  page). Cut at 4 times the resolution (1016 dpi): the alpha is the anti-aliased fill of the vector cut path, eroded by
+  half the width of its stroke (printed inside the piece), then reduced with the colour premultiplied by the alpha, so
+  that the edge is exact and takes no magenta; cardboard shadow.
 - `tokens/bag.webp`: the cloth bag, taken from the picture of the rules p. 4, its arrow and token removed.

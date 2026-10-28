@@ -36,10 +36,10 @@ export const rotateAround = (center: XYCoordinates, { x, y }: XYCoordinates, deg
 
 /**
  * Correspondances expansion: the England board is laid against the left edge of the Journey board, askew with it, as one
- * board; the bag of Classifications and the Envelopes below it. Positions measured on the board image, from its center.
+ * board (it is 6 mm higher: 3 mm overhang above and below); the bag of Classifications and the Envelopes below it. Positions measured on the board image, from its center.
  */
-export const ENGLAND_WIDTH = 16.32
-export const ENGLAND_HEIGHT = BOARD_HEIGHT
+export const ENGLAND_WIDTH = 16.92
+export const ENGLAND_HEIGHT = 23.92
 export const ENGLAND_ROTATION = JOURNEY_ROTATION
 const ENGLAND_ROOM = ENGLAND_WIDTH - 2.5
 export const englandBoardCenter = rotateAround(journeyBoardCenter, { x: -(BOARD_WIDTH + ENGLAND_WIDTH) / 2, y: 0 }, JOURNEY_ROTATION)
