@@ -5,9 +5,7 @@ import { MAX_CHARACTERS, MAX_THEORIES } from '@gamepark/sur-les-traces-de-darwin
 import { FC } from 'react'
 import { Trans, useTranslation } from 'react-i18next'
 import character from '../../images/icons/character.jpg'
-import guideIcon from '../../images/icons/guide-icon.jpg'
-import chart from '../../images/icons/chart.webp'
-import { theoryBackImage } from '../backImages'
+import { pieceIcons } from './PieceIcons'
 import publication from '../../images/tokens/publication-1.webp'
 import { HelpLink, PieceLink, TopicLink } from './HelpLink'
 import { HelpTopic, NotebookReminder, reminderHelp } from './helpTopics'
@@ -42,16 +40,24 @@ export const NotebookHelp: FC<MaterialHelpProps> = ({ item }) => {
       </SheetSection>
       <SheetSection title={t('help.notebook.sides', 'Along the edges')}>
         <SheetLine icon={<SheetIcon src={character} round />}>{t('help.notebook.characters', { defaultValue: 'On the left, the characters who inspired you: {max} at most.', max: MAX_CHARACTERS })}</SheetLine>
-        <SheetLine icon={<SheetIcon src={theoryBackImage()} />}>
-          {t('help.notebook.theories', { defaultValue: 'On the right, your Theories: {max} at most.', max: MAX_THEORIES })}
+        <SheetLine>
+          <Trans i18nKey="help.notebook.theories" defaults="On the right, your <theory/>: {max} at most." values={{ max: MAX_THEORIES }} components={pieceIcons()} />
         </SheetLine>
       </SheetSection>
       <SheetSection title={t('help.notebook.reminders', 'At the foot of the notebook')}>
-        <SheetLine icon={<SheetIcon src={guideIcon} oval />}>
-          <Trans i18nKey="help.notebook.guides" defaults="Your Guides, and the reminder <reminder>Using a Guide</reminder>." components={{ reminder: <HelpLink move={reminderHelp(player, NotebookReminder.Guides)} /> }} />
+        <SheetLine>
+          <Trans
+            i18nKey="help.notebook.guides"
+            defaults="Your <guide/>, and the reminder <reminder>Using a Guide</reminder>."
+            components={{ ...pieceIcons(), reminder: <HelpLink move={reminderHelp(player, NotebookReminder.Guides)} /> }}
+          />
         </SheetLine>
-        <SheetLine icon={<SheetIcon src={chart} />}>
-          <Trans i18nKey="help.notebook.chart" defaults="Your Compasses, and the reminder <reminder>Chart</reminder>." components={{ reminder: <HelpLink move={reminderHelp(player, NotebookReminder.Chart)} /> }} />
+        <SheetLine>
+          <Trans
+            i18nKey="help.notebook.chart"
+            defaults="Your <compass/>, and the reminder <reminder>Chart</reminder>."
+            components={{ ...pieceIcons(), reminder: <HelpLink move={reminderHelp(player, NotebookReminder.Chart)} /> }}
+          />
         </SheetLine>
       </SheetSection>
     </SpecimenSheet>

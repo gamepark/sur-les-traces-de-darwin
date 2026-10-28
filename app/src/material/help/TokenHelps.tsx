@@ -14,6 +14,7 @@ import darwin from '../../images/tokens/darwin.webp'
 import { isCorrespondences } from '../../expansion'
 import { DarwinWalkHelp } from './ExpansionHelps'
 import { GuideActions } from './HelpActions'
+import { pieceIcons } from './PieceIcons'
 import { PublicationShelf } from './PublicationShelf'
 import { TileIconLink } from './TileIconLink'
 import { PieceLink } from './HelpLink'
@@ -51,7 +52,9 @@ export const GuideHelp: FC<MaterialHelpProps> = ({ item, closeDialog }) => {
         <SheetLine icon={<SheetIcon src={beagle} />}>
           {t('help.guide.probe', 'Probe: at the start of your turn, put the 3 tiles facing the Beagle under the draw pile and reveal 3 new ones.')}
         </SheetLine>
-        <SheetLine>{t('help.guide.once', 'A single Guide per turn; the Guide goes back to the board.')}</SheetLine>
+        <SheetLine>
+          <Trans i18nKey="help.guide.once" defaults="A single <guide/> per turn; it goes back to the board." components={pieceIcons()} />
+        </SheetLine>
       </SheetSection>
     </SpecimenSheet>
   )
@@ -111,8 +114,8 @@ const DarwinHeldHelp: FC<MaterialHelpProps> = ({ item }) => {
       <SheetSection title={t('help.darwin.take', 'Take it')}>
         <SheetLine icon={<SheetIcon src={emblematic} />}><Trans
             i18nKey="help.darwin.how"
-            defaults="Study an emblematic animal (<icon/> on the tile): take the Darwin token from whoever holds it."
-            components={{ icon: <TileIconLink icon="crown" /> }}
+            defaults="Study an emblematic animal (<icon/> on the tile): take the <darwin/> from whoever holds it."
+            components={{ ...pieceIcons(), icon: <TileIconLink icon="crown" /> }}
           /></SheetLine>
       </SheetSection>
       <SheetSection title={t('help.at-the-end', 'At the end of the game')}>

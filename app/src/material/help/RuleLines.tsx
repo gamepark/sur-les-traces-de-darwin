@@ -1,7 +1,6 @@
 import { MaterialType } from '@gamepark/sur-les-traces-de-darwin/material/MaterialType'
 import { Theory } from '@gamepark/sur-les-traces-de-darwin/material/Theory'
 import { MAX_COMPASSES, MAX_GUIDES } from '@gamepark/sur-les-traces-de-darwin/rules/helpers/NotebookHelper'
-import { PUBLICATION_VP } from '@gamepark/sur-les-traces-de-darwin/rules/helpers/ScoreHelper'
 import { css } from '@emotion/react'
 import { FC, ReactNode } from 'react'
 import { Trans } from 'react-i18next'
@@ -9,6 +8,7 @@ import chart from '../../images/icons/chart.webp'
 import guideIcon from '../../images/icons/guide-icon.jpg'
 import compass from '../../images/tokens/compass.webp'
 import publication from '../../images/tokens/publication-1.webp'
+import { pieceIcons } from './PieceIcons'
 import { ChapterLink, PieceLink, TopicLink } from './HelpLink'
 import { HelpTopic } from './helpTopics'
 import { SheetIcon, SheetLine } from './SpecimenSheet'
@@ -44,7 +44,7 @@ export const ChartRule: FC<RuleLineProps> = ({ now }) => (
     <Trans
       i18nKey="help.rule.chart"
       defaults="Chart: your <compass/> × the <icon/> visible in your notebook = VP."
-      components={{ compass: <CompassLink />, icon: <TileIconLink icon="chart" /> }}
+      components={{ ...pieceIcons(), icon: <TileIconLink icon="chart" /> }}
     />
   </SheetLine>
 )
@@ -54,9 +54,9 @@ export const CompassRule: FC<RuleLineProps> = ({ now }) => (
   <SheetLine icon={<SheetIcon src={compass} />} now={now}>
     <Trans
       i18nKey="help.rule.compass"
-      defaults="Each animal marked <icon/>, and John Henslow, gives a <compass/>: {max} at most in your notebook."
+      defaults="Each animal marked <icon/>, and <henslow>John Henslow</henslow>, gives a <compass/>: {max} at most in your notebook."
       values={{ max: MAX_COMPASSES }}
-      components={{ compass: <CompassLink />, icon: <TileIconLink icon="compass" /> }}
+      components={{ ...pieceIcons(), icon: <TileIconLink icon="compass" /> }}
     />
   </SheetLine>
 )
@@ -66,9 +66,9 @@ export const GuideRule: FC<RuleLineProps> = ({ now }) => (
   <SheetLine icon={<SheetIcon src={guideIcon} oval />} now={now}>
     <Trans
       i18nKey="help.rule.guide"
-      defaults="Each <icon/> of an animal or a character hires a <guide>Guide</guide>: {max} at most, to Sail or Probe later."
+      defaults="Each <icon/> of an animal or a character hires a <guide/>: {max} at most, to Sail or Probe later."
       values={{ max: MAX_GUIDES }}
-      components={{ guide: <PieceLink type={MaterialType.Guide} id={1} />, icon: <TileIconLink icon="guide" /> }}
+      components={{ ...pieceIcons(), icon: <TileIconLink icon="guide" /> }}
     />
   </SheetLine>
 )
@@ -78,8 +78,8 @@ export const PublicationRule: FC<RuleLineProps> = ({ now }) => (
   <SheetLine icon={<SheetIcon src={publication} />} now={now}>
     <Trans
       i18nKey="help.rule.publication"
-      defaults="Fill the 4 spaces of a row (a <cls>class</cls>) or of a column (an <eco>ecosystem</eco>): write a <piece>Publication</piece>. Only once per row and per column."
-      components={{ cls: <TopicLink topic={HelpTopic.AnimalClasses} />, eco: <TopicLink topic={HelpTopic.Ecosystems} />, piece: <PieceLink type={MaterialType.Publication} id={1} /> }}
+      defaults="Fill the 4 spaces of a row (a <cls>class</cls>) or of a column (an <eco>ecosystem</eco>): write a <pub/>. Only once per row and per column."
+      components={{ ...pieceIcons(), cls: <TopicLink topic={HelpTopic.AnimalClasses} />, eco: <TopicLink topic={HelpTopic.Ecosystems} /> }}
     />
   </SheetLine>
 )
@@ -89,9 +89,8 @@ export const PublicationScoreRule: FC<RuleLineProps> = ({ now }) => (
   <SheetLine icon={<SheetIcon src={publication} />} now={now}>
     <Trans
       i18nKey="help.publication.end"
-      defaults="{vp} VP per Publication; <chapter/> counts them too."
-      values={{ vp: PUBLICATION_VP }}
-      components={{ chapter: <ChapterLink theory={Theory.Recapitulation} /> }}
+      defaults="Each <pub/> scores its VP at the end of the game; <chapter/> counts them too."
+      components={{ ...pieceIcons(), chapter: <ChapterLink theory={Theory.Recapitulation} /> }}
     />
   </SheetLine>
 )

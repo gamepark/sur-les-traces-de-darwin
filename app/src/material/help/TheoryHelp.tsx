@@ -9,9 +9,8 @@ import { TFunction } from 'i18next'
 import { FC } from 'react'
 import { Trans, useTranslation } from 'react-i18next'
 import { theoryBackImage } from '../backImages'
-import { Tile } from '@gamepark/sur-les-traces-de-darwin/material/Tile'
 import { TheoryActions } from './HelpActions'
-import { PieceLink } from './HelpLink'
+import { pieceIcons } from './PieceIcons'
 import { ClassPill, EcosystemPill } from './LabelPills'
 import { TileIconLink } from './TileIconLink'
 import { theoryChapter, theoryTitle } from './labels'
@@ -47,11 +46,11 @@ const theoryRule = (t: TFunction, theory: Theory) => {
         vp
       })
     case TheoryScoring.Theory:
-      return t('help.theory.theories', { defaultValue: '{vp} VP per Theory you developed, this one included.', vp })
+      return <Trans i18nKey="help.theory.theories" defaults="{vp} VP per <theory/> you developed, this one included." values={{ vp }} components={pieceIcons()} />
     case TheoryScoring.GuideIcon:
       return <Trans i18nKey="help.theory.guides" defaults="{vp} VP per <icon/> visible on your tiles (not per Guide token)." values={{ vp }} components={{ icon: <TileIconLink icon="guide" /> }} />
     case TheoryScoring.Publication:
-      return t('help.theory.publications', { defaultValue: '{vp} VP per Publication you wrote.', vp })
+      return <Trans i18nKey="help.theory.publications" defaults="{vp} VP per <pub/> you wrote." values={{ vp }} components={pieceIcons()} />
     case TheoryScoring.Emblematic:
       return <Trans i18nKey="help.theory.emblematic" defaults="{vp} VP per visible emblematic animal (<icon/>)." values={{ vp }} components={{ icon: <TileIconLink icon="crown" /> }} />
   }
@@ -107,7 +106,7 @@ export const TheoryHelp: FC<MaterialHelpProps> = ({ item, itemIndex, closeDialog
           <Trans
             i18nKey="help.theory.develop"
             defaults="Study an animal on a space of your notebook that already holds one: you take a Theory, on display or from the top of a draw pile. <darwin>Charles Darwin</darwin> gives one too."
-            components={{ darwin: <PieceLink type={MaterialType.Tile} id={Tile.CharlesDarwin} /> }}
+            components={{ darwin: pieceIcons().charles }}
           />
         </SheetLine>
         <SheetLine>{t('help.theory.max', 'You may own both copies of a Theory, but no more than 6 Theories: with a 7th, return one under a draw pile.')}</SheetLine>

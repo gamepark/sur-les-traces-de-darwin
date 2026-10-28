@@ -12,10 +12,12 @@ import emblematic from '../../images/icons/emblematic.webp'
 import guideIcon from '../../images/icons/guide-icon.jpg'
 import { theoryBackImage } from '../backImages'
 import publication from '../../images/tokens/publication-1.webp'
-import { ChapterLink, ChapterList, PieceLink } from './HelpLink'
+import { ChapterLink, ChapterList, PieceLink, TopicLink } from './HelpLink'
+import { HelpTopic } from './helpTopics'
 import { className, ecosystemName } from './labels'
 import { ClassIcon, EcosystemIcon } from './LabelIcons'
 import { ChartRule, CompassRule, GuideRule } from './RuleLines'
+import { pieceIcons } from './PieceIcons'
 import { Badge, SheetIcon, SheetLine, SheetSection, SpecimenSheet } from './SpecimenSheet'
 
 /** The chapters that count a family of animals, each one a link to its help */
@@ -93,14 +95,14 @@ export const TileIconsHelp: FC = () => {
           {isCorrespondences(rules) ? (
             <Trans
               i18nKey="help.icons.emblematic.england"
-              defaults="Crown: the <piece>Darwin token</piece> moves one space on the England board; you get what is drawn on its new space."
-              components={{ piece: <PieceLink type={MaterialType.DarwinToken} /> }}
+              defaults="Crown: the <darwin/> moves one space on the <england>England board</england>; you get what is drawn on its new space."
+              components={pieceIcons()}
             />
           ) : (
             <Trans
               i18nKey="help.icons.emblematic"
-              defaults="Crown: an emblematic animal. Take the <piece>Darwin token</piece>, from whoever holds it."
-              components={{ piece: <PieceLink type={MaterialType.DarwinToken} /> }}
+              defaults="Crown: an emblematic animal. Take the <darwin/>, from whoever holds it."
+              components={pieceIcons()}
             />
           )}
         </SheetLine>
@@ -116,7 +118,13 @@ export const TileIconsHelp: FC = () => {
         </SheetLine>
       </SheetSection>
       <SheetSection title={t('help.icons.covered.title', 'A covered animal')}>
-        <SheetLine>{t('help.icons.covered', 'Once covered by another animal, its icons and its VP no longer count; it still counts for the Theories of class, ecosystem and quarter.')}</SheetLine>
+        <SheetLine>
+          <Trans
+            i18nKey="help.icons.covered"
+            defaults="Once covered by another animal, its icons and its VP no longer count; it still counts for the <theory/> of its <cls>class</cls>, its <eco>ecosystem</eco> and its quarter."
+            components={{ ...pieceIcons(), cls: <TopicLink topic={HelpTopic.AnimalClasses} />, eco: <TopicLink topic={HelpTopic.Ecosystems} /> }}
+          />
+        </SheetLine>
       </SheetSection>
     </SpecimenSheet>
   )

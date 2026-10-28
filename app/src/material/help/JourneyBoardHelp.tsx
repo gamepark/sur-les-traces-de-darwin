@@ -4,7 +4,7 @@ import { MaterialType } from '@gamepark/sur-les-traces-de-darwin/material/Materi
 import { SurLesTracesDeDarwinRules } from '@gamepark/sur-les-traces-de-darwin/SurLesTracesDeDarwinRules'
 import { FC } from 'react'
 import { Trans, useTranslation } from 'react-i18next'
-import { theoryBackImage } from '../backImages'
+import { pieceIcons } from './PieceIcons'
 import guideIcon from '../../images/icons/guide-icon.jpg'
 import beagle from '../../images/tokens/beagle.webp'
 import compass from '../../images/tokens/compass.webp'
@@ -51,23 +51,23 @@ export const JourneyBoardHelp: FC = () => {
         </SheetLine>
       </SheetSection>
       <SheetSection title={t('help.journey.theories', 'On the scroll')}>
-        <SheetLine icon={<SheetIcon src={theoryBackImage()} />}>
+        <SheetLine>
           <Trans
             i18nKey="help.journey.theories.text"
-            defaults="Two face-down draw piles of <theory>Theories</theory> and 3 on display. When you develop a Theory, take one on display or from the top of a pile."
-            components={{ theory: <PieceLink type={MaterialType.Theory} /> }}
+            defaults="Two face-down draw piles of <theory/> and 3 on display. When you develop a Theory, take one on display or from the top of a pile."
+            components={pieceIcons()}
           />
         </SheetLine>
       </SheetSection>
       <SheetSection title={t('help.journey.supplies', 'The supplies')}>
         <SheetLine icon={<SheetIcon src={guideIcon} oval />}>
-          <Trans i18nKey="help.journey.supply.guides" defaults="In the medallion, the <piece>Guides</piece> to hire." components={{ piece: <PieceLink type={MaterialType.Guide} id={1} /> }} />
+          <Trans i18nKey="help.journey.supply.guides" defaults="In the medallion, the <guide/> to hire." components={pieceIcons()} />
         </SheetLine>
         <SheetLine icon={<SheetIcon src={publication} />}>
-          <Trans i18nKey="help.journey.supply.publications" defaults="On the book, the <piece>Publications</piece> to write." components={{ piece: <PieceLink type={MaterialType.Publication} id={1} /> }} />
+          <Trans i18nKey="help.journey.supply.publications" defaults="On the book, the <pub/> to write." components={pieceIcons()} />
         </SheetLine>
         <SheetLine icon={<SheetIcon src={compass} />}>
-          <Trans i18nKey="help.journey.supply.compasses" defaults="In the compass, the <piece>Compasses</piece> to take." components={{ piece: <PieceLink type={MaterialType.Compass} /> }} />
+          <Trans i18nKey="help.journey.supply.compasses" defaults="In the compass, the <compass/> to take." components={pieceIcons()} />
         </SheetLine>
       </SheetSection>
       <SheetSection title={t('help.journey.end', 'End of the game')}>

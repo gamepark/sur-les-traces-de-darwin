@@ -6,23 +6,19 @@ import { Theory, TheoryDescriptions, TheoryScoring } from '@gamepark/sur-les-tra
 import { isCharacter, Tile, TileDescriptions } from '@gamepark/sur-les-traces-de-darwin/material/Tile'
 import { PlayerColor } from '@gamepark/sur-les-traces-de-darwin/PlayerColor'
 import { MAX_CHARACTERS, MAX_COMPASSES, MAX_GUIDES, MAX_THEORIES, NotebookHelper } from '@gamepark/sur-les-traces-de-darwin/rules/helpers/NotebookHelper'
-import { PUBLICATION_VP } from '@gamepark/sur-les-traces-de-darwin/rules/helpers/ScoreHelper'
 import { SurLesTracesDeDarwinRules } from '@gamepark/sur-les-traces-de-darwin/SurLesTracesDeDarwinRules'
 import { FC, ReactNode } from 'react'
 import { Trans, useTranslation } from 'react-i18next'
-import guideIcon from '../../images/icons/guide-icon.jpg'
 import { discoveryIcons } from './discoveryIcons'
 import emblematicIcon from '../../images/icons/emblematic.webp'
 import { theoryBackImage } from '../backImages'
-import compass from '../../images/tokens/compass.webp'
-import darwin from '../../images/tokens/darwin.webp'
-import publication from '../../images/tokens/publication-1.webp'
 import { isCorrespondences } from '../../expansion'
 import { ExpansionTileLines } from './ExpansionHelps'
 import { TileActions } from './HelpActions'
+import { pieceIcons } from './PieceIcons'
 import { ChartRule, CompassLink } from './RuleLines'
 import { TileIconLink } from './TileIconLink'
-import { ChapterLink, ChapterList, PieceLink, TopicLink } from './HelpLink'
+import { ChapterLink, ChapterList, TopicLink } from './HelpLink'
 import { HelpTopic } from './helpTopics'
 import { theoryChapter } from './labels'
 import { ClassPill, EcosystemPill } from './LabelPills'
@@ -61,7 +57,7 @@ const DarwinOwner: FC<{ owner: PlayerColor }> = ({ owner }) => {
 }
 
 /** The words of a help that open another help */
-const links = { compass: <PieceLink type={MaterialType.Compass} />, guide: <PieceLink type={MaterialType.Guide} id={1} />, darwin: <PieceLink type={MaterialType.DarwinToken} />, icons: <TopicLink topic={HelpTopic.TileIcons} /> }
+const links = () => ({ ...pieceIcons(), icons: <TopicLink topic={HelpTopic.TileIcons} /> })
 
 type AnimalLocation = { type?: number; player?: number; x?: number; y?: number; z?: number }
 
@@ -128,8 +124,12 @@ const AnimalHelp: FC<{ tile: Tile; location?: AnimalLocation; actions: ReactNode
       {owner !== undefined && (
         <SheetSection title={owner === me ? t('help.in-my-notebook', 'In your notebook') : t('help.in-notebook', { defaultValue: 'In the notebook of {player}', player: ownerName })}>
           {covered ? (
-            <SheetLine icon={<SheetIcon src={theoryBackImage()} />}>
-              {t('help.covered', 'Covered by another animal: its VP and its icons no longer count, but it still counts for the Theories of class, ecosystem and quarter.')}
+            <SheetLine>
+              <Trans
+                i18nKey="help.covered"
+                defaults="Covered by another animal: its VP and its icons no longer count, but it still counts for its 3 <theory/>: <chapters/>."
+                components={{ ...links(), chapters: <ChapterList theories={animalTheories} /> }}
+              />
             </SheetLine>
           ) : (
             <SheetLine>{t('help.visible', 'On top of its space: everything printed on it counts.')}</SheetLine>
@@ -140,24 +140,22 @@ const AnimalHelp: FC<{ tile: Tile; location?: AnimalLocation; actions: ReactNode
         <SheetSection title={t('help.when-studied', 'When you study it')}>
           {survey && (
             <SheetLine
-              icon={<SheetIcon src={compass} />}
               now={notebook && (notebook.compassCount >= MAX_COMPASSES ? t('help.compass.full', 'You already have 5: you take none.') : t('help.compass.now', { defaultValue: 'You will have {count} of 5.', count: notebook.compassCount + 1 }))}
             >
-              <Trans i18nKey="help.survey" defaults="Take a <compass>Compass</compass>." components={links} />
+              <Trans i18nKey="help.survey" defaults="Take a <compass/>." components={links()} />
             </SheetLine>
           )}
           {!!guides && (
             <SheetLine
-              icon={<SheetIcon src={guideIcon} oval />}
               now={notebook && (notebook.guides.length >= MAX_GUIDES ? t('help.guide.full', 'You already have 2: you hire none.') : t('help.guide.now', { defaultValue: 'You will have {count} of 2.', count: notebook.guides.length + 1 }))}
             >
-              <Trans i18nKey="help.hire-guide" defaults="Hire a <guide>Guide</guide>: later, it lets you Sail or Probe." components={links} />
+              <Trans i18nKey="help.hire-guide" defaults="Hire a <guide/>: later, it lets you Sail or Probe." components={links()} />
             </SheetLine>
           )}
           <ExpansionTileLines tile={tile} />
           {emblematic && !isCorrespondences(rules) && (
-            <SheetLine icon={<SheetIcon src={darwin} />} now={me !== undefined && darwinOwner !== undefined && (darwinOwner === me ? t('help.darwin.mine', 'You already have it.') : <DarwinOwner owner={darwinOwner} />)}>
-              <Trans i18nKey="help.emblematic" defaults="<icons>Emblematic animal</icons>: take the <darwin>Darwin token</darwin>." components={links} />
+            <SheetLine now={me !== undefined && darwinOwner !== undefined && (darwinOwner === me ? t('help.darwin.mine', 'You already have it.') : <DarwinOwner owner={darwinOwner} />)}>
+              <Trans i18nKey="help.emblematic" defaults="<icons>Emblematic animal</icons>: take the <darwin/>." components={links()} />
             </SheetLine>
           )}
           {onBoard && notebook && top !== undefined && (
@@ -175,12 +173,12 @@ const AnimalHelp: FC<{ tile: Tile; location?: AnimalLocation; actions: ReactNode
           )}
           {onBoard && notebook && top === undefined && (
             <SheetLine>
-              <Trans i18nKey="help.empty-space" defaults="It goes on your empty space <eco/> <cls/>." components={pills} />
+              <Trans i18nKey="help.empty-space" defaults="Your space <eco/> <cls/> is still empty: it goes there." components={pills} />
             </SheetLine>
           )}
           {onBoard && notebook && top === undefined && (completesRow || completesColumn) && (
-            <SheetLine icon={<SheetIcon src={publication} />}>
-              {t('help.publication.now', { defaultValue: 'It completes a line of your notebook: you write a Publication ({vp} VP).', vp: PUBLICATION_VP })}
+            <SheetLine>
+              <Trans i18nKey="help.publication.now" defaults="It completes a line of your notebook: you write a <pub/>." components={links()} />
             </SheetLine>
           )}
         </SheetSection>
@@ -223,21 +221,20 @@ const CharacterHelp: FC<{ tile: Tile; owner?: number; actions: ReactNode }> = ({
         {tooMany && <SheetLine>{t('help.characters.full', 'You were already inspired by 3 characters: you cannot take this one.')}</SheetLine>}
         <ExpansionTileLines tile={tile} />
         {theory && (
-          <SheetLine icon={<SheetIcon src={theoryBackImage()} />} now={notebook && notebook.theories.length >= MAX_THEORIES ? t('help.theory.full', 'You will have 7: you will return one.') : undefined}>
-            {t('help.take-theory', 'Take a Theory, on display or from the top of a draw pile.')}
+          <SheetLine now={notebook && notebook.theories.length >= MAX_THEORIES ? t('help.theory.full', 'You will have 7: you will return one.') : undefined}>
+            <Trans i18nKey="help.take-theory" defaults="Take a <theory/>, on display or from the top of a draw pile." components={links()} />
           </SheetLine>
         )}
         {survey && (
-          <SheetLine icon={<SheetIcon src={compass} />} now={notebook && notebook.compassCount >= MAX_COMPASSES ? t('help.compass.full', 'You already have 5: you take none.') : undefined}>
-            <Trans i18nKey="help.survey" defaults="Take a <compass>Compass</compass>." components={links} />
+          <SheetLine now={notebook && notebook.compassCount >= MAX_COMPASSES ? t('help.compass.full', 'You already have 5: you take none.') : undefined}>
+            <Trans i18nKey="help.survey" defaults="Take a <compass/>." components={links()} />
           </SheetLine>
         )}
         {!!guides && (
           <SheetLine
-            icon={<SheetIcon src={guideIcon} oval />}
             now={notebook && (notebook.guides.length >= MAX_GUIDES ? t('help.guide.full', 'You already have 2: you hire none.') : t('help.guide.now', { defaultValue: 'You will have {count} of 2.', count: Math.min(MAX_GUIDES, notebook.guides.length + guides) }))}
           >
-            {guides > 1 ? <Trans i18nKey="help.hire-guides" defaults="Hire 2 <guide>Guides</guide>." components={links} /> : <Trans i18nKey="help.hire-guide" defaults="Hire a <guide>Guide</guide>: later, it lets you Sail or Probe." components={links} />}
+            {guides > 1 ? <Trans i18nKey="help.hire-guides" defaults="Hire 2 <guide/>." components={links()} /> : <Trans i18nKey="help.hire-guide" defaults="Hire a <guide/>: later, it lets you Sail or Probe." components={links()} />}
           </SheetLine>
         )}
       </SheetSection>
