@@ -103,7 +103,7 @@ export const TileIconsHelp: FC = () => {
         </SheetLine>
       </SheetSection>
       <SheetSection title={t('help.at-the-end', 'At the end of the game')}>
-        <SheetLine icon={<SheetIcon src={discovery} />}>{t('help.icons.discovery', 'Laurels: Discovery, the VP of the animal, while it is visible.')}</SheetLine>
+        <SheetLine icon={<SheetIcon src={discovery} />}>{t('help.icons.discovery', 'The number in the laurel wreath: the VP the tile is worth at the end of the game, as long as it is not covered.')}</SheetLine>
         <ChartRule />
         <SheetLine icon={<SheetIcon src={emblematic} />}>
           <Trans i18nKey="help.icons.emblematic.end" defaults="Crown: counts for <chapter/> while it is visible." components={{ chapter: <ChapterLink theory={Theory.Conclusion} /> }} />

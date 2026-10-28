@@ -307,7 +307,7 @@
   "help.icons.title": "Les icônes des tuiles",
   "help.icons.subtitle": "Ce qu’apporte un animal ou un personnage",
   "help.icons.emblematic": "Couronne : un animal emblématique. Prenez le <piece>jeton Darwin</piece>, à qui le détient.",
-  "help.icons.discovery": "Lauriers : la Découverte, les PV de l’animal, tant qu’il reste visible.",
+  "help.icons.discovery": "Le chiffre dans le laurier : les PV que la tuile rapporte en fin de partie, tant qu’elle n’est pas recouverte.",
   "help.icons.emblematic.end": "Couronne : compte pour le <chapter/> tant qu’elle reste visible.",
   "help.icons.guide.end": "Guide : compte pour le <chapter/> tant qu’il reste visible.",
   "help.icons.covered.title": "Un animal recouvert",

@@ -307,7 +307,7 @@
   "help.icons.title": "The icons of the tiles",
   "help.icons.subtitle": "What an animal or a character brings",
   "help.icons.emblematic": "Crown: an emblematic animal. Take the <piece>Darwin token</piece>, from whoever holds it.",
-  "help.icons.discovery": "Laurels: Discovery, the VP of the animal, while it is visible.",
+  "help.icons.discovery": "The number in the laurel wreath: the VP the tile is worth at the end of the game, as long as it is not covered.",
   "help.icons.emblematic.end": "Crown: counts for <chapter/> while it is visible.",
   "help.icons.guide.end": "Guide: counts for <chapter/> while it is visible.",
   "help.icons.covered.title": "A covered animal",
