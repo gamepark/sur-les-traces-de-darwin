@@ -95,7 +95,7 @@ export const TileIconsHelp: FC = () => {
           {isCorrespondences(rules) ? (
             <Trans
               i18nKey="help.icons.emblematic.england"
-              defaults="Crown: the <darwin/> moves one space on the <england>England board</england>; you get what is drawn on its new space."
+              defaults="Crown (Move): move the <darwin/> to the next space of the <england>England board</england> and resolve the bonus of the space it lands on."
               components={pieceIcons()}
             />
           ) : (

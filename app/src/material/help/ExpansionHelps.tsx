@@ -66,17 +66,17 @@ export const BonusLine: FC<{ bonus: Bonus; count?: number }> = ({ bonus, count =
   const icons = pieces()
   const lines: Record<Bonus, { icon?: ReactNode; text: ReactNode }> = {
     [Bonus.Correspondence]: {
-      text: <Trans i18nKey="help.bonus.correspondence" defaults="{count, plural, one {Take an <env/>.} other {Take # <env/>.}}" values={{ count }} components={icons} />
+      text: <Trans i18nKey="help.bonus.correspondence" defaults="{count, plural, one {Gain one <env/>.} other {Gain # <env/>.}}" values={{ count }} components={icons} />
     },
     [Bonus.Classification]: {
-      text: <Trans i18nKey="help.bonus.classification" defaults="{count, plural, one {Draw a <cls/> from the bag.} other {Draw # <cls/> from the bag.}}" values={{ count }} components={icons} />
+      text: <Trans i18nKey="help.bonus.classification" defaults="{count, plural, one {Draw one <cls/> from the bag.} other {Draw # <cls/> from the bag.}}" values={{ count }} components={icons} />
     },
     [Bonus.MoveDarwin]: {
       icon: <SheetIcon src={emblematicIcon} />,
       text: (
         <Trans
           i18nKey="help.bonus.move-darwin"
-          defaults="The <darwin/> moves one space on the <england>England board</england>: you get what is drawn on its new space."
+          defaults="Move the <darwin/> to the next space of the <england>England board</england> and resolve the bonus of the space it lands on."
           components={icons}
         />
       )
@@ -139,17 +139,17 @@ const CorrespondenceRule: FC<{ player?: PlayerColor }> = ({ player }) => {
       <SheetLine now={<EnvelopeNow player={player} />}>
         <Trans
           i18nKey="help.correspondence.what"
-          defaults="Once per turn, at its start or at its end, you may spend <env/> to bring a tile of the <england>England board</england> into your notebook, on top of the tile you study."
+          defaults="Once per turn, before or after moving the Beagle, you may spend <env/> to take a tile of the <england>England board</england> into your notebook, on top of the tile you study."
           components={pieces()}
         />
       </SheetLine>
       <SheetLine
         icon={<SheetIcon src={characterIcon} round />}
-        now={notebook && !notebook.canTakeCharacter ? t('help.correspondence.characters-full', 'You already have 3 characters: you cannot take another one.') : undefined}
+        now={notebook && !notebook.canTakeCharacter ? t('help.correspondence.characters-full', 'You already have the support of 3 Characters: you cannot request another one.') : undefined}
       >
         <Trans
           i18nKey="help.correspondence.character"
-          defaults="<b>A Character</b>, on top of a lower pile: {cost} <env/>. You get its bonus at once."
+          defaults="<b>Request a Character’s support</b>, on top of a lower pile: {cost} <env/>. Gain its immediate bonus."
           values={{ cost: CHARACTER_COST }}
           components={pieces()}
         />
@@ -157,7 +157,7 @@ const CorrespondenceRule: FC<{ player?: PlayerColor }> = ({ player }) => {
       <SheetLine icon={<SheetIcon src={tileBackImage()} />}>
         <Trans
           i18nKey="help.correspondence.animal"
-          defaults="<b>An Animal</b>, on top of an upper pile: {cost} <env/>. It goes on its space of your notebook and you get its bonus, as when you study it."
+          defaults="<b>Retrieve zoological documentation</b> on an Animal, on top of an upper pile: {cost} <env/>. Place it on its space of your notebook and resolve its immediate bonus, as usual."
           values={{ cost: ANIMAL_COST }}
           components={pieces()}
         />
@@ -176,12 +176,12 @@ const DarwinWalk: FC = () => {
       <SheetLine icon={<SheetIcon src={emblematicIcon} />}>
         <Trans
           i18nKey="help.darwin-walk.how"
-          defaults="Each time a tile gives you a <crown/>, the <darwin/> moves one space, following the arrows: you get what is drawn on its new space."
+          defaults="Each time a tile gives you a <crown/>, move the <darwin/> to the next space, clockwise as the arrows show, and resolve the bonus of the space it lands on."
           components={pieces()}
         />
       </SheetLine>
       <SheetLine now={<NextSpace bonuses={DarwinSpaceBonuses[(space + 1) % DARWIN_SPACES]} />}>
-        {t('help.darwin-walk.nobody', 'It belongs to nobody and is worth no VP.')}
+        {t('help.darwin-walk.nobody', 'It is not controlled by any player and does not provide any VP.')}
       </SheetLine>
     </>
   )
@@ -206,10 +206,10 @@ export const EnglandBoardHelp: FC<MaterialHelpProps> = () => {
   return (
     <SpecimenSheet
       title={t('help.england.title', 'England')}
-      subtitle={t('help.england.subtitle', 'Correspondances expansion')}
+      subtitle={t('help.england.subtitle', 'Correspondence expansion')}
       story={t('help.england.story', 'England, 1856: Darwin is writing On the Origin of Species, and corresponds with the scientists of his time.')}
     >
-      <SheetSection title={t('help.england.correspondence', 'Send a correspondence')}>
+      <SheetSection title={t('help.england.correspondence', 'Send a Correspondence')}>
         <CorrespondenceRule player={reader} />
       </SheetSection>
       <SheetSection title={t('help.england.darwin', 'The Darwin token')}>
@@ -219,7 +219,7 @@ export const EnglandBoardHelp: FC<MaterialHelpProps> = () => {
         <SheetLine>
           <Trans
             i18nKey="help.england.publications.text"
-            defaults="Be the first to fill a whole row (an animal class) or column (an ecosystem) of your notebook: you take the book of that row or column instead of a <pub/>. It is worth the VP of its laurel wreath, and sometimes gives a bonus at once."
+            defaults="Be the first to cover all 4 spaces of a class (a row) or of an ecosystem (a column) of your notebook: you write its Advanced Publication instead of taking a <pub/>. It scores the VP of its laurel wreath, and may give an immediate bonus."
             components={pieces()}
           />
         </SheetLine>
@@ -232,7 +232,7 @@ export const EnglandBoardHelp: FC<MaterialHelpProps> = () => {
 export const DarwinWalkHelp: FC = () => {
   const { t } = useTranslation()
   return (
-    <SpecimenSheet title={t('help.darwin.title', 'Darwin token')} subtitle={t('help.england.subtitle', 'Correspondances expansion')}>
+    <SpecimenSheet title={t('help.darwin.title', 'Darwin token')} subtitle={t('help.england.subtitle', 'Correspondence expansion')}>
       <SheetSection title={t('help.england.darwin', 'The Darwin token')}>
         <DarwinWalk />
       </SheetSection>
@@ -244,18 +244,18 @@ export const EnvelopeHelp: FC<MaterialHelpProps> = ({ item }) => {
   const { t } = useTranslation()
   const { reader } = useReader(item.location?.player)
   return (
-    <SpecimenSheet title={t('help.envelope.title', 'Envelope')} story={t('help.envelope.story', 'Letters to the scientists of England: their support, and their documentation.')}>
+    <SpecimenSheet title={t('help.envelope.title', 'Envelope token')} story={t('help.envelope.story', 'Letters to the scientists of England: their support, and their documentation.')}>
       <SheetSection title={t('help.envelope.use', 'What for')}>
         <CorrespondenceRule player={reader} />
       </SheetSection>
       <SheetSection title={t('help.envelope.get', 'How to get some')}>
         <SheetLine>
-          <Trans i18nKey="help.envelope.how" defaults="Some tiles, advanced Publications and spaces of the <darwin/> show <env/>: each one gives you one." components={pieces()} />
+          <Trans i18nKey="help.envelope.how" defaults="Some tiles, Advanced Publications and spaces of the <darwin/> show <env/> (Correspondence): gain one Envelope token for each." components={pieces()} />
         </SheetLine>
       </SheetSection>
       <SheetSection title={t('help.at-the-end', 'At the end of the game')}>
         <SheetLine>
-          <Trans i18nKey="help.envelope.end" defaults="The <env/> you have left are worth nothing: spend them!" components={pieces()} />
+          <Trans i18nKey="help.envelope.end" defaults="The remaining <env/> do not score any VP: spend them!" components={pieces()} />
         </SheetLine>
       </SheetSection>
     </SpecimenSheet>
@@ -268,14 +268,14 @@ const ClassificationRule: FC = () => (
     <SheetLine>
       <Trans
         i18nKey="help.classification.what"
-        defaults="Each token names a space of your notebook: an ecosystem (its colour) and an animal class (its silhouette), or your characters. Cover that space with a tile to turn the token over: it is then worth <vp/> at the end of the game."
+        defaults="Each token names a space of your notebook: an ecosystem (its colour) and an animal class (its silhouette), or your Characters. Place a tile on that space to flip the token: it then gives you <vp/> at the end of the game."
         components={pieces()}
       />
     </SheetLine>
     <SheetLine>
       <Trans
         i18nKey="help.classification.how"
-        defaults="When a tile or the <darwin/> shows <cls/>, draw one at random from the bag. It goes on its space; if a tile already lies there, it turns over at once."
+        defaults="When a tile or the <darwin/> shows <cls/>, draw one from the bag and place it on its space; if there is already a tile on that space, flip it to its 2 VP side at once."
         components={pieces()}
       />
     </SheetLine>
@@ -290,7 +290,7 @@ export const BagHelp: FC = () => {
   const validated = notebook?.classifications.filter((item) => !!item.location.rotation).length
   return (
     <SpecimenSheet
-      title={t('help.bag.title', 'The bag of Classifications')}
+      title={t('help.bag.title', 'The cloth bag')}
       subtitle={t('help.classification.bag', { defaultValue: '{count, plural, =0 {The bag is empty} one {# token in the bag} other {# tokens in the bag}}', count: inBag })}
     >
       <SheetSection title={t('help.classification.rule', 'How it works')}>
@@ -300,7 +300,7 @@ export const BagHelp: FC = () => {
         <SheetSection title={t('help.in-my-notebook', 'In your notebook')}>
           <SheetLine>
             {t('help.classification.score', {
-              defaultValue: '{count, plural, =0 {No Classification turned over yet.} one {1 Classification turned over: {vp} VP.} other {# Classifications turned over: {vp} VP.}}',
+              defaultValue: '{count, plural, =0 {No Classification token flipped yet.} one {1 Classification token flipped: {vp} VP.} other {# Classification tokens flipped: {vp} VP.}}',
               count: validated,
               vp: validated * CLASSIFICATION_VP
             })}
@@ -318,7 +318,7 @@ export const ClassificationHelp: FC<MaterialHelpProps> = ({ item }) => {
   const validated = !!item.location?.rotation
   return (
     <SpecimenSheet
-      title={t('help.classification.title', 'Classification')}
+      title={t('help.classification.title', 'Classification token')}
       badges={
         classification !== undefined &&
         (isCharacterClassification(classification) ? (
@@ -335,9 +335,9 @@ export const ClassificationHelp: FC<MaterialHelpProps> = ({ item }) => {
         <SheetSection title={t('help.classification.now', 'Now')}>
           <SheetLine>
             {validated ? (
-              <Trans i18nKey="help.classification.validated" defaults="Turned over: it is worth <vp/> at the end of the game." components={pieces()} />
+              <Trans i18nKey="help.classification.validated" defaults="Flipped: it gives you <vp/> at the end of the game." components={pieces()} />
             ) : (
-              t('help.classification.waiting', 'It waits for a tile on its space: place one there to turn it over.')
+              t('help.classification.waiting', 'Not flipped yet: place a tile on its space to flip it.')
             )}
           </SheetLine>
         </SheetSection>
@@ -375,17 +375,17 @@ export const AdvancedPublicationHelp: FC<MaterialHelpProps> = ({ item }) => {
         <SheetSection title={t('help.advanced-publication.get', 'How to get it')}>
           <SheetLine>
             {slot === undefined ? (
-              <Trans i18nKey="help.advanced-publication.first" defaults="Be the first to fill a whole row or column of your notebook: you take its book instead of a <pub/>." components={pieces()} />
+              <Trans i18nKey="help.advanced-publication.first" defaults="Be the first to cover all 4 spaces of a class or an ecosystem in your notebook: take its Advanced Publication instead of a <pub/>." components={pieces()} />
             ) : isClass ? (
               <Trans
                 i18nKey="help.advanced-publication.class"
-                defaults="Be the first to fill the 4 spaces <line/> of your notebook: you take this book instead of a <pub/>."
+                defaults="Be the first to cover all 4 spaces <line/> of your notebook: take this Advanced Publication instead of a <pub/>."
                 components={{ ...pieces(), line: <ClassPill animalClass={slot + 1} inline /> }}
               />
             ) : (
               <Trans
                 i18nKey="help.advanced-publication.ecosystem"
-                defaults="Be the first to fill the 4 spaces <line/> of your notebook: you take this book instead of a <pub/>."
+                defaults="Be the first to cover all 4 spaces <line/> of your notebook: take this Advanced Publication instead of a <pub/>."
                 components={{ ...pieces(), line: <EcosystemPill ecosystem={slot - 3} inline /> }}
               />
             )}

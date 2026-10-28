@@ -31,7 +31,7 @@ export const StudyHeader = () => {
   const canCorrespond = useCanCorrespond()
   return itsMe ? (
     canCorrespond ? (
-      <>{t('header.study.me.correspondence', 'Study an animal or take inspiration from a character facing the Beagle, or send a correspondence')}</>
+      <>{t('header.study.me.correspondence', 'Study an animal or take inspiration from a character facing the Beagle, or send a Correspondence')}</>
     ) : (
       <>{t('header.study.me', 'Study an animal or take inspiration from a character facing the Beagle')}</>
     )
@@ -76,11 +76,11 @@ export const CorrespondenceHeader = () => {
   const { t } = useTranslation()
   const { itsMe, name } = useActivePlayer()
   const pass = useLegalMove<MaterialMove>(isCustomMoveType(CustomMoveType.Pass))
-  if (!itsMe) return <>{t('header.correspondence', { defaultValue: '{player} may send a correspondence', player: name })}</>
+  if (!itsMe) return <>{t('header.correspondence', { defaultValue: '{player} may send a Correspondence', player: name })}</>
   return (
     <Trans
       i18nKey="header.correspondence.me"
-      defaults="Send a correspondence: a Character for 2 Envelopes, an Animal for 3, or <pass>end your turn</pass>"
+      defaults="Send a Correspondence: a Character for 2 Envelopes, an Animal for 3, or <pass>end your turn</pass>"
       components={{ pass: <PlayMoveButton move={pass} /> }}
     />
   )

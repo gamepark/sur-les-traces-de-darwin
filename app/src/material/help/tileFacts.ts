@@ -99,9 +99,9 @@ export const characterFacts: Partial<Record<Tile, CharacterFacts>> = {
   [Tile.RobertMcCormick]: { name: 'Robert McCormick', occupation: 'Doctor', dates: '1800–1890', story: 'The ship’s surgeon was the Beagle’s official naturalist, and later sailed in search of the South Pole.' },
   [Tile.ConradMartens]: { name: 'Conrad Martens', occupation: 'Painter', dates: '1801–1878', story: 'FitzRoy hired him in Montevideo to replace the ship’s ill artist; he settled in Australia for the rest of his life.' },
   // Correspondances expansion (rules p. 8)
-  [Tile.ThomasHuxley]: { name: 'Thomas Huxley', occupation: 'Biologist', dates: '1825–1895', story: 'Also a palaeontologist and a philosopher, he was nicknamed “Darwin’s bulldog” after a public debate with the Bishop of Oxford in 1860.' },
-  [Tile.JosephHooker]: { name: 'Joseph Hooker', occupation: 'Botanist', dates: '1817–1911', story: 'Author of the Genera plantarum, he urged Darwin to publish his theories, and explored the southern seas and India.' },
-  [Tile.EmmaDarwin]: { name: 'Emma Darwin', occupation: 'Naturalist', dates: '1808–1896', story: 'Charles’s wife and his personal and intellectual support, she played a key part in the publication of his works.' },
-  [Tile.AlfredWallace]: { name: 'Alfred Wallace', occupation: 'Naturalist', dates: '1823–1913', story: 'He worked out the theory of evolution by natural selection at the same time as Darwin, who then published his own sooner than planned.' },
-  [Tile.AlexandrinaVictoria]: { name: 'Alexandrina Victoria', occupation: 'Queen', dates: '1819–1901', story: 'Queen of the United Kingdom, her reign was so long that it named a whole era: the Victorian period.' }
+  [Tile.ThomasHuxley]: { name: 'Thomas Huxley', occupation: 'Biologist', dates: '1825–1895', story: 'Also a paleontologist and philosopher, he earned the nickname “Darwin’s bulldog” after a public debate in 1860 against the Bishop of Oxford.' },
+  [Tile.JosephHooker]: { name: 'Joseph Hooker', occupation: 'Botanist', dates: '1817–1911', story: 'Known for his “Genera Plantarum” and for supporting Charles Darwin, whom he encouraged to publish his theories; a leading explorer of the southern seas and India.' },
+  [Tile.EmmaDarwin]: { name: 'Emma Darwin', occupation: 'Naturalist', dates: '1808–1896', story: 'The personal and intellectual support of her husband Charles, she played a key role in the publication of his work.' },
+  [Tile.AlfredWallace]: { name: 'Alfred Wallace', occupation: 'Naturalist', dates: '1823–1913', story: 'He developed the theory of evolution by natural selection at the same time as Charles Darwin, which prompted Darwin to publish his theory earlier than planned.' },
+  [Tile.AlexandrinaVictoria]: { name: 'Alexandrina Victoria', occupation: 'Queen', dates: '1819–1901', story: 'Queen of the United Kingdom and Empress of India, her reign was so long that it gave its name to an era of English history: the Victorian period.' }
 }
