@@ -46,8 +46,9 @@ export const SheetLine: FC<{ icon?: ReactNode; now?: ReactNode; children?: React
   </li>
 )
 
-export const Badge: FC<{ icon?: ReactNode; children?: ReactNode }> = ({ icon, children }) => (
-  <span css={badgeCss}>
+/** A pill under the title; inline, a smaller one that keeps the height of the line of text */
+export const Badge: FC<{ icon?: ReactNode; inline?: boolean; children?: ReactNode }> = ({ icon, inline, children }) => (
+  <span css={[badgeCss, inline && inlineBadgeCss]}>
     {icon}
     {children}
   </span>
@@ -101,6 +102,19 @@ const badgeCss = css`
 
   svg {
     color: ${wax};
+  }
+`
+
+const inlineBadgeCss = css`
+  gap: 0.2em;
+  padding: 0 0.45em 0 0.3em;
+  border-radius: 0.8em;
+  font-size: 0.8em;
+  line-height: 1.4;
+  vertical-align: 0.05em;
+
+  img {
+    max-height: 1.1em;
   }
 `
 

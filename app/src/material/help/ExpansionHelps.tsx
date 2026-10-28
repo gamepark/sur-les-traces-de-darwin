@@ -407,13 +407,13 @@ export const AdvancedPublicationHelp: FC<MaterialHelpProps> = ({ item }) => {
               <Trans
                 i18nKey="help.advanced-publication.class"
                 defaults="Be the first to fill the 4 spaces <line/> of your notebook: you take this book instead of a <pub/>."
-                components={{ ...pieces, line: <ClassPill animalClass={slot + 1} /> }}
+                components={{ ...pieces, line: <ClassPill animalClass={slot + 1} inline /> }}
               />
             ) : (
               <Trans
                 i18nKey="help.advanced-publication.ecosystem"
                 defaults="Be the first to fill the 4 spaces <line/> of your notebook: you take this book instead of a <pub/>."
-                components={{ ...pieces, line: <EcosystemPill ecosystem={slot - 3} /> }}
+                components={{ ...pieces, line: <EcosystemPill ecosystem={slot - 3} inline /> }}
               />
             )}
           </SheetLine>

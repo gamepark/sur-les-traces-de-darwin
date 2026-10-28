@@ -103,7 +103,7 @@ const AnimalHelp: FC<{ tile: Tile; location?: AnimalLocation; actions: ReactNode
   })
 
   const name = t(`tile.${tile}.name`, facts.name)
-  const pills = { eco: <EcosystemPill ecosystem={ecosystem!} />, cls: <ClassPill animalClass={animalClass!} /> }
+  const pills = { eco: <EcosystemPill ecosystem={ecosystem!} inline />, cls: <ClassPill animalClass={animalClass!} inline /> }
   return (
     <SpecimenSheet
       title={name}
