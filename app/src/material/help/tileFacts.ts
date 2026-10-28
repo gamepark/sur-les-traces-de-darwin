@@ -72,7 +72,24 @@ export const animalFacts: Partial<Record<Tile, AnimalFacts>> = {
   [Tile.FunnelWebSpider]: { name: 'Funnel-web spider', latin: 'Atrax robustus', size: '5–7 cm', story: 'Its venom is the most toxic to people in the world, and it lives near towns.' },
   [Tile.PhillipIslandCentipede]: { name: 'Phillip Island centipede', latin: 'Cormocephalus coynei', size: '15–25 cm', story: 'This venomous night hunter catches insects, small birds and geckos.' },
   [Tile.GoliathStickInsect]: { name: 'Goliath stick insect', latin: 'Eurycnema goliath', size: '20–25 cm', story: 'By day it does not hide: it just stays perfectly still on its branch.' },
-  [Tile.GiantGippslandEarthworm]: { name: 'Giant Gippsland earthworm', latin: 'Megascolides australis', size: '60–80 cm', story: 'One of Australia’s 1,000 earthworms; its small isolated colonies make it vulnerable.' }
+  [Tile.GiantGippslandEarthworm]: { name: 'Giant Gippsland earthworm', latin: 'Megascolides australis', size: '60–80 cm', story: 'One of Australia’s 1,000 earthworms; its small isolated colonies make it vulnerable.' },
+  // Correspondances expansion: the names, Latin names and sizes printed on the tiles (its appendix was not provided)
+  [Tile.ChileanFlamingo]: { name: 'Chilean flamingo', latin: 'Phoenicopterus chilensis', size: '120 cm', story: '' },
+  [Tile.GrizzlyBear]: { name: 'Grizzly bear', latin: 'Ursus arctos horribilis', size: '200 cm', story: '' },
+  [Tile.TimberRattlesnake]: { name: 'Timber rattlesnake', latin: 'Crotalus horridus', size: '100 cm', story: '' },
+  [Tile.TitanBeetle]: { name: 'Titan beetle', latin: 'Titanus giganteus', size: '15 cm', story: '' },
+  [Tile.AfricanFishEagle]: { name: 'African fish eagle', latin: 'Icthyophaga vocifer', size: '75 cm', story: '' },
+  [Tile.CommonHippopotamus]: { name: 'Common hippopotamus', latin: 'Hippopotamus amphibius', size: '400 cm', story: '' },
+  [Tile.LeopardTortoise]: { name: 'Leopard tortoise', latin: 'Stigmochelys pardalis', size: '40 cm', story: '' },
+  [Tile.MelonLadybird]: { name: 'Melon ladybird', latin: 'Henosepilachna elaterii', size: '0.8 cm', story: '' },
+  [Tile.GiantIbis]: { name: 'Giant ibis', latin: 'Pseudibis gigantea', size: '100 cm', story: '' },
+  [Tile.RedPanda]: { name: 'Red panda', latin: 'Ailurus fulgens', size: '57 cm', story: '' },
+  [Tile.CrocodileMonitor]: { name: 'Crocodile monitor', latin: 'Varanus salvadorii', size: '300 cm', story: '' },
+  [Tile.AsianGiantHornet]: { name: 'Asian giant hornet', latin: 'Vespa mandarinia', size: '5 cm', story: '' },
+  [Tile.SouthIslandTakahe]: { name: 'South Island takahe', latin: 'Porphyrio hochstetteri', size: '45 cm', story: '' },
+  [Tile.TasmanianDevil]: { name: 'Tasmanian devil', latin: 'Sarcophilus harrisii', size: '65 cm', story: '' },
+  [Tile.FrillNeckedLizard]: { name: 'Frill-necked lizard', latin: 'Chlamydosaurus kingii', size: '90 cm', story: '' },
+  [Tile.CoconutCrab]: { name: 'Coconut crab', latin: 'Birgus latro', size: '40 cm', story: '' }
 }
 
 export const characterFacts: Partial<Record<Tile, CharacterFacts>> = {
@@ -80,5 +97,11 @@ export const characterFacts: Partial<Record<Tile, CharacterFacts>> = {
   [Tile.RobertFitzRoy]: { name: 'Robert FitzRoy', occupation: 'Ship captain', dates: '1805–1865', story: 'He commanded the Beagle’s survey of the South American coasts, then became governor of New Zealand.' },
   [Tile.JohnHenslow]: { name: 'John Henslow', occupation: 'Botanist', dates: '1795–1861', story: 'Darwin’s teacher at Cambridge recommended him for the voyage and published his letters, making him famous.' },
   [Tile.RobertMcCormick]: { name: 'Robert McCormick', occupation: 'Doctor', dates: '1800–1890', story: 'The ship’s surgeon was the Beagle’s official naturalist, and later sailed in search of the South Pole.' },
-  [Tile.ConradMartens]: { name: 'Conrad Martens', occupation: 'Painter', dates: '1801–1878', story: 'FitzRoy hired him in Montevideo to replace the ship’s ill artist; he settled in Australia for the rest of his life.' }
+  [Tile.ConradMartens]: { name: 'Conrad Martens', occupation: 'Painter', dates: '1801–1878', story: 'FitzRoy hired him in Montevideo to replace the ship’s ill artist; he settled in Australia for the rest of his life.' },
+  // Correspondances expansion (rules p. 8)
+  [Tile.ThomasHuxley]: { name: 'Thomas Huxley', occupation: 'Biologist', dates: '1825–1895', story: 'Also a palaeontologist and a philosopher, he was nicknamed “Darwin’s bulldog” after a public debate with the Bishop of Oxford in 1860.' },
+  [Tile.JosephHooker]: { name: 'Joseph Hooker', occupation: 'Botanist', dates: '1817–1911', story: 'Author of the Genera plantarum, he urged Darwin to publish his theories, and explored the southern seas and India.' },
+  [Tile.EmmaDarwin]: { name: 'Emma Darwin', occupation: 'Naturalist', dates: '1808–1896', story: 'Charles’s wife and his personal and intellectual support, she played a key part in the publication of his works.' },
+  [Tile.AlfredWallace]: { name: 'Alfred Wallace', occupation: 'Naturalist', dates: '1823–1913', story: 'He worked out the theory of evolution by natural selection at the same time as Darwin, who then published his own sooner than planned.' },
+  [Tile.AlexandrinaVictoria]: { name: 'Alexandrina Victoria', occupation: 'Queen', dates: '1819–1901', story: 'Queen of the United Kingdom, her reign was so long that it named a whole era: the Victorian period.' }
 }

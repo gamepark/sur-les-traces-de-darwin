@@ -6,11 +6,14 @@ import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
 import { Avatar, PlayMoveButton, PlayerTimer, useMaterialContext, usePlayerName, useRules } from '@gamepark/react-game'
 import { MaterialMoveBuilder } from '@gamepark/rules-api'
 import { PlayerColor } from '@gamepark/sur-les-traces-de-darwin/PlayerColor'
+import { EnglandHelper } from '@gamepark/sur-les-traces-de-darwin/rules/helpers/EnglandHelper'
 import { NotebookHelper } from '@gamepark/sur-les-traces-de-darwin/rules/helpers/NotebookHelper'
 import { SurLesTracesDeDarwinRules } from '@gamepark/sur-les-traces-de-darwin/SurLesTracesDeDarwinRules'
 import { FC } from 'react'
 import { useTranslation } from 'react-i18next'
+import { isCorrespondences } from '../expansion'
 import { theoryBackImage } from '../material/backImages'
+import envelope from '../images/tokens/envelope.jpg'
 import compass from '../images/tokens/compass.webp'
 import guide from '../images/tokens/guide-1.jpg'
 import publication from '../images/tokens/publication-1.webp'
@@ -101,7 +104,8 @@ const NotebookBand: FC<{ player: PlayerColor; eye?: 'view' | 'viewed' }> = ({ pl
     { image: guide, value: notebook.guides.length, round: true },
     { image: compass, value: notebook.compassCount },
     { image: publication, value: notebook.publications.length },
-    { image: theoryBackImage(), value: notebook.theories.length, wide: true }
+    { image: theoryBackImage(), value: notebook.theories.length, wide: true },
+    ...(isCorrespondences(rules) ? [{ image: envelope, value: new EnglandHelper(rules.game).envelopeCount(player), wide: true }] : [])
   ]
   return (
     <div css={[bandCss, active && activeCss, darwin && darwinRoomCss]} style={{ backgroundColor: leather[player] }}>

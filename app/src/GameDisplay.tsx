@@ -1,6 +1,7 @@
 import { css } from '@emotion/react'
 import { DevToolsHub, GameTable, GameTableNavigation, useRules } from '@gamepark/react-game'
 import { SurLesTracesDeDarwinRules } from '@gamepark/sur-les-traces-de-darwin/SurLesTracesDeDarwinRules'
+import { isCorrespondences } from './expansion'
 import { getTableBounds } from './locators/TableLayout'
 import { TileViewer } from './dev/TileViewer'
 import { DeckLabel } from './panels/DeckLabel'
@@ -12,7 +13,7 @@ export function GameDisplay() {
   const margin = { top: 7, left: 0, right: 0, bottom: 0 }
   return (
     <>
-      <GameTable {...getTableBounds(rules.players.length)} margin={margin} css={process.env.NODE_ENV === 'development' && tableBorder}>
+      <GameTable {...getTableBounds(rules.players.length, isCorrespondences(rules))} margin={margin} css={process.env.NODE_ENV === 'development' && tableBorder}>
         <GameTableNavigation />
         <NotebookBands />
         <DeckLabel />

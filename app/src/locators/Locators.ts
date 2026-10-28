@@ -14,8 +14,20 @@ import {
   TileDeckLocator
 } from './JourneyLocators'
 import {
+  AdvancedPublicationSlotLocator,
+  ClassificationBagLocator,
+  DarwinSpaceLocator,
+  EnglandAnimalPileLocator,
+  EnglandBoardLocator,
+  EnglandCharacterPileLocator,
+  EnvelopeSpaceLocator,
+  EnvelopeSupplyLocator
+} from './EnglandLocators'
+import {
   AnimalSpaceLocator,
   CharacterSpaceLocator,
+  ClassificationDrawLocator,
+  ClassificationSpaceLocator,
   DarwinTokenSpaceLocator,
   GuideSpaceLocator,
   NotebookLocator,
@@ -47,5 +59,15 @@ export const Locators: Partial<Record<LocationType, Locator<PlayerColor, Materia
   [LocationType.DarwinTokenSpace]: new DarwinTokenSpaceLocator(),
   [LocationType.NotebookReminder]: new NotebookReminderLocator(),
   [LocationType.PublicationCount]: new PublicationCountLocator(),
-  [LocationType.TheoryDeckCount]: new TheoryDeckCountLocator()
+  [LocationType.TheoryDeckCount]: new TheoryDeckCountLocator(),
+  [LocationType.EnglandBoard]: new EnglandBoardLocator(),
+  [LocationType.EnglandCharacterPile]: new EnglandCharacterPileLocator(),
+  [LocationType.EnglandAnimalPile]: new EnglandAnimalPileLocator(),
+  [LocationType.DarwinSpace]: new DarwinSpaceLocator(),
+  [LocationType.AdvancedPublicationSlot]: new AdvancedPublicationSlotLocator(),
+  [LocationType.EnvelopeSupply]: new EnvelopeSupplyLocator(),
+  [LocationType.ClassificationBag]: new ClassificationBagLocator(),
+  [LocationType.EnvelopeSpace]: new EnvelopeSpaceLocator(),
+  [LocationType.ClassificationSpace]: new ClassificationSpaceLocator(),
+  [LocationType.ClassificationDraw]: new ClassificationDrawLocator()
 }

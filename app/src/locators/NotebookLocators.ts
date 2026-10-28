@@ -62,6 +62,30 @@ export class AnimalSpaceLocator extends OnNotebookLocator {
   }
 }
 
+/**
+ * Correspondances expansion: a Classification token lies on the bottom right corner of its space, over the tiles; the
+ * Character token on the first character space
+ */
+export class ClassificationSpaceLocator extends OnNotebookLocator {
+  getPositionOnParent(location: Location) {
+    if (location.x === undefined) return { x: 14.4, y: 20.5 }
+    return { x: animalColumns[location.x] + 4.4, y: animalRows[location.y!] + 6.2 }
+  }
+
+  getItemCoordinates() {
+    return { x: 0, y: 0, z: 1 }
+  }
+}
+
+/** A Classification just drawn from the bag shows in the middle of the notebook, then goes to its space */
+export class ClassificationDrawLocator extends OnNotebookLocator {
+  positionOnParent = { x: 50, y: 45 }
+
+  getItemCoordinates() {
+    return { x: 0, y: 0, z: 2 }
+  }
+}
+
 export class CharacterSpaceLocator extends OnNotebookLocator {
   locationDescription = tileSpace
   positionOnParent = { x: 10.56, y: 28.51 }
@@ -83,10 +107,19 @@ export class TheorySpaceLocator extends OnNotebookLocator {
   }
 }
 
-/** The printed book, measured on the notebook image: 195 to 496 px wide, 47 to 284 px high; the first Publication covers it exactly */
+/**
+ * The printed book, measured on the notebook image: 195 to 496 px wide, 47 to 284 px high; the first Publication covers
+ * it exactly. The advanced Publications of the Correspondances expansion pile above the others, a little shifted.
+ */
 export class PublicationSpaceLocator extends OnNotebookLocator {
   positionOnParent = { x: 10.42, y: 7.1 }
   gap = { z: 0.05 }
+
+  getItemCoordinates(item: MaterialItem, context: ItemContext) {
+    const coordinates = super.getItemCoordinates(item, context)
+    if (context.type !== MaterialType.AdvancedPublication) return coordinates
+    return { ...coordinates, x: (coordinates.x ?? 0) + 0.35, y: (coordinates.y ?? 0) + 0.35, z: (coordinates.z ?? 0) + 1 }
+  }
 }
 
 /** The 2 printed Guide ovals, measured on the notebook image: centred at 232.5 px and 449 px, at 2138 px */

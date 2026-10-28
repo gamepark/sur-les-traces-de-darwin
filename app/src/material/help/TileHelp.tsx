@@ -16,6 +16,8 @@ import { theoryBackImage } from '../backImages'
 import compass from '../../images/tokens/compass.webp'
 import darwin from '../../images/tokens/darwin.webp'
 import publication from '../../images/tokens/publication-1.webp'
+import { isCorrespondences } from '../../expansion'
+import { ExpansionTileLines } from './ExpansionHelps'
 import { TileActions } from './HelpActions'
 import { ChartRule } from './RuleLines'
 import { TileIconLink } from './TileIconLink'
@@ -147,7 +149,8 @@ const AnimalHelp: FC<{ tile: Tile; location?: AnimalLocation; actions: ReactNode
               <Trans i18nKey="help.hire-guide" defaults="Hire a <guide>Guide</guide>: later, it lets you Sail or Probe." components={links} />
             </SheetLine>
           )}
-          {emblematic && (
+          <ExpansionTileLines tile={tile} />
+          {emblematic && !isCorrespondences(rules) && (
             <SheetLine icon={<SheetIcon src={darwin} />} now={me !== undefined && darwinOwner !== undefined && (darwinOwner === me ? t('help.darwin.mine', 'You already have it.') : <DarwinOwner owner={darwinOwner} />)}>
               <Trans i18nKey="help.emblematic" defaults="<icons>Emblematic animal</icons>: take the <darwin>Darwin token</darwin>." components={links} />
             </SheetLine>
@@ -210,8 +213,9 @@ const CharacterHelp: FC<{ tile: Tile; owner?: number; actions: ReactNode }> = ({
       story={t(`tile.${tile}.story`, facts.story)}
       actions={actions}
     >
-      <SheetSection title={t('help.when-inspired', 'When you take inspiration from him')}>
+      <SheetSection title={t('help.when-inspired', 'When you take inspiration from this character')}>
         {tooMany && <SheetLine>{t('help.characters.full', 'You were already inspired by 3 characters: you cannot take this one.')}</SheetLine>}
+        <ExpansionTileLines tile={tile} />
         {theory && (
           <SheetLine icon={<SheetIcon src={theoryBackImage()} />} now={notebook && notebook.theories.length >= MAX_THEORIES ? t('help.theory.full', 'You will have 7: you will return one.') : undefined}>
             {t('help.take-theory', 'Take a Theory, on display or from the top of a draw pile.')}

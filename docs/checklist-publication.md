@@ -23,6 +23,8 @@ Checklist officielle Game Park (`step-by-step-example/checklist.md`), état au 2
 - **Temps** : 45 s ajoutées à chaque tour (une partie dure environ 30 minutes).
 - **Sons** : ceux du framework par défaut, son du carton pour toutes les pièces (tuiles, Théories, jetons, Beagle).
 - **Favicon** : le D calligraphié du titre, encre sur parchemin (png 96, ico, svg). **Avatar** : le même D, en carré (320, 96, 64).
+- **Édition française** : tuiles, Théories, plateaux et dos dessinés depuis les fichiers d'impression français quand on joue en français.
+- **Extension Correspondances** (option) : plateau Angleterre collé au plateau Voyage, Enveloppes, Classifications, Publications avancées, 16 Animaux, 5 Personnages ; règles testées (parties aléatoires et bot de 2 à 5 joueurs).
 - **Outils de dev** : visionneuse des 69 tuiles dans le DevToolsHub, avec contrôle des textes manquants.
 
 ## Reste à faire
@@ -30,6 +32,8 @@ Checklist officielle Game Park (`step-by-step-example/checklist.md`), état au 2
 | Point | Qui | Remarque |
 |---|---|---|
 | Tutoriel | dev | pas prévu pour l'instant |
+| Textes des 16 animaux de l'extension | éditeur | livret Appendices de Correspondances non fourni |
+| Règle anglaise de l'extension | éditeur | textes anglais traduits depuis la règle française |
 | Journal de partie | dev | design à revoir (version de travail en place) |
 | Règle en français `rules-fr.pdf` | éditeur | seule la règle anglaise a été fournie |
 | Traduction de, es, it, ru | dev | l'anglais est fait (368 clés, vocabulaire de rules-en.pdf) |

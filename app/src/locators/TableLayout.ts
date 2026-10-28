@@ -28,18 +28,43 @@ const getOpponentScale = (players: number) => (players >= 5 ? 0.47 : 0.5)
 export const tileDeckCoordinates = { x: -2.5 + TILE / 2, y: 28.5 + TILE / 2 }
 export const TILE_DECK_ROTATION = -8
 
-export const getTableBounds = (players: number) => ({
-  xMin: -3.5,
-  xMax: 2 * BOARD_WIDTH + 2.5,
-  yMin: -0.5,
-  yMax: OPPONENTS_TOP + 0.9 + BOARD_HEIGHT * getOpponentScale(players) + 0.8
-})
-
 /** A point given from the centre of a piece, on the desk once the piece is turned */
 export const rotateAround = (center: XYCoordinates, { x, y }: XYCoordinates, degrees: number) => {
   const r = (degrees * Math.PI) / 180
   return { x: center.x + x * Math.cos(r) - y * Math.sin(r), y: center.y + x * Math.sin(r) + y * Math.cos(r) }
 }
+
+/**
+ * Correspondances expansion: the England board is laid against the left edge of the Journey board, askew with it, as one
+ * board; the bag of Classifications and the Envelopes below it. Positions measured on the board image, from its center.
+ */
+export const ENGLAND_WIDTH = 16.92
+export const ENGLAND_HEIGHT = 23.92
+export const ENGLAND_ROTATION = JOURNEY_ROTATION
+const ENGLAND_ROOM = ENGLAND_WIDTH - 2.5
+export const englandBoardCenter = rotateAround(journeyBoardCenter, { x: -(BOARD_WIDTH + ENGLAND_WIDTH) / 2, y: 0 }, JOURNEY_ROTATION)
+export const englandAnimalPiles: Record<number, XYCoordinates> = { 1: { x: -5.38, y: -9.12 }, 2: { x: -5.38, y: -4.28 } }
+export const englandCharacterPiles: Record<number, XYCoordinates> = { 1: { x: -5.38, y: 4.34 }, 2: { x: -5.38, y: 9.26 } }
+export const darwinSpaces: XYCoordinates[] = [
+  { x: 1.26, y: -9.2 },
+  { x: 5.34, y: -9.2 },
+  { x: 5.34, y: -5.38 },
+  { x: 1.26, y: -5.38 }
+]
+const advancedRows = [0.4, 3.72, 7.0, 10.22]
+export const advancedPublicationSlots: XYCoordinates[] = [...advancedRows.map((y) => ({ x: 1.2, y })), ...advancedRows.map((y) => ({ x: 6.02, y }))]
+export const classificationBagCoordinates = { x: englandBoardCenter.x - 4.5, y: 30.6 }
+export const envelopeSupplyCoordinates = { x: englandBoardCenter.x + 1.2, y: 30.4 }
+
+/** On the England board, turned with it, and above its thickness */
+export const onEnglandBoard = (offset: XYCoordinates) => ({ ...rotateAround(englandBoardCenter, offset, ENGLAND_ROTATION), z: 0.1 })
+
+export const getTableBounds = (players: number, expansion = false) => ({
+  xMin: -3.5 - (expansion ? ENGLAND_ROOM : 0),
+  xMax: 2 * BOARD_WIDTH + 2.5,
+  yMin: -0.5,
+  yMax: OPPONENTS_TOP + 0.9 + BOARD_HEIGHT * getOpponentScale(players) + 0.8
+})
 
 /** Measured on the Journey board image, from its center */
 export const journeyColumns = [-4.34, 0.63, 5.6]
@@ -78,8 +103,8 @@ export const getBeagleSpaceCoordinates = (space: number) => {
 export const getBeagleOutside = (space: number) => [{ x: 0, y: -1 }, { x: 1, y: 0 }, { x: 0, y: 1 }, { x: -1, y: 0 }][Math.floor(space / 3)]
 
 /** CSS position of a widget laid on the table at these table coordinates */
-export const tablePosition = ({ x, y }: XYCoordinates, players: number) => {
-  const { xMin, yMin } = getTableBounds(players)
+export const tablePosition = ({ x, y }: XYCoordinates, players: number, expansion = false) => {
+  const { xMin, yMin } = getTableBounds(players, expansion)
   return { left: `${x - xMin}em`, top: `${y - yMin}em` }
 }
 

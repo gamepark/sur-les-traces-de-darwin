@@ -1,0 +1,106 @@
+import { DeckLocator, ItemContext, ListLocator, LocationDescription, Locator, MaterialContext, PileLocator } from '@gamepark/react-game'
+import { Location, MaterialItem } from '@gamepark/rules-api'
+import { LocationType } from '@gamepark/sur-les-traces-de-darwin/material/LocationType'
+import { MaterialType } from '@gamepark/sur-les-traces-de-darwin/material/MaterialType'
+import bag from '../images/tokens/bag.webp'
+import {
+  advancedPublicationSlots,
+  classificationBagCoordinates,
+  darwinSpaces,
+  ENGLAND_ROTATION,
+  englandAnimalPiles,
+  englandBoardCenter,
+  englandCharacterPiles,
+  envelopeSupplyCoordinates,
+  onEnglandBoard,
+  zoomOnHover
+} from './TableLayout'
+
+/** Correspondances expansion: the England board lies on the left of the Journey board; everything on it turns with it */
+export class EnglandBoardLocator extends Locator {
+  coordinates = englandBoardCenter
+  rotateZ = ENGLAND_ROTATION
+}
+
+/** The two face-up piles of Characters, and of Animals, on their printed spaces; the top one only can be taken */
+abstract class EnglandPileLocator extends DeckLocator {
+  abstract piles: Record<number, { x: number; y: number }>
+  rotateZ = ENGLAND_ROTATION
+  gap = { x: -0.05, y: -0.05 }
+
+  getCoordinates(location: Location) {
+    return onEnglandBoard(this.piles[location.id ?? 1])
+  }
+
+  getHoverTransform() {
+    return zoomOnHover()
+  }
+}
+
+export class EnglandCharacterPileLocator extends EnglandPileLocator {
+  piles = englandCharacterPiles
+}
+
+export class EnglandAnimalPileLocator extends EnglandPileLocator {
+  piles = englandAnimalPiles
+}
+
+/** The Darwin token stands on its space of the map of England, reduced to fit it */
+const DARWIN_ON_MAP_SCALE = 0.75
+
+export class DarwinSpaceLocator extends Locator {
+  rotateZ = ENGLAND_ROTATION
+
+  getCoordinates(location: Location) {
+    return { ...onEnglandBoard(darwinSpaces[location.x!]), z: 0.5 }
+  }
+
+  placeItem(item: MaterialItem, context: ItemContext) {
+    return [...super.placeItem(item, context), `scale(${DARWIN_ON_MAP_SCALE})`]
+  }
+}
+
+/** The 8 printed books: the 4 animal classes on the left column, the 4 ecosystems on the right one */
+export class AdvancedPublicationSlotLocator extends Locator {
+  rotateZ = ENGLAND_ROTATION
+
+  getCoordinates(location: Location) {
+    return onEnglandBoard(advancedPublicationSlots[location.x!])
+  }
+}
+
+export class EnvelopeSupplyLocator extends PileLocator {
+  coordinates = envelopeSupplyCoordinates
+  radius = 1.6
+}
+
+/** The picture of the cloth bag, above the Classifications it holds */
+class BagDescription extends LocationDescription {
+  width = 6
+  height = 4.9
+  image = bag
+
+  getCoordinates() {
+    return { ...classificationBagCoordinates, z: 1 }
+  }
+}
+
+/** The Classifications lie in the cloth bag, under its picture */
+export class ClassificationBagLocator extends PileLocator {
+  coordinates = classificationBagCoordinates
+  radius = 0.8
+  locationDescription = new BagDescription()
+  location = { type: LocationType.ClassificationBag }
+}
+
+/** The Envelopes of a naturalist, a little fanned at the foot of the spine of the notebook */
+export class EnvelopeSpaceLocator extends ListLocator {
+  parentItemType = MaterialType.Notebook
+  positionOnParent = { x: 46.5, y: 95 }
+  gap = { x: 0.3, y: -0.05 }
+  maxCount = 12
+
+  getParentItem(location: Location, context: MaterialContext) {
+    return context.material[MaterialType.Notebook]?.getStaticItems(context).find((item) => item.location.player === location.player)
+  }
+}

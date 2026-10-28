@@ -93,7 +93,7 @@ export class NotebookDescription extends BoardDescription<PlayerColor> {
 }
 
 /** The boards lie on the sketch paper of the desk: a soft warm shadow, rather than the thin black outline of the framework */
-const onDeskCss = css`
+export const onDeskCss = css`
   box-shadow:
     0 0.3em 1em rgba(60, 38, 10, 0.4),
     0 0.05em 0.2em rgba(60, 38, 10, 0.45);

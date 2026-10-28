@@ -1,6 +1,11 @@
-import { usePlayerId, usePlayerName, useRules } from '@gamepark/react-game'
+import { PlayMoveButton, useLegalMove, useLegalMoves, usePlayerId, usePlayerName, useRules } from '@gamepark/react-game'
+import { isCustomMoveType, isMoveItemType, MaterialMove } from '@gamepark/rules-api'
+import { LocationType } from '@gamepark/sur-les-traces-de-darwin/material/LocationType'
+import { MaterialType } from '@gamepark/sur-les-traces-de-darwin/material/MaterialType'
+import { CustomMoveType } from '@gamepark/sur-les-traces-de-darwin/rules/CustomMoveType'
+import { Memory } from '@gamepark/sur-les-traces-de-darwin/rules/Memory'
 import { SurLesTracesDeDarwinRules } from '@gamepark/sur-les-traces-de-darwin/SurLesTracesDeDarwinRules'
-import { useTranslation } from 'react-i18next'
+import { Trans, useTranslation } from 'react-i18next'
 
 const useActivePlayer = () => {
   const rules = useRules<SurLesTracesDeDarwinRules>()!
@@ -10,11 +15,26 @@ const useActivePlayer = () => {
   return { itsMe: player !== undefined && player === me, name }
 }
 
+/** A correspondence can be sent: a tile of the England board can be taken */
+const useCanCorrespond = () => {
+  const rules = useRules<SurLesTracesDeDarwinRules>()!
+  const moves = useLegalMoves<MaterialMove>(isMoveItemType(MaterialType.Tile)).filter(isMoveItemType(MaterialType.Tile))
+  return moves.some((move) => {
+    const type = rules.material(MaterialType.Tile).getItem(move.itemIndex).location.type
+    return type === LocationType.EnglandCharacterPile || type === LocationType.EnglandAnimalPile
+  })
+}
+
 export const StudyHeader = () => {
   const { t } = useTranslation()
   const { itsMe, name } = useActivePlayer()
+  const canCorrespond = useCanCorrespond()
   return itsMe ? (
-    <>{t('header.study.me', 'Study an animal or take inspiration from a character facing the Beagle')}</>
+    canCorrespond ? (
+      <>{t('header.study.me.correspondence', 'Study an animal or take inspiration from a character facing the Beagle, or send a correspondence')}</>
+    ) : (
+      <>{t('header.study.me', 'Study an animal or take inspiration from a character facing the Beagle')}</>
+    )
   ) : (
     <>{t('header.study', { defaultValue: '{player} must study an animal or take inspiration from a character', player: name })}</>
   )
@@ -43,4 +63,42 @@ export const ReturnTheoryHeader = () => {
 export const VoyageHeader = () => {
   const { t } = useTranslation()
   return <>{t('header.voyage', 'Voyage of the Beagle')}</>
+}
+
+export const BonusHeader = () => {
+  const { t } = useTranslation()
+  const { name } = useActivePlayer()
+  return <>{t('header.bonus', { defaultValue: '{player} takes the bonuses', player: name })}</>
+}
+
+/** Correspondances: after the Beagle sailed, a correspondence may still be sent */
+export const CorrespondenceHeader = () => {
+  const { t } = useTranslation()
+  const { itsMe, name } = useActivePlayer()
+  const pass = useLegalMove<MaterialMove>(isCustomMoveType(CustomMoveType.Pass))
+  if (!itsMe) return <>{t('header.correspondence', { defaultValue: '{player} may send a correspondence', player: name })}</>
+  return (
+    <Trans
+      i18nKey="header.correspondence.me"
+      defaults="Send a correspondence: a Character for 2 Envelopes, an Animal for 3, or <pass>end your turn</pass>"
+      components={{ pass: <PlayMoveButton move={pass} /> }}
+    />
+  )
+}
+
+/** Emma Darwin: take a Theory on display, then put one of yours in its place */
+export const SwapTheoryHeader = () => {
+  const { t } = useTranslation()
+  const rules = useRules<SurLesTracesDeDarwinRules>()!
+  const { itsMe, name } = useActivePlayer()
+  const pass = useLegalMove<MaterialMove>(isCustomMoveType(CustomMoveType.Pass))
+  if (!itsMe) return <>{t('header.swap-theory', { defaultValue: '{player} may swap a Theory with one on display', player: name })}</>
+  if (rules.remind(Memory.SwapSlot) !== undefined) return <>{t('header.swap-theory.give', 'Put one of your Theories in its place on the display')}</>
+  return (
+    <Trans
+      i18nKey="header.swap-theory.me"
+      defaults="Emma Darwin: take a Theory on display to swap it with one of yours, or <pass>swap none</pass>"
+      components={{ pass: <PlayMoveButton move={pass} /> }}
+    />
+  )
 }

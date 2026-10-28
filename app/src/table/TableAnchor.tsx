@@ -3,6 +3,7 @@ import { useRules } from '@gamepark/react-game'
 import { XYCoordinates } from '@gamepark/rules-api'
 import { SurLesTracesDeDarwinRules } from '@gamepark/sur-les-traces-de-darwin/SurLesTracesDeDarwinRules'
 import { FC, HTMLAttributes } from 'react'
+import { isCorrespondences } from '../expansion'
 import { tablePosition } from '../locators/TableLayout'
 
 /**
@@ -13,7 +14,7 @@ import { tablePosition } from '../locators/TableLayout'
 export const TableAnchor: FC<{ position: XYCoordinates; z?: number } & HTMLAttributes<HTMLDivElement>> = ({ position, z, children, ...props }) => {
   const rules = useRules<SurLesTracesDeDarwinRules>()!
   return (
-    <div css={anchorCss} style={{ ...tablePosition(position, rules.players.length), ...(z !== undefined && { transform: `translateZ(${z}em)` }) }}>
+    <div css={anchorCss} style={{ ...tablePosition(position, rules.players.length, isCorrespondences(rules)), ...(z !== undefined && { transform: `translateZ(${z}em)` }) }}>
       <div {...props}>{children}</div>
     </div>
   )

@@ -8,6 +8,8 @@ import chart from '../images/icons/chart.webp'
 import discovery from '../images/icons/discovery.webp'
 import { theoryBackImage } from '../material/backImages'
 import darwin from '../images/tokens/darwin.webp'
+import classification from '../images/tokens/classification-back.jpg'
+import { isCorrespondences } from '../expansion'
 import publication from '../images/tokens/publication-1.webp'
 import { fellFont, wax } from '../theme/logbook'
 import { ScoringHeader as Header } from './ScoringHeader'
@@ -18,6 +20,7 @@ enum ScoringKey {
   Publications,
   Theories,
   DarwinToken,
+  Classifications,
   Total
 }
 
@@ -26,8 +29,10 @@ enum ScoringKey {
  * Everything is computed from the table.
  */
 export class DarwinScoring implements ScoringDescription<PlayerColor, SurLesTracesDeDarwinRules, ScoringKey> {
-  getScoringKeys() {
-    return [ScoringKey.Discoveries, ScoringKey.Chart, ScoringKey.Publications, ScoringKey.Theories, ScoringKey.DarwinToken, ScoringKey.Total]
+  /** With the Correspondances expansion, the Darwin token is worth nothing and the Classifications score (rules p. 7) */
+  getScoringKeys(rules: SurLesTracesDeDarwinRules) {
+    const last = isCorrespondences(rules) ? ScoringKey.Classifications : ScoringKey.DarwinToken
+    return [ScoringKey.Discoveries, ScoringKey.Chart, ScoringKey.Publications, ScoringKey.Theories, last, ScoringKey.Total]
   }
 
   getScoringHeader(key: ScoringKey) {
@@ -62,6 +67,12 @@ export class DarwinScoring implements ScoringDescription<PlayerColor, SurLesTrac
             <Trans i18nKey="scoring.darwin" defaults="Darwin token" />
           </Header>
         )
+      case ScoringKey.Classifications:
+        return (
+          <Header icon={classification}>
+            <Trans i18nKey="scoring.classifications" defaults="Classifications" />
+          </Header>
+        )
       case ScoringKey.Total:
         return (
           <Header strong>
@@ -84,6 +95,8 @@ export class DarwinScoring implements ScoringDescription<PlayerColor, SurLesTrac
         return score.theoriesScore
       case ScoringKey.DarwinToken:
         return score.darwinToken
+      case ScoringKey.Classifications:
+        return score.classificationsScore
       case ScoringKey.Total:
         return <span css={totalCss}>{score.score}</span>
     }

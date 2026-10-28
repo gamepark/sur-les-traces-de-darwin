@@ -4,5 +4,7 @@
   "identities.2": "Vert",
   "identities.3": "Jaune",
   "identities.4": "Rouge",
-  "identities.5": "Violet"
+  "identities.5": "Violet",
+  "option.correspondences": "Extension Correspondances",
+  "option.correspondences.help": "Ajoute le plateau Angleterre, les Enveloppes, les Classifications, les Publications avancées, 16 Animaux et 5 Personnages."
 }

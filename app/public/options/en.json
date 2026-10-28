@@ -4,5 +4,7 @@
   "identities.2": "Green",
   "identities.3": "Yellow",
   "identities.4": "Red",
-  "identities.5": "Purple"
+  "identities.5": "Purple",
+  "option.correspondences": "Correspondences expansion",
+  "option.correspondences.help": "Adds the England board, the Envelopes, the Classifications, the advanced Publications, 16 Animals and 5 Characters."
 }
