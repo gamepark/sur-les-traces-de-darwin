@@ -22,7 +22,7 @@ type RuleLineProps = { now?: ReactNode }
 
 /** The Compass token drawn in a sentence rather than named, opening its help */
 export const CompassLink: FC = () => (
-  <PieceLink type={MaterialType.Compass}>
+  <PieceLink type={MaterialType.Compass} bare>
     <img src={compass} alt="" css={inlineTokenCss} />
   </PieceLink>
 )

@@ -11,6 +11,8 @@ import guideIcon from '../../images/icons/guide-icon.jpg'
 import emblematic from '../../images/icons/emblematic.webp'
 import beagle from '../../images/tokens/beagle.webp'
 import darwin from '../../images/tokens/darwin.webp'
+import { isCorrespondences } from '../../expansion'
+import { DarwinWalkHelp } from './ExpansionHelps'
 import { GuideActions } from './HelpActions'
 import { PublicationShelf } from './PublicationShelf'
 import { TileIconLink } from './TileIconLink'
@@ -90,7 +92,13 @@ export const PublicationHelp: FC<MaterialHelpProps> = ({ item }) => {
   )
 }
 
-export const DarwinTokenHelp: FC<MaterialHelpProps> = ({ item }) => {
+export const DarwinTokenHelp: FC<MaterialHelpProps> = (props) => {
+  const rules = useRules<SurLesTracesDeDarwinRules>()!
+  // With the Correspondances expansion, the token walks on the England board and nobody holds it
+  return isCorrespondences(rules) ? <DarwinWalkHelp /> : <DarwinHeldHelp {...props} />
+}
+
+const DarwinHeldHelp: FC<MaterialHelpProps> = ({ item }) => {
   const { t } = useTranslation()
   const owner = item.location?.player as PlayerColor | undefined
   const name = usePlayerName(owner)

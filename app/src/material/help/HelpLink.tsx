@@ -26,8 +26,11 @@ export const TopicLink: FC<{ topic: HelpTopic; bare?: boolean; children?: ReactN
   </HelpLink>
 )
 
-export const PieceLink: FC<{ type: MaterialType; id?: number; children?: ReactNode }> = ({ type, id, children }) => (
-  <HelpLink move={materialHelp(type, id)}>{children}</HelpLink>
+/** A link to the help of a piece; bare around an icon, which is clickable as it is */
+export const PieceLink: FC<{ type: MaterialType; id?: number; bare?: boolean; children?: ReactNode }> = ({ type, id, bare, children }) => (
+  <HelpLink move={materialHelp(type, id)} bare={bare}>
+    {children}
+  </HelpLink>
 )
 
 /** A chapter named in a help ("Chapter XV") opens the help of that Theory */

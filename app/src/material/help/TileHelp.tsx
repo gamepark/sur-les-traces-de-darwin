@@ -23,9 +23,9 @@ import { ChartRule, CompassLink } from './RuleLines'
 import { TileIconLink } from './TileIconLink'
 import { ChapterLink, PieceLink, TopicLink } from './HelpLink'
 import { HelpTopic } from './helpTopics'
-import { className, ecosystemName, theoryChapter } from './labels'
-import { ClassIcon, EcosystemIcon } from './LabelIcons'
-import { Badge, SheetIcon, SheetLine, SheetSection, SpecimenSheet } from './SpecimenSheet'
+import { theoryChapter } from './labels'
+import { ClassPill, EcosystemPill } from './LabelPills'
+import { SheetIcon, SheetLine, SheetSection, SpecimenSheet } from './SpecimenSheet'
 import { animalFacts, characterFacts } from './tileFacts'
 
 /** The help of an Animal or a Character tile: what it brings now, what it is worth at the end, what it changes for me */
@@ -103,6 +103,7 @@ const AnimalHelp: FC<{ tile: Tile; location?: AnimalLocation; actions: ReactNode
   })
 
   const name = t(`tile.${tile}.name`, facts.name)
+  const pills = { eco: <EcosystemPill ecosystem={ecosystem!} />, cls: <ClassPill animalClass={animalClass!} /> }
   return (
     <SpecimenSheet
       title={name}
@@ -111,12 +112,8 @@ const AnimalHelp: FC<{ tile: Tile; location?: AnimalLocation; actions: ReactNode
       actions={actions}
       badges={
         <>
-          <TopicLink topic={HelpTopic.Ecosystems} bare>
-            <Badge icon={<EcosystemIcon ecosystem={ecosystem!} />}>{ecosystemName(t, ecosystem!)}</Badge>
-          </TopicLink>
-          <TopicLink topic={HelpTopic.AnimalClasses} bare>
-            <Badge icon={<ClassIcon animalClass={animalClass!} />}>{className(t, animalClass!)}</Badge>
-          </TopicLink>
+          <EcosystemPill ecosystem={ecosystem!} />
+          <ClassPill animalClass={animalClass!} />
         </>
       }
     >
@@ -160,17 +157,22 @@ const AnimalHelp: FC<{ tile: Tile; location?: AnimalLocation; actions: ReactNode
               icon={<SheetIcon src={theoryBackImage()} />}
               now={topDiscovery ? t('help.covers.vp', { defaultValue: '{animal} will lose its {vp} VP.', animal: t(`tile.${top}.name`, animalFacts[top]!.name), vp: topDiscovery }) : undefined}
             >
-              {t('help.covers', {
-                defaultValue: 'Your {ecosystem} · {class} space already holds the {animal}: it covers it and you develop a Theory.',
-                ecosystem: ecosystemName(t, ecosystem!),
-                class: className(t, animalClass!),
-                animal: t(`tile.${top}.name`, animalFacts[top]!.name)
-              })}
+              <Trans
+                i18nKey="help.covers"
+                defaults="Your space <eco/> <cls/> already holds the {animal}: it covers it and you develop a Theory."
+                values={{ animal: t(`tile.${top}.name`, animalFacts[top]!.name) }}
+                components={pills}
+              />
             </SheetLine>
           )}
           {onBoard && notebook && top === undefined && (
-            <SheetLine icon={<SheetIcon src={publication} />} now={(completesRow || completesColumn) ? t('help.publication.now', { defaultValue: 'It completes a line of your notebook: you write a Publication ({vp} VP).', vp: PUBLICATION_VP }) : undefined}>
-              {t('help.empty-space', { defaultValue: 'It goes on your empty {ecosystem} · {class} space.', ecosystem: ecosystemName(t, ecosystem!), class: className(t, animalClass!) })}
+            <SheetLine>
+              <Trans i18nKey="help.empty-space" defaults="It goes on your empty space <eco/> <cls/>." components={pills} />
+            </SheetLine>
+          )}
+          {onBoard && notebook && top === undefined && (completesRow || completesColumn) && (
+            <SheetLine icon={<SheetIcon src={publication} />}>
+              {t('help.publication.now', { defaultValue: 'It completes a line of your notebook: you write a Publication ({vp} VP).', vp: PUBLICATION_VP })}
             </SheetLine>
           )}
         </SheetSection>
@@ -178,7 +180,7 @@ const AnimalHelp: FC<{ tile: Tile; location?: AnimalLocation; actions: ReactNode
       <SheetSection title={t('help.at-the-end', 'At the end of the game')}>
         {!!discovery && (
           <SheetLine icon={<SheetIcon src={discoveryIcons[discovery]} />}>
-            <Trans i18nKey="help.discovery" defaults="<icons>Discovery</icons>: {vp} VP while it is visible." values={{ vp: discovery }} components={links} />
+            <Trans i18nKey="help.discovery" defaults="<icons>Discovery</icons>: these VP count while it is visible." components={links} />
           </SheetLine>
         )}
         {isChart && <ChartRule now={notebook && <Trans i18nKey="help.chart.now" defaults="You have {count} <compass/>." values={{ count: notebook.compassCount }} components={{ compass: <CompassLink /> }} />} />}
@@ -187,11 +189,7 @@ const AnimalHelp: FC<{ tile: Tile; location?: AnimalLocation; actions: ReactNode
           icon={<SheetIcon src={theoryBackImage()} />}
           now={counting?.length ? t('help.theories.now', { defaultValue: 'It counts for your {chapters}.', chapters: counting.map((theory) => theoryChapter(t, theory)).join(', ') }) : undefined}
         >
-          <Trans
-            i18nKey="help.theories"
-            defaults="Even covered, it counts for the Theories of its <cls>class</cls>, of its <eco>ecosystem</eco> and of its quarter of the notebook."
-            components={{ cls: <TopicLink topic={HelpTopic.AnimalClasses} />, eco: <TopicLink topic={HelpTopic.Ecosystems} /> }}
-          />
+          <Trans i18nKey="help.theories" defaults="Even covered, it counts for the Theories <eco/> and <cls/>, and for those of its quarter of the notebook." components={pills} />
         </SheetLine>
       </SheetSection>
     </SpecimenSheet>
@@ -237,7 +235,7 @@ const CharacterHelp: FC<{ tile: Tile; owner?: number; actions: ReactNode }> = ({
       </SheetSection>
       <SheetSection title={t('help.at-the-end', 'At the end of the game')}>
         {isChart && <ChartRule />}
-        {!!discovery && <SheetLine icon={<SheetIcon src={discoveryIcons[discovery]} />}>{t('help.character.vp', { defaultValue: '{vp} VP in the Discoveries category.', vp: discovery })}</SheetLine>}
+        {!!discovery && <SheetLine icon={<SheetIcon src={discoveryIcons[discovery]} />}>{t('help.character.vp', 'These VP count in the Discoveries category.')}</SheetLine>}
         {!!guides && <SheetLine><Trans i18nKey="help.guide-icon" defaults="Each <icon/> counts for <chapter/>." components={{ icon: <TileIconLink icon="guide" />, chapter: <ChapterLink theory={Theory.MorphologyAndEmbryology} /> }} /></SheetLine>}
         <SheetLine>{t('help.character.limit', 'A naturalist may be inspired by 3 characters at most.')}</SheetLine>
       </SheetSection>
