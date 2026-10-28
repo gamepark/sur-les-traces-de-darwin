@@ -111,7 +111,8 @@ const inlineBadgeCss = css`
   border-radius: 0.8em;
   font-size: 0.8em;
   line-height: 1.4;
-  vertical-align: 0.05em;
+  vertical-align: middle;
+  translate: 0 -0.05em;
 
   img {
     max-height: 1.1em;
