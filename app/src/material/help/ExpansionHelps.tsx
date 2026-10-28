@@ -28,6 +28,8 @@ import compass from '../../images/tokens/compass.webp'
 import publication from '../../images/tokens/publication-1.webp'
 import { theoryBackImage } from '../backImages'
 import classificationBack from '../../images/tokens/classification-back.jpg'
+import { TopicLink } from './HelpLink'
+import { HelpTopic } from './helpTopics'
 import { className, ecosystemName } from './labels'
 import { ClassIcon, EcosystemIcon } from './LabelIcons'
 import { Badge, SheetIcon, SheetLine, SheetSection, SpecimenSheet } from './SpecimenSheet'
@@ -105,14 +107,14 @@ export const EnglandBoardHelp: FC<MaterialHelpProps> = () => {
       story={t('help.england.story', 'England, 1856: Darwin is writing On the Origin of Species, and corresponds with the scientists of his time.')}
     >
       <SheetSection title={t('help.england.correspondence', 'Send a correspondence')}>
-        <SheetLine now={envelopes !== undefined ? t('help.envelope.count', { defaultValue: 'You have {count} Envelopes.', count: envelopes }) : undefined}>
-          {t('help.england.once', 'Once per turn, before or after the Beagle sails, spend Envelopes:')}
+        <SheetLine now={envelopes !== undefined ? <EnvelopeCount count={envelopes} /> : undefined}>
+          {t('help.england.once', 'Once per turn, before or after the Beagle sails, you may take a tile of this board by paying Envelopes. It goes into your notebook and gives its bonus, like a tile of the Journey board.')}
         </SheetLine>
         <SheetLine now={notebook && !notebook.canTakeCharacter ? t('help.characters.full.short', 'You already have 3 characters.') : undefined}>
-          {t('help.england.character', { defaultValue: '{cost} Envelopes: obtain the support of one of the 2 Characters on top of the piles. Place it in your notebook and take its bonus.', cost: CHARACTER_COST })}
+          <Trans i18nKey="help.england.character" defaults="<b>A Character</b>: {cost} <env/>, on top of one of the 2 lower piles." values={{ cost: CHARACTER_COST }} components={envelopeComponents} />
         </SheetLine>
         <SheetLine>
-          {t('help.england.animal', { defaultValue: '{cost} Envelopes: obtain zoological documentation on one of the 2 Animals on top of the piles. Place it in your notebook and take its bonus, as usual.', cost: ANIMAL_COST })}
+          <Trans i18nKey="help.england.animal" defaults="<b>An Animal</b>: {cost} <env/>, on top of one of the 2 upper piles." values={{ cost: ANIMAL_COST }} components={envelopeComponents} />
         </SheetLine>
       </SheetSection>
       <SheetSection title={t('help.england.darwin', 'The Darwin token')}>
@@ -138,12 +140,13 @@ export const EnvelopeHelp: FC<MaterialHelpProps> = ({ item }) => {
         <BonusLine bonus={Bonus.Correspondence} />
       </SheetSection>
       <SheetSection title={t('help.england.correspondence', 'Send a correspondence')}>
-        <SheetLine now={envelopes !== undefined ? t('help.envelope.count', { defaultValue: 'You have {count} Envelopes.', count: envelopes }) : undefined}>
-          {t('help.envelope.spend', {
-            defaultValue: 'Once per turn: {character} Envelopes for a Character of England, {animal} for an Animal.',
-            character: CHARACTER_COST,
-            animal: ANIMAL_COST
-          })}
+        <SheetLine now={envelopes !== undefined ? <EnvelopeCount count={envelopes} /> : undefined}>
+          <Trans
+            i18nKey="help.envelope.spend"
+            defaults="Once per turn: {character} <env/> for a Character of England, {animal} <env/> for an Animal."
+            values={{ character: CHARACTER_COST, animal: ANIMAL_COST }}
+            components={envelopeComponents}
+          />
         </SheetLine>
         <SheetLine>{t('help.envelope.end', 'Envelopes left are worth no VP at the end of the game.')}</SheetLine>
       </SheetSection>
@@ -195,17 +198,30 @@ export const AdvancedPublicationHelp: FC<MaterialHelpProps> = ({ item }) => {
   const publicationId = item.id as AdvancedPublication | undefined
   const descriptor = publicationId !== undefined ? AdvancedPublicationDescriptions[publicationId] : undefined
   const slot = item.location?.type === LocationType.AdvancedPublicationSlot ? item.location.x : undefined
-  const line = slot === undefined ? undefined : slot < 4 ? className(t, slot + 1) : ecosystemName(t, slot - 3)
   const score = owner !== undefined ? new ScoreHelper(rules.game, owner) : undefined
   return (
     <SpecimenSheet
       title={t('help.advanced-publication.title', 'Advanced Publication')}
       subtitle={descriptor && t('help.advanced-publication.vp', { defaultValue: '{vp} VP at the end of the game', vp: descriptor.vp })}
+      badges={
+        slot !== undefined &&
+        (slot < 4 ? (
+          <TopicLink topic={HelpTopic.AnimalClasses} bare>
+            <Badge icon={<ClassIcon animalClass={slot + 1} />}>{className(t, slot + 1)}</Badge>
+          </TopicLink>
+        ) : (
+          <TopicLink topic={HelpTopic.Ecosystems} bare>
+            <Badge icon={<EcosystemIcon ecosystem={slot - 3} />}>{ecosystemName(t, slot - 3)}</Badge>
+          </TopicLink>
+        ))
+      }
     >
       <SheetSection title={t('help.advanced-publication.write', 'Write it')}>
         <SheetLine icon={<SheetIcon src={publication} />}>
-          {line
-            ? t('help.advanced-publication.line', { defaultValue: 'The first to complete {line} in their notebook takes it, instead of a Publication worth 5 VP.', line })
+          {slot !== undefined
+            ? slot < 4
+              ? t('help.advanced-publication.class', 'The first to complete this animal class, a row of their notebook, takes it instead of a Publication worth 5 VP.')
+              : t('help.advanced-publication.ecosystem', 'The first to complete this ecosystem, a column of their notebook, takes it instead of a Publication worth 5 VP.')
             : t('help.advanced-publication.first', 'The first to complete an animal class or an ecosystem in their notebook takes it, instead of a Publication worth 5 VP.')}
         </SheetLine>
         {descriptor && <BonusLines bonuses={descriptor.bonuses} />}
@@ -260,3 +276,22 @@ const inlineTokenCss = css`
     vertical-align: -0.35em;
   }
 `
+
+/* The framework shrinks the images of a help text: && passes it */
+const inlineEnvelopeCss = css`
+  && {
+    height: 1em;
+    width: auto;
+    top: 0;
+    margin: 0 0.1em;
+    vertical-align: -0.1em;
+  }
+`
+
+/** An Envelope drawn in a sentence */
+const envelopeComponents = { env: <img src={envelopeIcon} alt="" css={inlineEnvelopeCss} />, b: <strong /> }
+
+const EnvelopeCount: FC<{ count: number }> = ({ count }) => (
+  <Trans i18nKey="help.envelope.count" defaults="You have {count} <env/>." values={{ count }} components={envelopeComponents} />
+)
+

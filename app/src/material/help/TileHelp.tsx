@@ -19,7 +19,7 @@ import publication from '../../images/tokens/publication-1.webp'
 import { isCorrespondences } from '../../expansion'
 import { ExpansionTileLines } from './ExpansionHelps'
 import { TileActions } from './HelpActions'
-import { ChartRule } from './RuleLines'
+import { ChartRule, CompassLink } from './RuleLines'
 import { TileIconLink } from './TileIconLink'
 import { ChapterLink, PieceLink, TopicLink } from './HelpLink'
 import { HelpTopic } from './helpTopics'
@@ -181,7 +181,7 @@ const AnimalHelp: FC<{ tile: Tile; location?: AnimalLocation; actions: ReactNode
             <Trans i18nKey="help.discovery" defaults="<icons>Discovery</icons>: {vp} VP while it is visible." values={{ vp: discovery }} components={links} />
           </SheetLine>
         )}
-        {isChart && <ChartRule now={notebook && t('help.chart.now', { defaultValue: 'You have {count} Compasses.', count: notebook.compassCount })} />}
+        {isChart && <ChartRule now={notebook && <Trans i18nKey="help.chart.now" defaults="You have {count} <compass/>." values={{ count: notebook.compassCount }} components={{ compass: <CompassLink /> }} />} />}
         {emblematic && <SheetLine icon={<SheetIcon src={emblematicIcon} />}><Trans i18nKey="help.emblematic.end" defaults="Counts for <chapter/> (emblematic animals) while it is visible." components={{ chapter: <ChapterLink theory={Theory.Conclusion} /> }} /></SheetLine>}
         <SheetLine
           icon={<SheetIcon src={theoryBackImage()} />}

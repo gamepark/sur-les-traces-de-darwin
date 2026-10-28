@@ -36,7 +36,9 @@ export const SheetSection: FC<{ title: ReactNode; children?: ReactNode }> = ({ t
 /** A line: an icon, the rule, and what it means now in the game, in grey */
 export const SheetLine: FC<{ icon?: ReactNode; now?: ReactNode; children?: ReactNode }> = ({ icon, now, children }) => (
   <li css={lineCss}>
-    <span css={lineIconCss}>{icon}</span>
+    <span css={lineIconCss} data-line-icon>
+      {icon}
+    </span>
     <span>
       {children}
       {now && <span css={nowCss}>{now}</span>}
@@ -117,6 +119,11 @@ const linesCss = css`
   margin: 0;
   padding: 0;
   list-style: none;
+
+  /* No line of the section has an icon: no room is left for one */
+  &:not(:has([data-line-icon]:not(:empty))) [data-line-icon] {
+    display: none;
+  }
 `
 
 const lineCss = css`

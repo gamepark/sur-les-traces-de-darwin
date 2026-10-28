@@ -2,6 +2,7 @@ import { MaterialType } from '@gamepark/sur-les-traces-de-darwin/material/Materi
 import { Theory } from '@gamepark/sur-les-traces-de-darwin/material/Theory'
 import { MAX_COMPASSES, MAX_GUIDES } from '@gamepark/sur-les-traces-de-darwin/rules/helpers/NotebookHelper'
 import { PUBLICATION_VP } from '@gamepark/sur-les-traces-de-darwin/rules/helpers/ScoreHelper'
+import { css } from '@emotion/react'
 import { FC, ReactNode } from 'react'
 import { Trans } from 'react-i18next'
 import chart from '../../images/icons/chart.webp'
@@ -19,13 +20,31 @@ import { TileIconLink } from './TileIconLink'
  */
 type RuleLineProps = { now?: ReactNode }
 
+/** The Compass token drawn in a sentence rather than named, opening its help */
+export const CompassLink: FC = () => (
+  <PieceLink type={MaterialType.Compass}>
+    <img src={compass} alt="" css={inlineTokenCss} />
+  </PieceLink>
+)
+
+/* The framework shrinks the images of a help text: && passes it */
+const inlineTokenCss = css`
+  && {
+    height: 1.35em;
+    width: auto;
+    top: 0;
+    margin: 0 0.1em;
+    vertical-align: -0.3em;
+  }
+`
+
 /** Chart (rulebook p. 11): Compasses × visible Chart icons */
 export const ChartRule: FC<RuleLineProps> = ({ now }) => (
   <SheetLine icon={<SheetIcon src={chart} />} now={now}>
     <Trans
       i18nKey="help.rule.chart"
-      defaults="Chart: your <compass>Compasses</compass> × the <icon/> visible in your notebook = VP."
-      components={{ compass: <PieceLink type={MaterialType.Compass} />, icon: <TileIconLink icon="chart" /> }}
+      defaults="Chart: your <compass/> × the <icon/> visible in your notebook = VP."
+      components={{ compass: <CompassLink />, icon: <TileIconLink icon="chart" /> }}
     />
   </SheetLine>
 )
@@ -35,9 +54,9 @@ export const CompassRule: FC<RuleLineProps> = ({ now }) => (
   <SheetLine icon={<SheetIcon src={compass} />} now={now}>
     <Trans
       i18nKey="help.rule.compass"
-      defaults="Each animal marked <icon/>, and John Henslow, gives a <compass>Compass</compass>: {max} at most in your notebook."
+      defaults="Each animal marked <icon/>, and John Henslow, gives a <compass/>: {max} at most in your notebook."
       values={{ max: MAX_COMPASSES }}
-      components={{ compass: <PieceLink type={MaterialType.Compass} />, icon: <TileIconLink icon="compass" /> }}
+      components={{ compass: <CompassLink />, icon: <TileIconLink icon="compass" /> }}
     />
   </SheetLine>
 )
