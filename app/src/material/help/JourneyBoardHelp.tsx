@@ -61,13 +61,13 @@ export const JourneyBoardHelp: FC = () => {
       </SheetSection>
       <SheetSection title={t('help.journey.supplies', 'The supplies')}>
         <SheetLine icon={<SheetIcon src={guideIcon} oval />}>
-          <Trans i18nKey="help.journey.supply.guides" defaults="In the medallion, the <guide/> to hire." components={pieceIcons()} />
+          <Trans i18nKey="help.journey.supply.guides" defaults="In the medallion, the <piece>Guides</piece> to hire." components={{ piece: <PieceLink type={MaterialType.Guide} id={1} /> }} />
         </SheetLine>
         <SheetLine icon={<SheetIcon src={publication} />}>
-          <Trans i18nKey="help.journey.supply.publications" defaults="On the book, the <pub/> to write." components={pieceIcons()} />
+          <Trans i18nKey="help.journey.supply.publications" defaults="On the book, the <piece>Publications</piece> to write." components={{ piece: <PieceLink type={MaterialType.Publication} id={1} /> }} />
         </SheetLine>
         <SheetLine icon={<SheetIcon src={compass} />}>
-          <Trans i18nKey="help.journey.supply.compasses" defaults="In the compass, the <compass/> to take." components={pieceIcons()} />
+          <Trans i18nKey="help.journey.supply.compasses" defaults="In the compass, the <piece>Compasses</piece> to take." components={{ piece: <PieceLink type={MaterialType.Compass} /> }} />
         </SheetLine>
       </SheetSection>
       <SheetSection title={t('help.journey.end', 'End of the game')}>

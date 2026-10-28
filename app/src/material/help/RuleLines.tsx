@@ -54,9 +54,9 @@ export const CompassRule: FC<RuleLineProps> = ({ now }) => (
   <SheetLine icon={<SheetIcon src={compass} />} now={now}>
     <Trans
       i18nKey="help.rule.compass"
-      defaults="Each animal marked <icon/>, and <henslow>John Henslow</henslow>, gives a <compass/>: {max} at most in your notebook."
+      defaults="Each animal marked <icon/>, and <henslow>John Henslow</henslow>, gives a <piece>Compass</piece>: {max} at most in your notebook."
       values={{ max: MAX_COMPASSES }}
-      components={{ ...pieceIcons(), icon: <TileIconLink icon="compass" /> }}
+      components={{ ...pieceIcons(), piece: <PieceLink type={MaterialType.Compass} />, icon: <TileIconLink icon="compass" /> }}
     />
   </SheetLine>
 )
@@ -66,9 +66,9 @@ export const GuideRule: FC<RuleLineProps> = ({ now }) => (
   <SheetLine icon={<SheetIcon src={guideIcon} oval />} now={now}>
     <Trans
       i18nKey="help.rule.guide"
-      defaults="Each <icon/> of an animal or a character hires a <guide/>: {max} at most, to Sail or Probe later."
+      defaults="Each <icon/> of an animal or a character hires a <piece>Guide</piece>: {max} at most, to Sail or Probe later."
       values={{ max: MAX_GUIDES }}
-      components={{ ...pieceIcons(), icon: <TileIconLink icon="guide" /> }}
+      components={{ piece: <PieceLink type={MaterialType.Guide} id={1} />, icon: <TileIconLink icon="guide" /> }}
     />
   </SheetLine>
 )
@@ -78,8 +78,8 @@ export const PublicationRule: FC<RuleLineProps> = ({ now }) => (
   <SheetLine icon={<SheetIcon src={publication} />} now={now}>
     <Trans
       i18nKey="help.rule.publication"
-      defaults="Fill the 4 spaces of a row (a <cls>class</cls>) or of a column (an <eco>ecosystem</eco>): write a <pub/>. Only once per row and per column."
-      components={{ ...pieceIcons(), cls: <TopicLink topic={HelpTopic.AnimalClasses} />, eco: <TopicLink topic={HelpTopic.Ecosystems} /> }}
+      defaults="Fill the 4 spaces of a row (a <cls>class</cls>) or of a column (an <eco>ecosystem</eco>): write a <piece>Publication</piece>. Only once per row and per column."
+      components={{ piece: <PieceLink type={MaterialType.Publication} id={1} />, cls: <TopicLink topic={HelpTopic.AnimalClasses} />, eco: <TopicLink topic={HelpTopic.Ecosystems} /> }}
     />
   </SheetLine>
 )
@@ -89,7 +89,7 @@ export const PublicationScoreRule: FC<RuleLineProps> = ({ now }) => (
   <SheetLine icon={<SheetIcon src={publication} />} now={now}>
     <Trans
       i18nKey="help.publication.end"
-      defaults="Each <pub/> scores its VP at the end of the game; <chapter/> counts them too."
+      defaults="Each Publication scores 5 VP at the end of the game; <chapter/> counts them too."
       components={{ ...pieceIcons(), chapter: <ChapterLink theory={Theory.Recapitulation} /> }}
     />
   </SheetLine>
