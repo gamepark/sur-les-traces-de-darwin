@@ -218,12 +218,12 @@ const CharacterHelp: FC<{ tile: Tile; owner?: number; actions: ReactNode }> = ({
       story={t(`tile.${tile}.story`, facts.story)}
       actions={actions}
     >
+      <SheetSection title={t('help.rule', 'Rule')}>
+        <SheetLine now={tooMany ? t('help.characters.full', 'You were already inspired by 3 characters: you cannot take this one.') : undefined}>
+          {t('help.character.limit', 'A player can only be inspired by 3 characters at most.')}
+        </SheetLine>
+      </SheetSection>
       <SheetSection title={t('help.when-inspired', 'When you take inspiration from this character')}>
-        {tooMany ? (
-          <SheetLine>{t('help.characters.full', 'You were already inspired by 3 characters: you cannot take this one.')}</SheetLine>
-        ) : (
-          <SheetLine>{t('help.character.limit', 'A player can only be inspired by 3 characters at most.')}</SheetLine>
-        )}
         <ExpansionTileLines tile={tile} />
         {theory && (
           <SheetLine now={notebook && notebook.theories.length >= MAX_THEORIES ? t('help.theory.full', 'You will have 7: you will return one.') : undefined}>

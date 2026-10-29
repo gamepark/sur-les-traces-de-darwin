@@ -458,5 +458,6 @@
   "help.advanced-publication.get": "How to get it",
   "help.advanced-publication.bonus": "When you take it",
   "help.icons.emblematic.england": "Crown (Move): move the <darwin/> to the next space of the <england>England board</england> and resolve the bonus of the space it lands on.",
-  "help.and": "and"
+  "help.and": "and",
+  "help.rule": "Rule"
 }

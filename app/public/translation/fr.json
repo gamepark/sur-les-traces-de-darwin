@@ -458,5 +458,6 @@
   "help.advanced-publication.get": "Comment l’obtenir",
   "help.advanced-publication.bonus": "Quand vous la prenez",
   "help.icons.emblematic.england": "Couronne : le <darwin/> avance d’une case sur le <england>plateau Angleterre</england> ; vous gagnez ce qui est dessiné sur sa nouvelle case.",
-  "help.and": "et"
+  "help.and": "et",
+  "help.rule": "Règle"
 }
