@@ -198,7 +198,7 @@
   "help.guide.full": "You already have 2: you hire none.",
   "help.guide.now": "You will have {count} of 2.",
   "help.emblematic": "<icons>Emblematic animal</icons>: take the <darwin/>.",
-  "help.covers": "Your space <eco/> <cls/> already holds the {animal}: it covers it and you develop a Theory.",
+  "help.covers": "Your space <eco/> <cls/> already holds the <animal>{animal}</animal>: it covers it and you develop a Theory.",
   "help.covers.vp": "{animal} will lose its {vp} VP.",
   "help.publication.now": "It completes a line of your notebook: you write a <pub/>.",
   "help.at-the-end": "At the end of the game",

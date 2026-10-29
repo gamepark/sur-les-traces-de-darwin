@@ -198,7 +198,7 @@
   "help.guide.full": "Vous en avez déjà 2 : vous n’en engagez pas.",
   "help.guide.now": "Vous en aurez {count} sur 2.",
   "help.emblematic": "<icons>Animal emblématique</icons> : prenez le <darwin/>.",
-  "help.covers": "Votre case <eco/> <cls/> a déjà {animal} : il le recouvre et vous développez une Théorie.",
+  "help.covers": "Votre case <eco/> <cls/> a déjà <animal>{animal}</animal> : il le recouvre et vous développez une Théorie.",
   "help.covers.vp": "{animal} perdra ses {vp} PV.",
   "help.publication.now": "Il complète une ligne de votre carnet : vous écrivez une <pub/>.",
   "help.at-the-end": "En fin de partie",

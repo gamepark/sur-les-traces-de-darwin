@@ -170,9 +170,9 @@ const AnimalHelp: FC<{ tile: Tile; location?: AnimalLocation; actions: ReactNode
             >
               <Trans
                 i18nKey="help.covers"
-                defaults="Your space <eco/> <cls/> already holds the {animal}: it covers it and you develop a Theory."
+                defaults="Your space <eco/> <cls/> already holds the <animal>{animal}</animal>: it covers it and you develop a Theory."
                 values={{ animal: t(`tile.${top}.name`, animalFacts[top]!.name) }}
-                components={pills}
+                components={{ ...pills, animal: <PieceLink type={MaterialType.Tile} id={top} /> }}
               />
             </SheetLine>
           )}
