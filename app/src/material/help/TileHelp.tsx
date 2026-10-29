@@ -172,11 +172,6 @@ const AnimalHelp: FC<{ tile: Tile; location?: AnimalLocation; actions: ReactNode
               />
             </SheetLine>
           )}
-          {onBoard && notebook && top === undefined && (
-            <SheetLine>
-              <Trans i18nKey="help.empty-space" defaults="Your space <eco/> <cls/> is still empty: it goes there." components={pills} />
-            </SheetLine>
-          )}
           {onBoard && notebook && top === undefined && (completesRow || completesColumn) && (
             <SheetLine>
               <Trans i18nKey="help.publication.now" defaults="It completes a line of your notebook: you write a <pub/>." components={links()} />

@@ -200,7 +200,6 @@
   "help.emblematic": "<icons>Animal emblématique</icons> : prenez le <darwin/>.",
   "help.covers": "Votre case <eco/> <cls/> a déjà {animal} : il le recouvre et vous développez une Théorie.",
   "help.covers.vp": "{animal} perdra ses {vp} PV.",
-  "help.empty-space": "Votre case <eco/> <cls/> est encore vide : il s’y pose.",
   "help.publication.now": "Il complète une ligne de votre carnet : vous écrivez une <pub/>.",
   "help.at-the-end": "En fin de partie",
   "help.discovery": "Vous marquez ces PV, tant qu’il n’est pas recouvert.",

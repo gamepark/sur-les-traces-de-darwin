@@ -200,7 +200,6 @@
   "help.emblematic": "<icons>Emblematic animal</icons>: take the <darwin/>.",
   "help.covers": "Your space <eco/> <cls/> already holds the {animal}: it covers it and you develop a Theory.",
   "help.covers.vp": "{animal} will lose its {vp} VP.",
-  "help.empty-space": "Your space <eco/> <cls/> is still empty: it goes there.",
   "help.publication.now": "It completes a line of your notebook: you write a <pub/>.",
   "help.at-the-end": "At the end of the game",
   "help.discovery": "You score these VP, as long as it is not covered.",
