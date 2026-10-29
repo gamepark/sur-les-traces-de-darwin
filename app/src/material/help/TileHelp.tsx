@@ -11,6 +11,7 @@ import { FC, ReactNode } from 'react'
 import { Trans, useTranslation } from 'react-i18next'
 import { discoveryIcons } from './discoveryIcons'
 import emblematicIcon from '../../images/icons/emblematic.webp'
+import guideSymbol from '../../images/icons/guide-icon.jpg'
 import { theoryBackImage } from '../backImages'
 import { isCorrespondences } from '../../expansion'
 import { ExpansionTileLines } from './ExpansionHelps'
@@ -19,7 +20,7 @@ import { InlineImage } from './InlineImage'
 import { pieceIcons } from './PieceIcons'
 import { ChartRule, CompassLink } from './RuleLines'
 import { TileIconLink } from './TileIconLink'
-import { ChapterLink, ChapterList, TopicLink } from './HelpLink'
+import { ChapterLink, ChapterList, PieceLink, TopicLink } from './HelpLink'
 import { HelpTopic } from './helpTopics'
 import { theoryChapter } from './labels'
 import { ClassPill, EcosystemPill } from './LabelPills'
@@ -59,6 +60,8 @@ const DarwinOwner: FC<{ owner: PlayerColor }> = ({ owner }) => {
 
 /** The words of a help that open another help */
 const links = () => ({ ...pieceIcons(), icons: <TopicLink topic={HelpTopic.TileIcons} /> })
+/** The line shows the Guide on its left: the sentence names it, as a link */
+const guideLink = () => ({ piece: <PieceLink type={MaterialType.Guide} id={1} /> })
 
 type AnimalLocation = { type?: number; player?: number; x?: number; y?: number; z?: number }
 
@@ -148,9 +151,10 @@ const AnimalHelp: FC<{ tile: Tile; location?: AnimalLocation; actions: ReactNode
           )}
           {!!guides && (
             <SheetLine
+              icon={<SheetIcon src={guideSymbol} oval />}
               now={notebook && (notebook.guides.length >= MAX_GUIDES ? t('help.guide.full', 'You already have 2: you hire none.') : t('help.guide.now', { defaultValue: 'You will have {count} of 2.', count: notebook.guides.length + 1 }))}
             >
-              <Trans i18nKey="help.hire-guide" defaults="Hire a <guide/>: later, it lets you Sail or Probe." components={links()} />
+              <Trans i18nKey="help.hire-guide" defaults="Hire a <piece>Guide</piece>: later, it lets you Sail or Probe." components={guideLink()} />
             </SheetLine>
           )}
           <ExpansionTileLines tile={tile} />
@@ -232,9 +236,10 @@ const CharacterHelp: FC<{ tile: Tile; owner?: number; actions: ReactNode }> = ({
         )}
         {!!guides && (
           <SheetLine
+            icon={<SheetIcon src={guideSymbol} oval />}
             now={notebook && (notebook.guides.length >= MAX_GUIDES ? t('help.guide.full', 'You already have 2: you hire none.') : t('help.guide.now', { defaultValue: 'You will have {count} of 2.', count: Math.min(MAX_GUIDES, notebook.guides.length + guides) }))}
           >
-            {guides > 1 ? <Trans i18nKey="help.hire-guides" defaults="Hire 2 <guide/>." components={links()} /> : <Trans i18nKey="help.hire-guide" defaults="Hire a <guide/>: later, it lets you Sail or Probe." components={links()} />}
+            {guides > 1 ? <Trans i18nKey="help.hire-guides" defaults="Hire 2 <piece>Guides</piece>." components={guideLink()} /> : <Trans i18nKey="help.hire-guide" defaults="Hire a <piece>Guide</piece>: later, it lets you Sail or Probe." components={guideLink()} />}
           </SheetLine>
         )}
       </SheetSection>
