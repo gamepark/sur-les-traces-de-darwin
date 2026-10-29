@@ -4,9 +4,12 @@ import { PlayerColor } from '@gamepark/sur-les-traces-de-darwin/PlayerColor'
 import { HelpDisplayType, HelpHistory, MaterialMoveBuilder } from '@gamepark/rules-api'
 import displayHelp = MaterialMoveBuilder.displayHelp
 
-/** The helps that explain a notion of the game rather than a piece (opened by displayRulesHelp, see rulesHelp in main.tsx) */
+/**
+ * The helps that explain a notion of the game rather than a piece (opened by displayRulesHelp, see rulesHelp in main.tsx).
+ * They start far from the RuleId values: the header shows a help button for the rule whose id has one.
+ */
 export enum HelpTopic {
-  Ecosystems = 1,
+  Ecosystems = 100,
   AnimalClasses,
   TileIcons
 }

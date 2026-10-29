@@ -15,6 +15,7 @@ import { theoryBackImage } from '../backImages'
 import { isCorrespondences } from '../../expansion'
 import { ExpansionTileLines } from './ExpansionHelps'
 import { TileActions } from './HelpActions'
+import { InlineImage } from './InlineImage'
 import { pieceIcons } from './PieceIcons'
 import { ChartRule, CompassLink } from './RuleLines'
 import { TileIconLink } from './TileIconLink'
@@ -218,7 +219,11 @@ const CharacterHelp: FC<{ tile: Tile; owner?: number; actions: ReactNode }> = ({
       actions={actions}
     >
       <SheetSection title={t('help.when-inspired', 'When you take inspiration from this character')}>
-        {tooMany && <SheetLine>{t('help.characters.full', 'You were already inspired by 3 characters: you cannot take this one.')}</SheetLine>}
+        {tooMany ? (
+          <SheetLine>{t('help.characters.full', 'You were already inspired by 3 characters: you cannot take this one.')}</SheetLine>
+        ) : (
+          <SheetLine>{t('help.character.limit', 'A player can only be inspired by 3 characters at most.')}</SheetLine>
+        )}
         <ExpansionTileLines tile={tile} />
         {theory && (
           <SheetLine now={notebook && notebook.theories.length >= MAX_THEORIES ? t('help.theory.full', 'You will have 7: you will return one.') : undefined}>
@@ -240,9 +245,12 @@ const CharacterHelp: FC<{ tile: Tile; owner?: number; actions: ReactNode }> = ({
       </SheetSection>
       <SheetSection title={t('help.at-the-end', 'At the end of the game')}>
         {isChart && <ChartRule />}
-        {!!discovery && <SheetLine icon={<SheetIcon src={discoveryIcons[discovery]} />}>{t('help.character.vp', 'You score these VP.')}</SheetLine>}
+        {!!discovery && (
+          <SheetLine>
+            <Trans i18nKey="help.character.vp" defaults="You score <vp/>." components={{ vp: <InlineImage src={discoveryIcons[discovery]} /> }} />
+          </SheetLine>
+        )}
         {!!guides && <SheetLine><Trans i18nKey="help.guide-icon" defaults="Each <icon/> counts for <chapter/>." components={{ icon: <TileIconLink icon="guide" />, chapter: <ChapterLink theory={Theory.MorphologyAndEmbryology} /> }} /></SheetLine>}
-        <SheetLine>{t('help.character.limit', 'A naturalist may be inspired by 3 characters at most.')}</SheetLine>
       </SheetSection>
     </SpecimenSheet>
   )

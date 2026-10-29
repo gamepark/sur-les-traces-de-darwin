@@ -135,9 +135,13 @@ const linesCss = css`
   padding: 0;
   list-style: none;
 
-  /* No line of the section has an icon: no room is left for one */
+  /* No line of the section has an icon: a bullet instead */
   &:not(:has([data-line-icon]:not(:empty))) [data-line-icon] {
-    display: none;
+    width: 0.6em;
+    &::before {
+      content: '•';
+      color: ${wax};
+    }
   }
 `
 

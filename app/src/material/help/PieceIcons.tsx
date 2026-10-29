@@ -11,7 +11,7 @@ import { theoryBackImage } from '../backImages'
 import { PieceLink } from './HelpLink'
 
 /* The framework shrinks the images of a help text: && passes it */
-const inlineCss = css`
+export const inlineCss = css`
   && {
     height: 1.3em;
     width: auto;
