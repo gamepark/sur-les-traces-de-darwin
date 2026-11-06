@@ -11,7 +11,7 @@ Checklist officielle Game Park (`step-by-step-example/checklist.md`), état au 2
   rappels imprimés du carnet et trois pages de notions (écosystèmes, classes, icônes), liées entre elles avec
   retour à la fenêtre précédente.
 - **Sécurité** : la pioche de tuiles et les deux pioches de Théories cachent leurs identifiants ; une tuile
-  sondée ou une Théorie rendue retourne sous une pioche cachée. Aucune main de cartes secrète dans ce jeu.
+  remise par une Observation ou une Théorie rendue retourne sous une pioche cachée. Aucune main de cartes secrète dans ce jeu.
 - **Code** : aucun TODO ni code commenté.
 - **Bandeaux joueurs** : cuir de chaque carnet, compteurs, joueur actif, jeton Darwin.
 - **Textes** : français complet (368 clés, 69 tuiles, 16 Théories) ; anglais par les textes par défaut du code.
@@ -31,13 +31,12 @@ Checklist officielle Game Park (`step-by-step-example/checklist.md`), état au 2
 
 | Point | Qui | Remarque |
 |---|---|---|
-| Tutoriel | dev | pas prévu pour l'instant |
+| Tutoriel | dev | en attente du script |
 | Textes des 16 animaux de l'extension | éditeur | livret Appendices de Correspondances non fourni |
 | Règle anglaise de l'extension | éditeur | textes anglais traduits depuis la règle française |
 | Journal de partie | dev | design à revoir (version de travail en place) |
 | Règle en français `rules-fr.pdf` | éditeur | seule la règle anglaise a été fournie |
 | Traduction de, es, it, ru | dev | l'anglais est fait (368 clés, vocabulaire de rules-en.pdf) |
 | Relecture automatique des textes | dev | |
-| Questions ouvertes à l'éditeur | éditeur | `docs/questions-editeur.md` |
 | Test et validation par l'éditeur | éditeur | |
 | Réglages côté plateforme (abonnement, classé) | Game Park | base de la plateforme, pas dans le code |

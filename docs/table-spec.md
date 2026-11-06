@@ -29,7 +29,7 @@ Source : livret anglais (`app/public/rules-en.pdf`). 1 em de table = 1 cm du jeu
 ## Phases (à détailler après validation du layout)
 
 - **Étudier / s'inspirer** (p. 6-7) : clic ou glisser d'une des 3 tuiles face au Beagle vers sa case du carnet ;
-  Guide : glisser le Beagle d'une case (Naviguer) ou bouton « Sonder ».
+  Guide : glisser le Beagle d'une case (Voyage) ou bouton « Observez » (Observation).
 - **Développer une Théorie** (p. 10) : clic sur une Théorie exposée ou sur la pioche.
 - **Rendre une Théorie** (p. 10) : clic sur une de ses 7 Théories.
 - **Voyage du Beagle** (p. 8) : automatique.
