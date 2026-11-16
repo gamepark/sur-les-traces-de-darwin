@@ -8,6 +8,7 @@ Mise en place imposée (x = colonne, y = ligne du plateau Voyage ; le Beagle par
 - (1,0) Koala ; (0,1) Lion ; (2,1) Tigre du Bengale ; (2,2) Kangourou roux ;
 - 1re tuile de la pioche : Conrad Martens (elle remplira la case (1,0)) ;
 - Théorie du carnet du joueur : Instinct (Océanie) ; parmi les Théories exposées : De la variation des espèces à l'état de nature (Mammifères) ;
+- (1,2) et (0,0), les tuiles que l'adversaire prendra : deux animaux au hasard, mais ni Mammifère d'Asie (il recouvrirait le Tigre du Bengale et l'adversaire développerait une Théorie, peut-être celle des Mammifères), ni animal emblématique (il reprendrait le jeton Darwin), ni deux animaux de même écosystème et même classe (le second recouvrirait le premier) ;
 - les autres cases et le reste de la pioche : au hasard, sans autre Kangourou roux, Koala ni Conrad Martens accessibles avant la fin du scénario.
 
 Bienvenue sur le tutoriel de Sur les traces de Darwin !
@@ -63,12 +64,12 @@ Plus la tuile est loin, plus le Beagle avance : votre choix impacte les options 
 
 Regardez le **Kangourou roux**, en bas à droite du plateau : il n'est pas face au Beagle…
 Mais vous avez un <guide/> **guide** ! Au début de votre tour, il vous permet, au choix :
-- de **Naviguer** : avancer ou reculer le Beagle d'une case ;
-- de **Sonder** : remettre les 3 tuiles face au Beagle sous la pioche et en révéler 3 nouvelles.
+- d'effectuer un **Voyage** : avancer ou reculer le Beagle d'une case ;
+- d'effectuer une **Observation** : remettre les 3 tuiles face au Beagle sous la pioche et en révéler 3 nouvelles.
 *Vous pouvez utiliser un seul guide par tour.*
 (focus sur le Kangourou roux et sur le guide du joueur)
 
-Naviguez **en avant**.
+**Voyagez en avant**.
 (le Beagle passe en case 9, à gauche de la ligne du bas : le Kangourou roux est à distance 3)
 
 Étudiez le **Kangourou roux**.
@@ -85,7 +86,7 @@ Chaque Théorie est un chapitre de *L'Origine des espèces*, qui rapporte des po
 Votre première Théorie, **Instinct**, rapporte <vp/> 1 point pour chaque animal d'Océanie étudié (le Koala compte, même recouvert) !
 (focus sur la Théorie Instinct du joueur)
 
-Vous pouvez prendre l'un des 4 Théories visibles, ou celle du dessus d'une pioche, au hasard.
+Vous pouvez prendre l'une des **3 Théories exposées**, ou celle du dessus d'une pioche, sans la connaître.
 Prenez **De la variation des espèces à l'état de nature** : <vp/> 1 point par Mammifère, et vous en avez déjà 3.
 (la Théorie Mammifères exposée ; la rangée est complétée)
 (voyage automatique : distance 3, le Beagle va en case 0, au-dessus de la colonne de gauche)
@@ -101,7 +102,7 @@ Conrad Martens engage un nouveau <guide/> guide, et porte une icône **Carte** :
 (focus sur Conrad Martens dans le carnet et sur les boussoles)
 
 À chaque fois que vous complétez une ligne ou une colonne de votre carnet, vous écrivez une **Publication** <pub/> : elles rapportent <vp/> 5 points.
-*Essayez de complétez la ligne des Mammifères et la colonne Océanie dans cette partie !*
+*Essayez de compléter la ligne des Mammifères et la colonne Océanie dans cette partie !*
 (focus sur la ligne des Mammifères, la colonne Océanie, et les publications)
 
 La partie s'arrête quand la dernière tuile de la pioche est posée sur le plateau : chaque naturaliste aura joué **12 tours**.
