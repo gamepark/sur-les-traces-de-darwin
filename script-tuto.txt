@@ -1,0 +1,121 @@
+Code le tutoriel de Sur les traces de Darwin.
+Partie à 2 joueurs : le joueur (premier joueur, il détient le jeton Darwin) contre un adversaire joué par le bot. Sans l'extension Correspondances.
+Fais une distribution aléatoire, sauf pour les tuiles et les Théories nécessaires au scénario des 4 premiers tours du joueur.
+Les coups de l'adversaire sont imposés pendant le scénario : le Beagle doit se trouver à l'endroit prévu à chaque tour du joueur.
+Améliore les textes ci-dessous à partir des règles, et ajoute du gras et des icones.
+
+Mise en place imposée (x = colonne, y = ligne du plateau Voyage ; le Beagle part de la case 1, au-dessus de la colonne du milieu) :
+- (1,0) Koala ; (0,1) Lion ; (2,1) Tigre du Bengale ; (2,2) Kangourou roux ;
+- 1re tuile de la pioche : Conrad Martens (elle remplira la case (1,0)) ;
+- Théorie du carnet du joueur : Instinct (Océanie) ; parmi les Théories exposées : De la variation des espèces à l'état de nature (Mammifères) ;
+- les autres cases et le reste de la pioche : au hasard, sans autre Kangourou roux, Koala ni Conrad Martens accessibles avant la fin du scénario.
+
+Bienvenue sur le tutoriel de Sur les traces de Darwin !
+
+1856 : Charles Darwin écrit *De l'origine des espèces*. Vous êtes un jeune naturaliste embarqué sur le Beagle pour l'aider à achever son œuvre.
+Étudiez des animaux, menez des relevés cartographiques, publiez vos découvertes et développez des Théories : celui qui marque le plus de **points de victoire** <vp/> l'emporte.
+
+Voici le **plateau Voyage** : 9 tuiles, animaux et personnages, entourées par la route du **Beagle**.
+(focus sur le plateau Voyage et le Beagle)
+
+Et voici votre **carnet** : 16 cases, une **colonne par écosystème** (Amérique, Afrique, Asie, Océanie) et une **ligne par classe** (Oiseaux, Mammifères, Reptiles, Arthropodes).
+Vous commencez avec un <guide/> **guide**, une <theory/> **Théorie**, et le <darwin/> **jeton Darwin**.
+(focus sur le carnet du joueur)
+
+À votre tour, prenez **l'une des 3 tuiles face au Beagle**, dans la colonne ou la ligne devant lui.
+(focus sur les 3 tuiles de la colonne du milieu)
+
+Étudiez le **Koala**.
+(Koala, distance 1)
+
+Le Koala va dans votre carnet, sur la case de son écosystème (Océanie) et de sa classe (Mammifère).
+Le chiffre dans le laurier est sa **Découverte** : <vp/> 2 points en fin de partie, tant qu'il n'est pas recouvert.
+(focus sur le Koala dans le carnet)
+
+Le Beagle avance maintenant en suivant les flèches, d'autant de cases que la **distance** de la tuile prise : 1 pour la plus proche de lui, 2 pour celle du milieu, 3 pour la plus éloignée.
+Ici, le Beagle avance d'**1 case**.
+(focus sur le Beagle et la case où il arrive)
+
+Une tuile de la pioche remplit ensuite la case vide.
+(voyage automatique, la tuile Conrad Martens arrive en (1,0))
+
+À votre adversaire de jouer.
+(l'adversaire étudie le Tigre du Bengale, distance 2 : le Beagle avance de 2 cases, case 4, à droite de la ligne du milieu)
+
+Le Tigre du Bengale porte une **couronne** : c'est un **animal emblématique**.
+En l'étudiant, votre adversaire vous a pris le <darwin/> jeton Darwin ! Celui qui le détient en fin de partie marque <vp/> 2 points.
+(focus sur le jeton Darwin, dans le carnet de l'adversaire)
+
+À vous ! Le Beagle fait maintenant face à la ligne du milieu.
+Étudiez le **Lion**.
+(Lion, distance 3)
+
+Le Lion vous fait faire un **relevé** : vous prenez une <compass/> **boussole**.
+En fin de partie, chaque <map/> visible dans votre carnet rapporte autant de points que vous avez de boussoles : collectionnez les deux !
+*Vous pouvez avoir au plus 5 <compass/>. Les <map/> ne sont pas limitées.*
+(focus sur la boussole dans le carnet, et sur le rappel « La cartographie »)
+
+Distance 3 : le Beagle avance de 3 cases.
+Plus la tuile est loin, plus le Beagle avance : votre choix impacte les options de votre adversaire.
+(voyage automatique : case 7, sous la colonne du milieu)
+
+(l'adversaire prend la tuile la plus proche, en (1,2), distance 1 : le Beagle va en case 8, sous la colonne de gauche)
+
+Regardez le **Kangourou roux**, en bas à droite du plateau : il n'est pas face au Beagle…
+Mais vous avez un <guide/> **guide** ! Au début de votre tour, il vous permet, au choix :
+- de **Naviguer** : avancer ou reculer le Beagle d'une case ;
+- de **Sonder** : remettre les 3 tuiles face au Beagle sous la pioche et en révéler 3 nouvelles.
+*Vous pouvez utiliser un seul guide par tour.*
+(focus sur le Kangourou roux et sur le guide du joueur)
+
+Naviguez **en avant**.
+(le Beagle passe en case 9, à gauche de la ligne du bas : le Kangourou roux est à distance 3)
+
+Étudiez le **Kangourou roux**.
+(Kangourou roux, distance 3)
+
+Le Kangourou roux est un animal emblématique : vous reprenez le <darwin/> jeton Darwin. Et il vous donne une 2e <compass/> boussole.
+(le jeton Darwin revient, 2e boussole)
+
+C'est un Mammifère d'Océanie, comme le Koala : il le **recouvre**.
+Vous perdez les <vp/> 2 points de Découverte du Koala, mais recouvrir un animal vous permet de **développer une Théorie** !
+(focus sur la pile Kangourou roux / Koala)
+
+Chaque Théorie est un chapitre de *L'Origine des espèces*, qui rapporte des points en fin de partie.
+Votre première Théorie, **Instinct**, rapporte <vp/> 1 point pour chaque animal d'Océanie étudié (le Koala compte, même recouvert) !
+(focus sur la Théorie Instinct du joueur)
+
+Vous pouvez prendre l'un des 4 Théories visibles, ou celle du dessus d'une pioche, au hasard.
+Prenez **De la variation des espèces à l'état de nature** : <vp/> 1 point par Mammifère, et vous en avez déjà 3.
+(la Théorie Mammifères exposée ; la rangée est complétée)
+(voyage automatique : distance 3, le Beagle va en case 0, au-dessus de la colonne de gauche)
+(l'adversaire prend la tuile en (0,0), distance 1 : le Beagle va en case 1, au-dessus de la colonne du milieu)
+
+Face au Beagle, il n'y a pas que des animaux : voici **Conrad Martens**, le peintre du Beagle.
+Au lieu d'étudier un animal, vous pouvez vous **inspirer d'un personnage** : il va à gauche de votre carnet, et vous donne son effet.
+Vous ne pouvez vous inspirer que de **3 personnages** au maximum.
+Inspirez-vous de Conrad Martens.
+(Conrad Martens, distance 1)
+
+Conrad Martens engage un nouveau <guide/> guide, et porte une icône **Carte** : avec vos 2 <compass/> boussoles, il vous rapporte déjà <vp/> 2 points.
+(focus sur Conrad Martens dans le carnet et sur les boussoles)
+
+À chaque fois que vous complétez une ligne ou une colonne de votre carnet, vous écrivez une **Publication** <pub/> : elles rapportent <vp/> 5 points.
+*Essayez de complétez la ligne des Mammifères et la colonne Océanie dans cette partie !*
+(focus sur la ligne des Mammifères, la colonne Océanie, et les publications)
+
+La partie s'arrête quand la dernière tuile de la pioche est posée sur le plateau : chaque naturaliste aura joué **12 tours**.
+Vous marquez alors :
+- les **Découvertes** des tuiles visibles ;
+- la **Carte** : vos boussoles × les icônes Carte visibles ;
+- vos **Publications** ;
+- vos **Théories** ;
+- 2 points pour le **jeton Darwin**.
+En cas d'égalité, le plus de Théories l'emporte.
+(focus sur le panneau de score du joueur)
+
+Le saviez-vous ? Vous pouvez **cliquer sur une tuile**, une Théorie, un jeton ou le carnet pour afficher son aide, et ce qu'il vous rapporte en ce moment.
+
+Vous connaissez maintenant tout ce qu'il faut pour achever le voyage.
+À vous de jouer : les choix vous appartiennent pour le reste de la partie. Bon voyage, naturaliste !
+(fin du tutoriel scénarisé : le joueur joue librement à partir de son 5e tour, l'adversaire est joué par le bot)
