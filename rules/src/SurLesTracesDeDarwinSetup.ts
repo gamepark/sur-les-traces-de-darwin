@@ -80,6 +80,8 @@ export class SurLesTracesDeDarwinSetup extends MaterialGameSetup<PlayerColor, Ma
     this.material(MaterialType.Publication).createItems(
       Array.from({ length: PUBLICATIONS }, (_, i) => ({ id: i + 1, location: { type: LocationType.PublicationSupply } }))
     )
+    // Each Publication has its own illustration: a naturalist writes the one on top of a shuffled pile
+    this.material(MaterialType.Publication).shuffle()
     const guides = this.material(MaterialType.Guide).deck()
     for (const player of this.players) {
       guides.dealOne({ type: LocationType.GuideSpace, player })

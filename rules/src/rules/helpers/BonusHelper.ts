@@ -73,10 +73,12 @@ export class BonusHelper extends NotebookHelper {
   }
 
   writePublication() {
-    return this.material(MaterialType.Publication)
-      .location(LocationType.PublicationSupply)
-      .limit(1)
-      .moveItems({ type: LocationType.PublicationSpace, player: this.player })
+    return this.publicationSupply.deal({ type: LocationType.PublicationSpace, player: this.player }, 1)
+  }
+
+  /** The pile of Publications, shuffled at setup: the one on top is written first */
+  get publicationSupply() {
+    return this.material(MaterialType.Publication).location(LocationType.PublicationSupply).deck()
   }
 
   takeEnvelope(): MaterialMove[] {
@@ -108,12 +110,7 @@ export class BonusHelper extends NotebookHelper {
         regular++
       }
     }
-    moves.push(
-      ...this.material(MaterialType.Publication)
-        .location(LocationType.PublicationSupply)
-        .limit(regular)
-        .moveItems({ type: LocationType.PublicationSpace, player: this.player })
-    )
+    moves.push(...this.publicationSupply.deal({ type: LocationType.PublicationSpace, player: this.player }, regular))
     return { moves, bonuses }
   }
 
