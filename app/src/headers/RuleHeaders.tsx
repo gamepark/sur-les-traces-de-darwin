@@ -80,7 +80,7 @@ export const CorrespondenceHeader = () => {
   return (
     <Trans
       i18nKey="header.correspondence.me"
-      defaults="Send a Correspondence: a Character for 2 Envelopes, an Animal for 3, or <pass>end your turn</pass>"
+      defaults="Send a Correspondence or <pass>end your turn</pass>"
       components={{ pass: <PlayMoveButton move={pass} /> }}
     />
   )

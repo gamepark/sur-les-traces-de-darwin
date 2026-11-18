@@ -30,12 +30,28 @@ import { animalFacts, characterFacts } from './tileFacts'
 /** The help of an Animal or a Character tile: what it brings now, what it is worth at the end, what it changes for me */
 export const TileHelp: FC<MaterialHelpProps> = ({ item, itemIndex, closeDialog }) => {
   const tile = item.id as Tile | undefined
-  if (tile === undefined) return <HiddenTileHelp />
+  if (tile === undefined) return isEnglandPile(item.location?.type) ? <FaceDownPileTileHelp /> : <HiddenTileHelp />
   const actions = <TileActions itemIndex={itemIndex} character={isCharacter(tile)} closeDialog={closeDialog} />
   return isCharacter(tile) ? (
     <CharacterHelp tile={tile} owner={item.location?.player} actions={actions} />
   ) : (
     <AnimalHelp tile={tile} location={item.location} actions={actions} />
+  )
+}
+
+const isEnglandPile = (type?: LocationType) => type === LocationType.EnglandCharacterPile || type === LocationType.EnglandAnimalPile
+
+/** Correspondances: a tile under the top of a pile of the England board lies face down until the end of the turn */
+const FaceDownPileTileHelp: FC = () => {
+  const { t } = useTranslation()
+  return (
+    <SpecimenSheet title={t('help.pile-tile', 'A face-down tile')}>
+      <SheetSection title={t('help.tile-deck.when', 'During the game')}>
+        <SheetLine>
+          {t('help.pile-tile.text', 'The tiles under the top of a pile lie face down. The one left on top by a Correspondence is turned face up at the end of the turn.')}
+        </SheetLine>
+      </SheetSection>
+    </SpecimenSheet>
   )
 }
 

@@ -21,4 +21,6 @@ appliqués en attendant une réponse.
 
 ## Questions
 
-Aucune question ouverte.
+1. **Observation : dans quel ordre les 3 tuiles vont-elles sous la pioche ?** Le livret anglais dit « in any order »
+   (le joueur choisit), la règle française ne dit rien. En attendant, elles y vont dans l'ordre où elles étaient face
+   au Beagle (choix 2 ci-dessus). Si le joueur doit choisir l'ordre, l'Observation demandera un choix de plus.

@@ -7,6 +7,8 @@ import { getBeagleOutside, getBeagleSpaceCoordinates } from '../locators/TableLa
 import beagle from '../images/tokens/beagle.webp'
 import guide from '../images/tokens/guide-1.jpg'
 import { BeagleHelp } from './help/TokenHelps'
+import { guideIcon } from './guideIcon'
+import { ProbeSeal } from './ProbeSeal'
 import { SealButton } from './SealButton'
 
 /** The Beagle figure (42 mm, its wood shadow baked in the image) shown at 80 %, to sail between the grid and the Theories */
@@ -28,7 +30,7 @@ export class BeagleDescription extends TokenDescription {
     return visibleBackCss
   }
 
-  /** Use a Guide (rulebook p. 9): Sail one space back or forward (a button on each space), or Probe the 3 facing tiles */
+  /** Use a Guide (rulebook p. 9): Sail one space back or forward (a button on each space), or Probe the 3 facing tiles, once confirmed */
   getItemMenu(item: MaterialItem, context: ItemContext, legalMoves: MaterialMove[]) {
     const sails = legalMoves.filter(isMoveItemType(MaterialType.Beagle))
     const probe = legalMoves.find(isMoveItemTypeAtOnce(MaterialType.Tile))
@@ -46,11 +48,7 @@ export class BeagleDescription extends TokenDescription {
             </SealButton>
           )
         })}
-        {probe && (
-          <SealButton move={probe} x={outside.x * 3.2} y={outside.y * 2.6} labelPosition={outside.x < 0 ? 'left' : 'right'} label={<Trans i18nKey="button.probe" defaults="Probe" />}>
-            <img src={guide} css={guideIcon} alt="" />
-          </SealButton>
-        )}
+        {probe && <ProbeSeal move={probe} x={outside.x * 3.2} y={outside.y * 2.6} labelPosition={outside.x < 0 ? 'left' : 'right'} />}
       </>
     )
   }
@@ -73,13 +71,6 @@ const visibleBackCss = css`
   && *::after {
     backface-visibility: visible;
   }
-`
-
-/** The Guide portrait is an oval printed on a JPG: the ellipse is drawn by the CSS */
-const guideIcon = css`
-  height: 1.05em;
-  border-radius: 50%;
-  box-shadow: 0 0 0 0.06em #f3c9a0;
 `
 
 export const beagleDescription = new BeagleDescription()

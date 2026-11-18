@@ -63,13 +63,13 @@ export class AnimalSpaceLocator extends OnNotebookLocator {
 }
 
 /**
- * Correspondances expansion: a Classification token lies on the bottom right corner of its space, over the tiles; the
- * Character token on the first character space
+ * Correspondances expansion: a Classification token lies on the right edge of its space, over the tiles, above the
+ * victory points printed on the bottom right corner of the animal; the Character token on the first character space
  */
 export class ClassificationSpaceLocator extends OnNotebookLocator {
   getPositionOnParent(location: Location) {
     if (location.x === undefined) return { x: 14.4, y: 20.5 }
-    return { x: animalColumns[location.x] + 4.4, y: animalRows[location.y!] + 6.2 }
+    return { x: animalColumns[location.x] + 4.4, y: animalRows[location.y!] + 0.5 }
   }
 
   getItemCoordinates() {

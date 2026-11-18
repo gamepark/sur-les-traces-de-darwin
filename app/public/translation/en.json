@@ -8,6 +8,8 @@
   "header.voyage": "Voyage of the Beagle",
   "button.sail": "Sail",
   "button.probe": "Probe",
+  "probe.confirm": "Spend a Guide to put the 3 tiles facing the Beagle under the draw pile? 3 new tiles take their place.",
+  "probe.cancel": "Cancel",
   "button.study": "Study",
   "button.inspire": "Take inspiration",
   "button.take-theory": "Take",
@@ -402,7 +404,7 @@
   "header.study.me.correspondence": "Study an animal or take inspiration from a character facing the Beagle, or send a Correspondence",
   "header.bonus": "{player} takes the bonuses",
   "header.correspondence": "{player} may send a Correspondence",
-  "header.correspondence.me": "Send a Correspondence: a Character for 2 Envelopes, an Animal for 3, or <pass>end your turn</pass>",
+  "header.correspondence.me": "Send a Correspondence or <pass>end your turn</pass>",
   "header.swap-theory": "{player} may swap a Theory with one on display",
   "header.swap-theory.me": "Emma Darwin: take a Theory on display to swap it with one of yours, or <pass>swap none</pass>",
   "header.swap-theory.give": "Put one of your Theories in its place on the display",
@@ -458,5 +460,7 @@
   "help.advanced-publication.bonus": "When you take it",
   "help.icons.emblematic.england": "Crown (Move): move the <darwin/> to the next space of the <england>England board</england> and resolve the bonus of the space it lands on.",
   "help.and": "and",
-  "help.rule": "Rule"
+  "help.rule": "Rule",
+  "help.pile-tile": "A face-down tile",
+  "help.pile-tile.text": "The tiles under the top of a pile lie face down. The one left on top by a Correspondence is turned face up at the end of the turn."
 }

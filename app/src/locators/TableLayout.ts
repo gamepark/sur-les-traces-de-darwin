@@ -117,6 +117,12 @@ export const getBeagleSpaceCoordinates = (space: number, context: MaterialContex
   }
 }
 
+/** The corner of the board the Beagle rounds when it sails from a side (0 above, 1 right, 2 below, 3 left) to the next one */
+export const getBeagleCorner = (side: number, context: MaterialContext) => {
+  const [x, y] = [[9.55, -7.25], [9.55, 10.24], [-8.29, 10.24], [-8.29, -7.25]][side % 4]
+  return { ...onJourneyBoard({ x, y }, context), z: 0.5 }
+}
+
 /** From a Beagle space, the side away from the grid */
 export const getBeagleOutside = (space: number) => [{ x: 0, y: -1 }, { x: 1, y: 0 }, { x: 0, y: 1 }, { x: -1, y: 0 }][Math.floor(space / 3)]
 
