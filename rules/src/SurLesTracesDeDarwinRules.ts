@@ -14,6 +14,7 @@ import { BonusRule } from './rules/BonusRule'
 import { CorrespondenceRule } from './rules/CorrespondenceRule'
 import { DevelopTheoryRule } from './rules/DevelopTheoryRule'
 import { EndTurnRule } from './rules/EndTurnRule'
+import { hideItemIdFaceDown } from './rules/helpers/EnglandHelper'
 import { ScoreHelper } from './rules/helpers/ScoreHelper'
 import { ReturnTheoryRule } from './rules/ReturnTheoryRule'
 import { RuleId } from './rules/RuleId'
@@ -43,7 +44,11 @@ export class SurLesTracesDeDarwinRules
   }
 
   hidingStrategies = {
-    [MaterialType.Tile]: { [LocationType.TileDeck]: hideItemId },
+    [MaterialType.Tile]: {
+      [LocationType.TileDeck]: hideItemId,
+      [LocationType.EnglandCharacterPile]: hideItemIdFaceDown,
+      [LocationType.EnglandAnimalPile]: hideItemIdFaceDown
+    },
     [MaterialType.Theory]: { [LocationType.TheoryDeck]: hideItemId },
     [MaterialType.Classification]: { [LocationType.ClassificationBag]: hideItemId }
   }

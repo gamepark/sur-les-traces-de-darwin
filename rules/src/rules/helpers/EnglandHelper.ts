@@ -1,4 +1,4 @@
-import { MaterialGame, MaterialMove, MaterialRulesPart } from '@gamepark/rules-api'
+import { HidingStrategy, MaterialGame, MaterialMove, MaterialRulesPart } from '@gamepark/rules-api'
 import { LocationType } from '../../material/LocationType'
 import { MaterialType } from '../../material/MaterialType'
 import { PlayerColor } from '../../PlayerColor'
@@ -16,6 +16,9 @@ export const DARWIN_SPACES = 4
 export const englandPiles = [1, 2]
 
 export const correspondenceCost = (pile: LocationType) => (pile === LocationType.EnglandCharacterPile ? CHARACTER_COST : ANIMAL_COST)
+
+/** A tile face down under the top of a pile of the England board (rotation) is known by no one */
+export const hideItemIdFaceDown: HidingStrategy = (item) => (item.location.rotation ? ['id'] : [])
 
 /** The bonus of each space of the Darwin token, clockwise from the starting space (rules p. 5) */
 export const DarwinSpaceBonuses: Bonus[][] = [
@@ -44,6 +47,19 @@ export class EnglandHelper extends MaterialRulesPart<PlayerColor, MaterialType, 
   /** The tiles on top of the two piles of a kind, the only ones that can be taken */
   topTiles(type: LocationType) {
     return this.material(MaterialType.Tile).index(englandPiles.flatMap((id) => this.pile(type, id).limit(1).getIndexes()))
+  }
+
+  /**
+   * The tiles under the top of a pile lie face down: one left on top by a correspondence is turned face up at the end
+   * of the naturalist's turn, not at once
+   */
+  revealTops(): MaterialMove[] {
+    if (!this.isPlayed) return []
+    return [LocationType.EnglandCharacterPile, LocationType.EnglandAnimalPile].flatMap((type) =>
+      this.topTiles(type)
+        .filter((item) => !!item.location.rotation)
+        .rotateItems(undefined)
+    )
   }
 
   get darwin() {

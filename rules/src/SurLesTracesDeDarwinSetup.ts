@@ -94,16 +94,14 @@ export class SurLesTracesDeDarwinSetup extends MaterialGameSetup<PlayerColor, Ma
   /**
    * Correspondances rules p. 2: the 10 Characters in 2 face-up piles, 6 Animals in 2 face-up piles, 8 of the 9 advanced
    * Publications at random, the Envelopes and the Classifications in the bag. Returns the animals of the piles.
+   * Only the tile on top of a pile shows, as at the table: the tiles under it lie face down (rotation), see
+   * EnglandHelper.revealTops.
    */
   setupEngland(): Tile[] {
     const characters = shuffle(getEnumValues(Tile).filter(isCharacter))
-    characters.forEach((id, index) =>
-      this.material(MaterialType.Tile).createItem({ id, location: { type: LocationType.EnglandCharacterPile, id: index < ENGLAND_CHARACTERS ? 1 : 2 } })
-    )
+    characters.forEach((id, index) => this.createPileTile(id, LocationType.EnglandCharacterPile, index, ENGLAND_CHARACTERS))
     const animals = shuffle(getEnumValues(Tile).filter((tile) => !isCharacter(tile))).slice(0, 2 * ENGLAND_ANIMALS)
-    animals.forEach((id, index) =>
-      this.material(MaterialType.Tile).createItem({ id, location: { type: LocationType.EnglandAnimalPile, id: index < ENGLAND_ANIMALS ? 1 : 2 } })
-    )
+    animals.forEach((id, index) => this.createPileTile(id, LocationType.EnglandAnimalPile, index, ENGLAND_ANIMALS))
     shuffle(getEnumValues(AdvancedPublication))
       .slice(0, ADVANCED_PUBLICATION_SLOTS)
       .forEach((id, x) => this.material(MaterialType.AdvancedPublication).createItem({ id, location: { type: LocationType.AdvancedPublicationSlot, x } }))
@@ -113,6 +111,12 @@ export class SurLesTracesDeDarwinSetup extends MaterialGameSetup<PlayerColor, Ma
     )
     this.material(MaterialType.Classification).shuffle()
     return animals
+  }
+
+  /** The index-th tile of 2 piles of the given size: the last one of a pile is laid on top, face up */
+  createPileTile(id: Tile, type: LocationType, index: number, size: number) {
+    const onTop = index % size === size - 1
+    this.material(MaterialType.Tile).createItem({ id, location: { type, id: index < size ? 1 : 2, rotation: onTop ? undefined : true } })
   }
 
   start() {

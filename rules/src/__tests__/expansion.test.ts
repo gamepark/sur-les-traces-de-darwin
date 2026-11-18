@@ -143,6 +143,43 @@ describe('Send a correspondence', () => {
   })
 })
 
+describe('Face-down tiles of the England piles', () => {
+  const faceUp = (rules: SurLesTracesDeDarwinRules, type: LocationType, id: number) =>
+    new EnglandHelper(rules.game)
+      .pile(type, id)
+      .getItems()
+      .map((item) => !item.location.rotation)
+
+  it('only the top tile of each pile is face up, and no one knows the others', () => {
+    const rules = newRules()
+    for (const type of [LocationType.EnglandCharacterPile, LocationType.EnglandAnimalPile]) {
+      for (const id of [1, 2]) {
+        const [top, ...under] = faceUp(rules, type, id)
+        expect(top).toBe(true)
+        expect(under.every((up) => !up)).toBe(true)
+      }
+    }
+    const view = new SurLesTracesDeDarwinRules(JSON.parse(JSON.stringify(rules.game))).getView(Blue)
+    const pileTiles = new SurLesTracesDeDarwinRules(view).material(MaterialType.Tile).location(LocationType.EnglandCharacterPile)
+    expect(pileTiles.getItems().filter((item) => item.id !== undefined)).toHaveLength(2)
+  })
+
+  it('the tile left on top by a correspondence is turned face up at the end of the turn', () => {
+    const rules = newRules()
+    giveEnvelopes(rules, 2)
+    takeTile(rules, putFacing(rules, Tile.GiantPanda))
+    const character = rules.getLegalMoves(Blue).filter(isMoveItemType(MaterialType.Tile))[0]
+    const pile = rules.material(MaterialType.Tile).getItem(character.itemIndex).location.id as number
+    playMove(rules, character)
+    if (rules.game.rule?.player === Blue) {
+      expect(faceUp(rules, LocationType.EnglandCharacterPile, pile)[0]).toBe(false)
+    }
+    finishTurn(rules)
+    expect(rules.game.rule).toMatchObject({ id: RuleId.Study, player: PlayerColor.Green })
+    expect(faceUp(rules, LocationType.EnglandCharacterPile, pile)).toEqual([true, false, false, false])
+  })
+})
+
 describe('Advanced Publications', () => {
   it('the first to complete an animal class takes its advanced Publication and its bonus', () => {
     const rules = newRules()
