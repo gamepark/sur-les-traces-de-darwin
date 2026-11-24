@@ -1,5 +1,5 @@
 import { MaterialGame } from '@gamepark/rules-api'
-import { AdvancedPublication, AdvancedPublicationDescriptions } from '../../material/AdvancedPublication'
+import { AdvancedPublicationDescriptions, isAdvancedPublication } from '../../material/AdvancedPublication'
 import { CLASSIFICATION_VP } from '../../material/Classification'
 import { Theory, TheoryDescriptions, TheoryScoring, Quarter } from '../../material/Theory'
 import { TileDescriptions, Tile } from '../../material/Tile'
@@ -44,13 +44,12 @@ export class ScoreHelper extends NotebookHelper {
 
   /** 5 VP a Publication, and the value of each advanced Publication (Correspondances rules p. 7) */
   get publicationsScore() {
-    const advanced = this.advancedPublications.getItems<AdvancedPublication>().reduce((sum, item) => sum + AdvancedPublicationDescriptions[item.id].vp, 0)
-    return this.publications.length * PUBLICATION_VP + advanced
+    return this.publications.getItems<number>().reduce((sum, item) => sum + (isAdvancedPublication(item.id) ? AdvancedPublicationDescriptions[item.id].vp : PUBLICATION_VP), 0)
   }
 
   /** The Publications of both kinds, counted by Chapter XV */
   get publicationCount() {
-    return this.publications.length + this.advancedPublications.length
+    return this.publications.length
   }
 
   /** Correspondances rules p. 7: 2 VP for each Classification token validated */

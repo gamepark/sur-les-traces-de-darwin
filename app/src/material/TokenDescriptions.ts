@@ -30,7 +30,18 @@ import publication13 from '../images/tokens/publication-13.webp'
 import publication14 from '../images/tokens/publication-14.webp'
 import publication15 from '../images/tokens/publication-15.webp'
 import publication16 from '../images/tokens/publication-16.webp'
-import { CompassHelp, DarwinTokenHelp, GuideHelp, PublicationHelp } from './help/TokenHelps'
+import advancedPublication1 from '../images/tokens/advanced-publication-1.webp'
+import advancedPublication2 from '../images/tokens/advanced-publication-2.webp'
+import advancedPublication3 from '../images/tokens/advanced-publication-3.webp'
+import advancedPublication4 from '../images/tokens/advanced-publication-4.webp'
+import advancedPublication5 from '../images/tokens/advanced-publication-5.webp'
+import advancedPublication6 from '../images/tokens/advanced-publication-6.webp'
+import advancedPublication7 from '../images/tokens/advanced-publication-7.webp'
+import advancedPublication8 from '../images/tokens/advanced-publication-8.webp'
+import advancedPublication9 from '../images/tokens/advanced-publication-9.webp'
+import { AdvancedPublication, isAdvancedPublication } from '@gamepark/sur-les-traces-de-darwin/material/AdvancedPublication'
+import { CompassHelp, DarwinTokenHelp, GuideHelp } from './help/TokenHelps'
+import { PublicationHelp } from './help/PublicationHelp'
 import { snapOnViewChange } from './snapOnViewChange'
 
 /**
@@ -108,9 +119,23 @@ export class PublicationDescription extends TokenDescription {
     13: publication13,
     14: publication14,
     15: publication15,
-    16: publication16
+    16: publication16,
+    [AdvancedPublication.RedPanda]: advancedPublication1,
+    [AdvancedPublication.ChileanFlamingo]: advancedPublication2,
+    [AdvancedPublication.CoconutCrab]: advancedPublication3,
+    [AdvancedPublication.AfricanFishEagle]: advancedPublication4,
+    [AdvancedPublication.TitanBeetle]: advancedPublication5,
+    [AdvancedPublication.CrocodileMonitor]: advancedPublication6,
+    [AdvancedPublication.SouthIslandTakahe]: advancedPublication7,
+    [AdvancedPublication.FrillNeckedLizard]: advancedPublication8,
+    [AdvancedPublication.TasmanianDevil]: advancedPublication9
   }
   transparency = true
+
+  /** The advanced Publications of Correspondances are printed a little larger */
+  getSize(id: number) {
+    return isAdvancedPublication(id) ? { width: 3.4, height: 2.92 } : { width: this.width, height: this.height }
+  }
 }
 
 export class DarwinTokenDescription extends TokenDescription {

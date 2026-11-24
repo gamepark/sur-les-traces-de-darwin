@@ -2,10 +2,11 @@ import { Bonus } from '../rules/Bonus'
 
 /**
  * The 9 advanced Publication tokens of the Correspondances expansion (rules p. 7-8), named after their drawing. 8 of
- * them are placed at random on the England board, one for each animal class and each ecosystem.
+ * them are placed at random on the England board, one for each animal class and each ecosystem. They are Publications
+ * (MaterialType.Publication), numbered after the 16 of the base game: see isAdvancedPublication.
  */
 export enum AdvancedPublication {
-  RedPanda = 1,
+  RedPanda = 17,
   ChileanFlamingo,
   CoconutCrab,
   AfricanFishEagle,
@@ -17,6 +18,9 @@ export enum AdvancedPublication {
 }
 
 export type AdvancedPublicationDescriptor = { vp: number; bonuses: Bonus[] }
+
+/** A Publication of the Correspondances expansion: the ones of the base game are numbered 1 to 16 */
+export const isAdvancedPublication = (id: number | undefined): id is AdvancedPublication => id !== undefined && id >= AdvancedPublication.RedPanda
 
 export const AdvancedPublicationDescriptions: Record<AdvancedPublication, AdvancedPublicationDescriptor> = {
   [AdvancedPublication.RedPanda]: { vp: 1, bonuses: [Bonus.Correspondence, Bonus.Correspondence] },

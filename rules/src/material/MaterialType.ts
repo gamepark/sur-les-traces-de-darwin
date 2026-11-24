@@ -11,6 +11,5 @@ export enum MaterialType {
   // Correspondances expansion
   EnglandBoard,
   Envelope,
-  Classification,
-  AdvancedPublication
+  Classification
 }

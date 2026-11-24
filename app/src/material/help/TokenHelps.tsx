@@ -1,4 +1,3 @@
-import { LocationType } from '@gamepark/sur-les-traces-de-darwin/material/LocationType'
 import { MaterialType } from '@gamepark/sur-les-traces-de-darwin/material/MaterialType'
 import { MaterialHelpProps, usePlayerId, usePlayerName, useRules } from '@gamepark/react-game'
 import { PlayerColor } from '@gamepark/sur-les-traces-de-darwin/PlayerColor'
@@ -17,7 +16,7 @@ import { GuideActions } from './HelpActions'
 import { pieceIcons } from './PieceIcons'
 import { TileIconLink } from './TileIconLink'
 import { PieceLink } from './HelpLink'
-import { ChartRule, CompassRule, GuideRule, PublicationRule, PublicationScoreRule } from './RuleLines'
+import { ChartRule, CompassRule, GuideRule } from './RuleLines'
 import { SheetIcon, SheetLine, SheetSection, SpecimenSheet } from './SpecimenSheet'
 
 /** The helps of the tokens and of the Beagle: what they do, their limit, what they are worth for me now */
@@ -69,25 +68,6 @@ export const CompassHelp: FC<MaterialHelpProps> = ({ item }) => {
       </SheetSection>
       <SheetSection title={t('help.at-the-end', 'At the end of the game')}>
         <ChartRule now={score && t('help.chart.score', { defaultValue: 'Now: {vp} VP.', vp: score.chart })} />
-      </SheetSection>
-    </SpecimenSheet>
-  )
-}
-
-export const PublicationHelp: FC<MaterialHelpProps> = ({ item }) => {
-  const { t } = useTranslation()
-  const { rules, notebook } = useReader(item.location?.player)
-  const supply = rules.material(MaterialType.Publication).location(LocationType.PublicationSupply).length
-  return (
-    <SpecimenSheet
-      title={t('help.publication.title', 'Publication')}
-      subtitle={t('help.publication.supply', { defaultValue: '{count, plural, =0 {No Publication left on the board} one {# Publication left on the board} other {# Publications left on the board}}', count: supply })}
-      story={t('help.publication.story', 'Your findings, published in the journals of the Royal Society of London.')}>
-      <SheetSection title={t('help.publication.write', 'Write a Publication')}>
-        <PublicationRule now={notebook && t('help.publication.count', { defaultValue: 'You wrote {count}.', count: notebook.publications.length })} />
-      </SheetSection>
-      <SheetSection title={t('help.at-the-end', 'At the end of the game')}>
-        <PublicationScoreRule />
       </SheetSection>
     </SpecimenSheet>
   )

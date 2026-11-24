@@ -119,7 +119,7 @@ export const CorrespondencesPopup: FC = () => {
               components={icons}
             />
           </span>
-          <PieceGallery type={MaterialType.AdvancedPublication} ids={getEnumValues(AdvancedPublication)} />
+          <PieceGallery type={MaterialType.Publication} ids={getEnumValues(AdvancedPublication)} />
         </SheetLine>
       </SheetSection>
     </SpecimenSheet>

@@ -50,7 +50,7 @@ describe('Correspondances setup', () => {
     expect(tiles.location((l) => l.type === LocationType.TileDeck || l.type === LocationType.JourneySpace).getItems<Tile>().some((item) => isCharacter(item.id))).toBe(false)
     expect(new Set(tiles.getItems().map((item) => item.id)).size).toBe(tiles.length)
     expect(rules.material(MaterialType.DarwinToken).getItem()!.location).toMatchObject({ type: LocationType.DarwinSpace, x: 0 })
-    expect(rules.material(MaterialType.AdvancedPublication).location(LocationType.AdvancedPublicationSlot)).toHaveLength(8)
+    expect(rules.material(MaterialType.Publication).location(LocationType.AdvancedPublicationSlot)).toHaveLength(8)
     expect(rules.material(MaterialType.Classification).location(LocationType.ClassificationBag)).toHaveLength(17)
     expect(rules.material(MaterialType.Envelope).getQuantity()).toBe(18)
     expect(rules.material(MaterialType.Compass).getQuantity()).toBe(21)
@@ -186,12 +186,13 @@ describe('Advanced Publications', () => {
     for (const x of [0, 2, 3]) {
       playMove(rules, rules.material(MaterialType.Tile).createItem({ id: Tile.HyacinthMacaw, location: { type: LocationType.AnimalSpace, player: Blue, x, y: 0, z: 0 } }))
     }
-    const advanced = rules.material(MaterialType.AdvancedPublication).location((l) => l.type === LocationType.AdvancedPublicationSlot && l.x === 0).getItem<AdvancedPublication>()!
+    const advanced = rules.material(MaterialType.Publication).location((l) => l.type === LocationType.AdvancedPublicationSlot && l.x === 0).getItem<AdvancedPublication>()!
     takeTile(rules, putFacing(rules, Tile.GreyParrot))
     finishTurn(rules)
     const notebook = new NotebookHelper(rules.game, Blue)
     expect(notebook.advancedPublications.getItems().map((item) => item.id)).toEqual([advanced.id])
-    expect(notebook.publications).toHaveLength(0)
+    // The advanced Publication is the only Publication of the notebook: no regular one is written instead
+    expect(notebook.publications).toHaveLength(1)
     expect(new ScoreHelper(rules.game, Blue).publicationsScore).toBe(AdvancedPublicationDescriptions[advanced.id].vp)
   })
 })

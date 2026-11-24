@@ -1,5 +1,6 @@
 import { Location, MaterialGame, MaterialRulesPart } from '@gamepark/rules-api'
 import { LocationType } from '../../material/LocationType'
+import { isAdvancedPublication } from '../../material/AdvancedPublication'
 import { MaterialType } from '../../material/MaterialType'
 import { isCharacter, Tile, TileDescriptions } from '../../material/Tile'
 import { PlayerColor } from '../../PlayerColor'
@@ -77,12 +78,13 @@ export class NotebookHelper extends MaterialRulesPart<PlayerColor, MaterialType,
     return this.compasses.getQuantity()
   }
 
+  /** The Publications written, advanced ones included */
   get publications() {
     return this.material(MaterialType.Publication).location(LocationType.PublicationSpace).player(this.player)
   }
 
   get advancedPublications() {
-    return this.material(MaterialType.AdvancedPublication).location(LocationType.PublicationSpace).player(this.player)
+    return this.publications.id<number>(isAdvancedPublication)
   }
 
   get classifications() {

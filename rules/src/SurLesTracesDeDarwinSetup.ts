@@ -104,7 +104,7 @@ export class SurLesTracesDeDarwinSetup extends MaterialGameSetup<PlayerColor, Ma
     animals.forEach((id, index) => this.createPileTile(id, LocationType.EnglandAnimalPile, index, ENGLAND_ANIMALS))
     shuffle(getEnumValues(AdvancedPublication))
       .slice(0, ADVANCED_PUBLICATION_SLOTS)
-      .forEach((id, x) => this.material(MaterialType.AdvancedPublication).createItem({ id, location: { type: LocationType.AdvancedPublicationSlot, x } }))
+      .forEach((id, x) => this.material(MaterialType.Publication).createItem({ id, location: { type: LocationType.AdvancedPublicationSlot, x } }))
     this.material(MaterialType.Envelope).createItem({ quantity: ENVELOPES, location: { type: LocationType.EnvelopeSupply } })
     this.material(MaterialType.Classification).createItems(
       getEnumValues(Classification).map((id) => ({ id, location: { type: LocationType.ClassificationBag } }))

@@ -11,7 +11,7 @@ import { SheetLine, SheetSection, SpecimenSheet } from './SpecimenSheet'
 
 /**
  * The Publications of a naturalist: in the notebook they lie in a single pile, one is seen at once. Here, all of them
- * side by side, the advanced ones of Correspondances after; hovered, a book grows, clicked, it opens its help (and the
+ * side by side; hovered, a book grows, clicked, it opens its help (and the
  * back button of the help comes back here).
  */
 export const PublicationsHelp: FC<LocationHelpProps> = ({ location }) => {
@@ -20,16 +20,13 @@ export const PublicationsHelp: FC<LocationHelpProps> = ({ location }) => {
   const player = location.player as PlayerColor
   const me = usePlayerId<PlayerColor>()
   const name = usePlayerName(player)
-  const books = (type: MaterialType) =>
-    rules
-      .material(type)
-      .location(LocationType.PublicationSpace)
-      .player(player)
-      .getItems()
-      .map((item) => item.id as number)
-  const publications = books(MaterialType.Publication)
-  const advanced = books(MaterialType.AdvancedPublication)
-  const count = publications.length + advanced.length
+  const books = rules
+    .material(MaterialType.Publication)
+    .location(LocationType.PublicationSpace)
+    .player(player)
+    .getItems()
+    .map((item) => item.id as number)
+  const count = books.length
   const vp = new ScoreHelper(rules.game, player).publicationsScore
   return (
     <SpecimenSheet
@@ -53,8 +50,7 @@ export const PublicationsHelp: FC<LocationHelpProps> = ({ location }) => {
         </SheetLine>
         <SheetLine>{t('help.publications.click', 'Click a book to see its help.')}</SheetLine>
       </SheetSection>
-      {publications.length > 0 && <PieceGallery type={MaterialType.Publication} ids={publications} scale={2.2} gap={0.4} zoom={false} />}
-      {advanced.length > 0 && <PieceGallery type={MaterialType.AdvancedPublication} ids={advanced} scale={2.2} gap={0.4} zoom={false} />}
+      <PieceGallery type={MaterialType.Publication} ids={books} scale={2.2} gap={0.4} zoom={false} />
     </SpecimenSheet>
   )
 }

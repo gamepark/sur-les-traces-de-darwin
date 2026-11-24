@@ -5,7 +5,7 @@ import { theoryDescription } from './TheoryDescription'
 import { tileDescription } from './TileDescription'
 import { beagleDescription } from './BeagleDescription'
 import { compassDescription, darwinTokenDescription, guideDescription, publicationDescription } from './TokenDescriptions'
-import { advancedPublicationDescription, classificationDescription, englandBoardDescription, envelopeDescription } from './ExpansionDescriptions'
+import { classificationDescription, englandBoardDescription, envelopeDescription } from './ExpansionDescriptions'
 
 export const Material: Partial<Record<MaterialType, MaterialDescription>> = {
   [MaterialType.JourneyBoard]: journeyBoardDescription,
@@ -19,6 +19,5 @@ export const Material: Partial<Record<MaterialType, MaterialDescription>> = {
   [MaterialType.DarwinToken]: darwinTokenDescription,
   [MaterialType.EnglandBoard]: englandBoardDescription,
   [MaterialType.Envelope]: envelopeDescription,
-  [MaterialType.Classification]: classificationDescription,
-  [MaterialType.AdvancedPublication]: advancedPublicationDescription
+  [MaterialType.Classification]: classificationDescription
 }

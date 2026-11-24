@@ -100,7 +100,7 @@ export class BonusHelper extends NotebookHelper {
     if (this.isColumnComplete(x)) slots.push(columnSlot(x))
     let regular = 0
     for (const slot of slots) {
-      const advanced = this.material(MaterialType.AdvancedPublication).location(
+      const advanced = this.material(MaterialType.Publication).location(
         (location) => location.type === LocationType.AdvancedPublicationSlot && location.x === slot
       )
       if (advanced.length) {

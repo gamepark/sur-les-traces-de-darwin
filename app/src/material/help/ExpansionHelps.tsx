@@ -1,6 +1,5 @@
 import { css } from '@emotion/react'
-import { MaterialHelpProps, usePlayerId, usePlayerName, useRules } from '@gamepark/react-game'
-import { AdvancedPublication, AdvancedPublicationDescriptions } from '@gamepark/sur-les-traces-de-darwin/material/AdvancedPublication'
+import { MaterialHelpProps, usePlayerId, useRules } from '@gamepark/react-game'
 import { Classification, classificationClass, classificationEcosystem, CLASSIFICATION_VP, isCharacterClassification } from '@gamepark/sur-les-traces-de-darwin/material/Classification'
 import { LocationType } from '@gamepark/sur-les-traces-de-darwin/material/LocationType'
 import { MaterialType } from '@gamepark/sur-les-traces-de-darwin/material/MaterialType'
@@ -9,7 +8,6 @@ import { PlayerColor } from '@gamepark/sur-les-traces-de-darwin/PlayerColor'
 import { Bonus } from '@gamepark/sur-les-traces-de-darwin/rules/Bonus'
 import { ANIMAL_COST, CHARACTER_COST, DARWIN_SPACES, DarwinSpaceBonuses, EnglandHelper } from '@gamepark/sur-les-traces-de-darwin/rules/helpers/EnglandHelper'
 import { NotebookHelper } from '@gamepark/sur-les-traces-de-darwin/rules/helpers/NotebookHelper'
-import { ScoreHelper } from '@gamepark/sur-les-traces-de-darwin/rules/helpers/ScoreHelper'
 import { Memory } from '@gamepark/sur-les-traces-de-darwin/rules/Memory'
 import { SurLesTracesDeDarwinRules } from '@gamepark/sur-les-traces-de-darwin/SurLesTracesDeDarwinRules'
 import { FC, ReactNode } from 'react'
@@ -349,54 +347,3 @@ export const ClassificationHelp: FC<MaterialHelpProps> = ({ item }) => {
   )
 }
 
-export const AdvancedPublicationHelp: FC<MaterialHelpProps> = ({ item }) => {
-  const { t } = useTranslation()
-  const owner = item.location?.type === LocationType.PublicationSpace ? (item.location.player as PlayerColor) : undefined
-  const ownerName = usePlayerName(owner)
-  const { rules, me } = useReader()
-  const publicationId = item.id as AdvancedPublication | undefined
-  const descriptor = publicationId !== undefined ? AdvancedPublicationDescriptions[publicationId] : undefined
-  const slot = item.location?.type === LocationType.AdvancedPublicationSlot ? item.location.x : undefined
-  const isClass = slot !== undefined && slot < 4
-  return (
-    <SpecimenSheet
-      title={t('help.advanced-publication.title', 'Advanced Publication')}
-      subtitle={descriptor && t('help.advanced-publication.vp', { defaultValue: '{vp} VP at the end of the game', vp: descriptor.vp })}
-      badges={
-        slot !== undefined &&
-        (isClass ? <ClassPill animalClass={slot + 1} /> : <EcosystemPill ecosystem={slot - 3} />)
-      }
-    >
-      {owner !== undefined ? (
-        <SheetSection title={owner === me ? t('help.in-my-notebook', 'In your notebook') : t('help.in-notebook', { defaultValue: 'In the notebook of {player}', player: ownerName })}>
-          <SheetLine>{t('help.advanced-publication.score', { defaultValue: 'Publications: {vp} VP in all.', vp: new ScoreHelper(rules.game, owner).publicationsScore })}</SheetLine>
-        </SheetSection>
-      ) : (
-        <SheetSection title={t('help.advanced-publication.get', 'How to get it')}>
-          <SheetLine>
-            {slot === undefined ? (
-              <Trans i18nKey="help.advanced-publication.first" defaults="Be the first to cover all 4 spaces of a class or an ecosystem in your notebook: take its Advanced Publication instead of a <pub/>." components={pieces()} />
-            ) : isClass ? (
-              <Trans
-                i18nKey="help.advanced-publication.class"
-                defaults="Be the first to cover all 4 spaces <line/> of your notebook: take this Advanced Publication instead of a <pub/>."
-                components={{ ...pieces(), line: <ClassPill animalClass={slot + 1} inline /> }}
-              />
-            ) : (
-              <Trans
-                i18nKey="help.advanced-publication.ecosystem"
-                defaults="Be the first to cover all 4 spaces <line/> of your notebook: take this Advanced Publication instead of a <pub/>."
-                components={{ ...pieces(), line: <EcosystemPill ecosystem={slot - 3} inline /> }}
-              />
-            )}
-          </SheetLine>
-        </SheetSection>
-      )}
-      {descriptor && descriptor.bonuses.length > 0 && (
-        <SheetSection title={t('help.advanced-publication.bonus', 'When you take it')}>
-          <BonusLines bonuses={descriptor.bonuses} />
-        </SheetSection>
-      )}
-    </SpecimenSheet>
-  )
-}

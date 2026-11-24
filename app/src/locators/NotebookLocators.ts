@@ -142,11 +142,6 @@ export class PublicationSpaceLocator extends OnNotebookLocator {
   positionOnParent = { x: 10.42, y: 7.1 }
   gap = { z: 0.05 }
 
-  getItemCoordinates(item: MaterialItem, context: ItemContext) {
-    const coordinates = super.getItemCoordinates(item, context)
-    if (context.type !== MaterialType.AdvancedPublication) return coordinates
-    return { ...coordinates, x: (coordinates.x ?? 0) + 0.35, y: (coordinates.y ?? 0) + 0.35, z: (coordinates.z ?? 0) + 1 }
-  }
 }
 
 /** The 2 printed Guide ovals, measured on the notebook image: centred at 232.5 px and 449 px, at 2138 px */

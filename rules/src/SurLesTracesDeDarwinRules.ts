@@ -66,7 +66,6 @@ export class SurLesTracesDeDarwinRules
     },
     [MaterialType.Guide]: { [LocationType.GuideSpace]: new PositiveSequenceStrategy() },
     [MaterialType.Publication]: { [LocationType.PublicationSpace]: new PositiveSequenceStrategy() },
-    [MaterialType.AdvancedPublication]: { [LocationType.PublicationSpace]: new PositiveSequenceStrategy() },
     [MaterialType.Classification]: { [LocationType.ClassificationBag]: new PositiveSequenceStrategy() }
   }
 
