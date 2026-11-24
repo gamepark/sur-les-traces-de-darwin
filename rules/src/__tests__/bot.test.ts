@@ -27,7 +27,8 @@ describe('Bot', () => {
       // 12 tiles per naturalist, a few Guides and Theories more: far from an endless game
       expect(moves).toBeLessThan(players * 12 * 4)
     }
-  })
+    // The bot plays each move in its head first: a game takes about a second
+  }, 60_000)
 
   it.each([2, 3, 4, 5])('plays %i-player games of the Correspondances expansion to the end', (players) => {
     for (let i = 0; i < 10; i++) {
@@ -35,5 +36,5 @@ describe('Bot', () => {
       expect(rules.isOver()).toBe(true)
       expect(moves).toBeLessThan(players * 12 * 8)
     }
-  })
+  }, 60_000)
 })

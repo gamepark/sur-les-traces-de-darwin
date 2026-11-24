@@ -70,8 +70,13 @@ export class NotebookDescription extends BoardDescription<PlayerColor> {
     return onDeskCss
   }
 
-  /** Whose turn it is: the notebook of the active naturalist glows, like its band */
+  /**
+   * Whose turn it is: the notebook of the active naturalist glows, like its band. Not while a popup of the tutorial is
+   * open: the glow is drawn outside the notebook, the framework could not darken it with what is out of the focus
+   */
   getItemExtraCss(item: MaterialItem, context: ItemContext) {
+    const tutorial = context.rules.game.tutorial
+    if (tutorial && !tutorial.popupClosed) return undefined
     return item.location.player !== undefined && context.rules.isTurnToPlay(item.location.player) ? activeNotebookCss : undefined
   }
 

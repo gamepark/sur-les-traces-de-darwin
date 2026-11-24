@@ -1,7 +1,8 @@
 import { css } from '@emotion/react'
-import { DevToolsHub, GameTable, GameTableNavigation, useRules } from '@gamepark/react-game'
+import { DevToolsHub, ExtensionInfoDialog, GameTable, GameTableNavigation, useRules } from '@gamepark/react-game'
 import { SurLesTracesDeDarwinRules } from '@gamepark/sur-les-traces-de-darwin/SurLesTracesDeDarwinRules'
 import { isCorrespondences } from './expansion'
+import { CorrespondencesPopup } from './extension/CorrespondencesPopup'
 import { getTableBounds } from './locators/TableLayout'
 import { TileViewer } from './dev/TileViewer'
 import { DeckLabel } from './panels/DeckLabel'
@@ -24,6 +25,7 @@ export function GameDisplay() {
           </DevToolsHub>
         )}
       </GameTable>
+      <ExtensionInfoDialog popups={isCorrespondences(rules) ? [<CorrespondencesPopup key="correspondences" />] : []} />
     </>
   )
 }

@@ -1,0 +1,437 @@
+import { MaterialTutorial, TutorialStep } from '@gamepark/react-game'
+import { isMoveItemType, Location, MaterialGame, MaterialMove, MaterialRules } from '@gamepark/rules-api'
+import { LocationType } from '@gamepark/sur-les-traces-de-darwin/material/LocationType'
+import { MaterialType } from '@gamepark/sur-les-traces-de-darwin/material/MaterialType'
+import { Theory } from '@gamepark/sur-les-traces-de-darwin/material/Theory'
+import { Tile } from '@gamepark/sur-les-traces-de-darwin/material/Tile'
+import { PlayerColor } from '@gamepark/sur-les-traces-de-darwin/PlayerColor'
+import { SurLesTracesDeDarwinBot } from '@gamepark/sur-les-traces-de-darwin/SurLesTracesDeDarwinBot'
+import { SurLesTracesDeDarwinRules } from '@gamepark/sur-les-traces-de-darwin/SurLesTracesDeDarwinRules'
+import { TFunction } from 'i18next'
+import { Trans } from 'react-i18next'
+import { NotebookReminder } from '../material/help/helpTopics'
+import { TileIcon } from '../locators/TileIcon'
+import { DISPLAYED_THEORY, me, MY_THEORY, opponent, OPPONENT_SECOND, OPPONENT_THIRD, TutorialSetup } from './TutorialSetup'
+import { tutorialIcons } from './tutorialIcons'
+
+type Step = TutorialStep<PlayerColor, MaterialType, LocationType>
+type Game = MaterialGame<PlayerColor, MaterialType, LocationType>
+type Move = MaterialMove<PlayerColor, MaterialType, LocationType>
+
+/** The line breaks of a text leave a gap between its sentences; the items of a list ("- ") stay close to what they complete */
+const withSentenceGaps = (t: TFunction) => ((...args: Parameters<TFunction>) => String(t(...args)).replace(/\n(?!- )/g, '<gap/>')) as TFunction
+
+const text = (key: string, defaults: string) => (t: TFunction) => (
+  <Trans i18nKey={`tuto.${key}`} defaults={defaults} components={tutorialIcons} t={withSentenceGaps(t)} />
+)
+
+/**
+ * A focus zooms on what its step is about; its margin, in em of the table, keeps a part of the screen free for the
+ * popup, never over what is highlighted. Popup positions are in em from the centre of the screen. The Journey board is
+ * on the left of the desk, my notebook on its right, the notebook of my opponent below them.
+ */
+/**
+ * An em of a popup is a hundredth of the height of the screen: on the narrowest screen the tutorial is made for, 16:10,
+ * half its width is 80 em. A popup 70 em wide at 42 em from the centre stays 3 em from its edge (12 em on 16:9).
+ */
+const width = { size: { width: 70 } }
+/** Between two popups, for the moves of the opponent: the table stays as it is, nothing is darkened */
+const keepView = () => ({ highlight: undefined })
+
+const ON_JOURNEY = { margin: { top: 3, bottom: 3, left: 3, right: 26 } }
+/** Beside a tile or the Beagle on the Journey board: the popup close to them, room on the right of the screen */
+const BESIDE_JOURNEY = { position: { x: 36 }, ...width }
+/** The whole Journey board: the popup as far right as the screen allows, the board kept clear of it */
+const ON_JOURNEY_BOARD = { margin: { top: 3, bottom: 3, left: 3, right: 31 } }
+const BESIDE_JOURNEY_BOARD = { position: { x: 42 }, ...width }
+/** The empty space and the tile draw pile, at the bottom left of the Journey board: the popup below the board, between the pile and the empty space */
+const ON_DECK = { margin: { top: 2, bottom: 2, left: 3, right: 8 } }
+const BELOW_DECK = { position: { x: -14, y: 24 }, ...width }
+/** The Compass on my notebook and its Chart reminder: as zoomed as on the notebook, moved right, for a wider popup on the left */
+const ON_SURVEY = { margin: { top: 3, bottom: 3, left: 29, right: 0 } }
+const BESIDE_SURVEY = { position: { x: -39 }, size: { width: 76 } }
+/** A tile to study and its space in my notebook: both boards, the popup below them */
+const ON_STUDY = { margin: { top: 2, bottom: 12, left: 2, right: 2 } }
+const BELOW_STUDY = { position: { y: 33 }, ...width }
+/** The books of the Publications, on the left of the Journey board: the popup beside them */
+const ON_PUBLICATIONS = { margin: { top: 3, bottom: 3, left: 4, right: 25 } }
+const BELOW_PUBLICATIONS = { position: { x: 28 }, ...width }
+const ON_NOTEBOOK = { margin: { top: 3, bottom: 3, left: 26, right: 3 } }
+const BESIDE_NOTEBOOK = { position: { x: -42 }, ...width }
+/** My whole notebook: kept clear of the popup beside it */
+const ON_WHOLE_NOTEBOOK = { margin: { top: 3, bottom: 3, left: 28, right: 3 } }
+/** The Red Kangaroo, at the bottom right of the Journey board, and my Guide, at the bottom left of my notebook: the popup below them */
+const ON_GUIDE = { margin: { top: 4, bottom: 19, left: 10, right: 10 } }
+const BELOW_GUIDE = { position: { y: 24 }, size: { width: 100 } }
+/** The Beagle and the space it sails to: room around them, for the board to be seen */
+const ON_BEAGLE = { margin: { top: 9, bottom: 9, left: 9, right: 32 } }
+/** The notebook of my opponent, at the bottom left of the desk: the popup above it, on the right */
+const ON_OPPONENT = { margin: { top: 3, bottom: 1, left: 4, right: 22 } }
+const BESIDE_OPPONENT = { position: { x: 34, y: -6 }, ...width }
+const OVER_DESK = { position: { y: 18 }, ...width }
+
+const sailsTo = (space: number) => (move: Move) => isMoveItemType(MaterialType.Beagle)(move) && move.location.x === space
+const movesBeagle = isMoveItemType(MaterialType.Beagle)
+const refills = (move: Move) => isMoveItemType(MaterialType.Tile)(move) && move.location.type === LocationType.JourneySpace
+const surveys = isMoveItemType(MaterialType.Compass)
+
+/**
+ * The scenario of my 4 first turns (see TutorialSetup). The opponent plays one move at each of their steps: the tile the
+ * scenario gives them, with nothing to choose. The moves that come by themselves after mine wait behind the popups that
+ * tell them (interrupt), and are played when the last of these popups is closed. Then I play freely, my opponent being
+ * played by the bot.
+ */
+export class Tutorial extends MaterialTutorial<PlayerColor, MaterialType, LocationType> {
+  version = 1
+  options = { players: [{ id: me }, { id: opponent }] }
+  setup = new TutorialSetup()
+  players = [{ id: me }, { id: opponent, name: 'Louison' }]
+
+  /** My opponent plays what their bot would play, among the moves their step allows */
+  getNextMove(rules: MaterialRules<PlayerColor, MaterialType, LocationType>) {
+    const tutorial = rules.game.tutorial
+    if (!tutorial || this.steps[tutorial.step]?.move?.player !== opponent) return undefined
+    return new SurLesTracesDeDarwinBot(opponent).run(rules.game)[0] as Move | undefined
+  }
+
+  /** The move of this tile to a notebook */
+  private isTile = (tile: Tile) => (move: Move, game: Game) =>
+    isMoveItemType(MaterialType.Tile)(move) && move.location.type !== LocationType.TileDeck && this.tiles(game).getItem<Tile>(move.itemIndex).id === tile
+
+  /** Where the tile goes in my notebook when I study it: its space, shown with the tile */
+  private destination(game: Game, tile: Tile) {
+    const move = new SurLesTracesDeDarwinRules(game).getLegalMoves(me).find((move) => this.isTile(tile)(move, game))
+    return move && isMoveItemType(MaterialType.Tile)(move) ? [move.location as Location<PlayerColor, LocationType>] : []
+  }
+
+  /** The tiles already on that space (the Koala under the Red Kangaroo): shown with it, not darkened */
+  private onDestination(game: Game, tile: Tile) {
+    const [space] = this.destination(game, tile)
+    return this.tiles(game).player(me).location((l) => space !== undefined && l.type === space.type && l.x === space.x && l.y === space.y)
+  }
+
+  private tiles(game: Game) {
+    return this.material(game, MaterialType.Tile)
+  }
+
+  private journeyTile(game: Game, x: number, y: number) {
+    return this.tiles(game).location(LocationType.JourneySpace).location((l) => l.x === x && l.y === y)
+  }
+
+  private myTile(game: Game, tile: Tile) {
+    return this.tiles(game).player(me).id(tile)
+  }
+
+  private beagle(game: Game) {
+    return this.material(game, MaterialType.Beagle)
+  }
+
+  private darwin(game: Game) {
+    return this.material(game, MaterialType.DarwinToken)
+  }
+
+  private notebook(player: PlayerColor) {
+    return { [MaterialType.Notebook]: [{ id: player, location: { type: LocationType.Notebook, player, y: 0 } }] }
+  }
+
+  /** Everything laid on the Journey board: its tiles, the Beagle, the Theories, the Guides, Publications and Compasses */
+  private onJourneyBoard(game: Game) {
+    return [
+      this.tiles(game).location(LocationType.JourneySpace),
+      this.beagle(game),
+      this.material(game, MaterialType.Theory).location((l) => l.type === LocationType.TheoryDisplay || l.type === LocationType.TheoryDeck),
+      this.material(game, MaterialType.Guide).location(LocationType.GuideSupply),
+      this.material(game, MaterialType.Publication).location(LocationType.PublicationSupply),
+      this.material(game, MaterialType.Compass).location(LocationType.CompassSupply)
+    ]
+  }
+
+  /** Everything laid on my notebook, and the Darwin token on its band when I have it */
+  private onMyNotebook(game: Game) {
+    return [
+      this.tiles(game).player(me),
+      this.material(game, MaterialType.Theory).player(me),
+      this.material(game, MaterialType.Guide).player(me),
+      this.material(game, MaterialType.Compass).player(me),
+      this.material(game, MaterialType.Publication).player(me),
+      this.darwin(game).player(me)
+    ]
+  }
+
+  private journeyBoard() {
+    return { [MaterialType.JourneyBoard]: [{ location: { type: LocationType.JourneyBoard } }] }
+  }
+
+  private beagleSpace(space: number) {
+    return this.location(LocationType.BeagleSpace).x(space).location
+  }
+
+
+  /** The tile the opponent takes, among the tiles of their turn: the one of the scenario */
+  private opponentStudies(isScenarioTile: (move: Move, game: Game) => boolean): Step {
+    return { focus: keepView, move: { player: opponent, filter: isScenarioTile } }
+  }
+
+  private takesFrom = ({ x, y }: { x: number; y: number }) => (move: Move, game: Game) => {
+    if (!isMoveItemType(MaterialType.Tile)(move) || move.location.type === LocationType.TileDeck) return false
+    const { location } = this.tiles(game).getItem(move.itemIndex)
+    return location.type === LocationType.JourneySpace && location.x === x && location.y === y
+  }
+
+  steps: Step[] = [
+    { popup: { text: text('welcome', 'Welcome to the <strong>In the Footsteps of Darwin</strong> tutorial!') } },
+    {
+      popup: {
+        text: text(
+          'goal',
+          'The year is 1856. To complete the writing of <em>On the Origin of Species</em>, Charles Darwin needs you: you are a junior naturalist who just arrived aboard the <strong>Beagle</strong>.\nStudy animals, carry out cartographic surveys, publish your findings and develop Theories: the naturalist who scores the most <strong>Victory Points</strong> (VP) wins!'
+        ),
+        ...width
+      }
+    },
+    {
+      popup: {
+        text: text('journey', 'Here is the <strong>Journey board</strong>: 9 tiles, animals and characters, and all around them the route of the <strong>Beagle</strong>.'),
+        ...BESIDE_JOURNEY_BOARD
+      },
+      focus: (game) => ({ staticItems: this.journeyBoard(), materials: this.onJourneyBoard(game), ...ON_JOURNEY_BOARD })
+    },
+    {
+      popup: {
+        text: text(
+          'notebook',
+          'And here is your <strong>Naturalist’s notebook</strong>: 16 spaces, <strong>a column per ecosystem</strong> (<america/> America, <africa/> Africa, <asia/> Asia, <oceania/> Oceania) and <strong>a row per class</strong> (<bird/> Birds, <mammal/> Mammals, <reptile/> Reptiles, <arthropod/> Arthropods).\nYou start with a <guide/> <strong>Guide</strong>, a <theory/> <strong>Theory</strong> and, as the first player, the <darwin/> <strong>Darwin token</strong>.'
+        ),
+        ...BESIDE_NOTEBOOK
+      },
+      focus: (game) => ({ staticItems: this.notebook(me), materials: this.onMyNotebook(game), ...ON_WHOLE_NOTEBOOK })
+    },
+    {
+      popup: {
+        text: text('facing', 'On your turn, take <strong>one of the 3 tiles facing the Beagle</strong>, in the column or the row that opens before it.'),
+        ...BESIDE_JOURNEY
+      },
+      focus: (game) => ({ materials: [this.tiles(game).location(LocationType.JourneySpace).location((l) => l.x === 1), this.beagle(game)], ...ON_JOURNEY })
+    },
+
+    // Turn 1: the Koala
+    {
+      popup: { text: text('koala', 'Study the <strong>Koala</strong>.'), ...BELOW_STUDY },
+      focus: (game) => ({ materials: [this.tiles(game).id(Tile.Koala), this.beagle(game), this.onDestination(game, Tile.Koala)], locations: this.destination(game, Tile.Koala), ...ON_STUDY }),
+      move: { filter: this.isTile(Tile.Koala), interrupt: movesBeagle }
+    },
+    {
+      popup: {
+        text: text(
+          'koala.placed',
+          'The Koala goes in your notebook, on the space of its ecosystem <oceania/> and its class <mammal/>.\nThe number in the laurel <laurel2/> is its <strong>Discovery</strong>: 2 VP at the end of the game, as long as it stays visible.'
+        ),
+        ...BESIDE_NOTEBOOK
+      },
+      focus: (game) => ({ materials: [this.myTile(game, Tile.Koala)], ...ON_NOTEBOOK })
+    },
+    {
+      popup: {
+        text: text(
+          'voyage',
+          'Then comes the <strong>Voyage of the Beagle</strong>. It moves forward, following the arrows, as many spaces as the <strong>distance</strong> of the tile taken: 1 for the nearest, 2 for the middle one, 3 for the farthest.\nThe Koala was the nearest: the Beagle moves <strong>1 space</strong> forward.'
+        ),
+        ...BESIDE_JOURNEY
+      },
+      focus: (game) => ({ materials: [this.beagle(game)], locations: [this.beagleSpace(2)], ...ON_BEAGLE }),
+      move: { interrupt: refills }
+    },
+    {
+      popup: { text: text('refill', 'A new tile from the draw pile then fills the empty space.'), ...BELOW_DECK },
+      focus: (game) => ({ materials: [this.beagle(game), this.tiles(game).location(LocationType.TileDeck)], locations: [{ type: LocationType.JourneySpace, x: 1, y: 0 }], ...ON_DECK }),
+      move: {}
+    },
+    { popup: { text: text('opponent', 'Your opponent’s turn.'), ...BESIDE_JOURNEY }, focus: (game) => ({ materials: [this.beagle(game)], ...ON_JOURNEY }) },
+    this.opponentStudies(this.isTile(Tile.BengalTiger)),
+    {
+      popup: {
+        text: text(
+          'tiger',
+          'The Bengal Tiger bears a <crown/> <strong>crown</strong>: it is an <strong>emblematic animal</strong>.\nBy studying it, your opponent took the <darwin/> Darwin token from you! The naturalist who holds it at the end of the game scores 2 VP.'
+        ),
+        ...BESIDE_OPPONENT
+      },
+      focus: (game) => ({ materials: [this.darwin(game), this.tiles(game).player(opponent)], ...ON_OPPONENT })
+    },
+
+    // Turn 2: the Lion
+    {
+      popup: { text: text('lion', 'Your turn! The Beagle now faces the middle row.\nStudy the <strong>Lion</strong>.'), ...BELOW_STUDY },
+      focus: (game) => ({ materials: [this.journeyTile(game, 2, 1), this.journeyTile(game, 1, 1), this.journeyTile(game, 0, 1), this.beagle(game), this.onDestination(game, Tile.Lion)], locations: this.destination(game, Tile.Lion), ...ON_STUDY }),
+      move: { filter: this.isTile(Tile.Lion), interrupt: movesBeagle }
+    },
+    {
+      popup: {
+        text: text(
+          'survey',
+          'The Lion makes you carry out a <strong>survey</strong>: you take a <compass/> <strong>Compass</strong>.\nAt the end of the game, each Chart icon <chart/> visible in your notebook scores as many VP as you have Compasses: collect both!\n<em>You cannot have more than 5 <compass/>. The <chart/> have no limit.</em>'
+        ),
+        ...BESIDE_SURVEY
+      },
+      focus: (game) => ({
+        materials: [this.material(game, MaterialType.Compass).player(me)],
+        locations: [this.location(LocationType.NotebookReminder).player(me).id(NotebookReminder.Chart).location],
+        ...ON_SURVEY
+      })
+    },
+    {
+      popup: {
+        text: text(
+          'distance',
+          'The Lion was at distance 3: the Beagle moves 3 spaces forward.\nThe farther the tile, the farther the Beagle sails: your choice decides which tiles your opponent will face.'
+        ),
+        ...BESIDE_JOURNEY
+      },
+      focus: (game) => ({ materials: [this.beagle(game)], locations: [this.beagleSpace(7)], ...ON_BEAGLE }),
+      move: {}
+    },
+    this.opponentStudies(this.takesFrom(OPPONENT_SECOND)),
+
+    // Turn 3: the Guide, the Red Kangaroo and a Theory
+    {
+      popup: {
+        text: text(
+          'guide',
+          'Look at the <strong>Red Kangaroo</strong>, at the bottom right of the board: it does not face the Beagle…\nBut you have a <guide/> <strong>Guide</strong>! At the beginning of your turn, before taking a tile, it lets you either:\n- <strong>Sail</strong>: move the Beagle one space forward or back;\n- <strong>Probe</strong>: slide the 3 tiles facing the Beagle under the draw pile and reveal 3 new ones.\n<em>A single Guide per turn; it then goes back to the board.</em>'
+        ),
+        ...BELOW_GUIDE
+      },
+      focus: (game) => ({
+        materials: [this.tiles(game).id(Tile.RedKangaroo), this.beagle(game), this.material(game, MaterialType.Guide).player(me)],
+        ...ON_GUIDE
+      })
+    },
+    {
+      popup: { text: text('sail', '<strong>Sail one space forward</strong>.'), ...BESIDE_JOURNEY },
+      focus: (game) => ({ materials: [this.beagle(game)], locations: [this.beagleSpace(9)], ...ON_BEAGLE }),
+      move: { filter: sailsTo(9) }
+    },
+    {
+      popup: { text: text('kangaroo', 'The Red Kangaroo now faces the Beagle, at distance 3.\nStudy the <strong>Red Kangaroo</strong>.'), ...BELOW_STUDY },
+      focus: (game) => ({ materials: [this.tiles(game).id(Tile.RedKangaroo), this.beagle(game), this.onDestination(game, Tile.RedKangaroo)], locations: this.destination(game, Tile.RedKangaroo), ...ON_STUDY }),
+      move: { filter: this.isTile(Tile.RedKangaroo), interrupt: surveys }
+    },
+    {
+      popup: {
+        text: text(
+          'kangaroo.bonus',
+          'The Red Kangaroo is an emblematic animal <crown/>: you take the <darwin/> Darwin token back. It also makes you carry out a survey: a second <compass/> Compass.'
+        ),
+        ...BESIDE_NOTEBOOK
+      },
+      focus: (game) => ({
+        locations: [TileIcon.Crown, TileIcon.Survey].map((id) => ({ type: LocationType.TileIcon, parent: this.myTile(game, Tile.RedKangaroo).getIndex(), id })),
+        ...ON_NOTEBOOK
+      }),
+      move: {}
+    },
+    {
+      popup: {
+        text: text(
+          'cover',
+          'It is a Mammal from Oceania, like the Koala: it <strong>covers</strong> it.\nThe Koala loses its 2 VP of Discovery, but covering an animal makes you <strong>develop a Theory</strong>!'
+        ),
+        ...BESIDE_NOTEBOOK
+      },
+      focus: (game) => ({ materials: [this.myTile(game, Tile.RedKangaroo), this.myTile(game, Tile.Koala)], ...ON_NOTEBOOK })
+    },
+    {
+      popup: {
+        text: text(
+          'instinct',
+          'Each <theory/> Theory is a chapter of <em>On the Origin of Species</em>, and scores VP at the end of the game.\nYour first Theory, <strong>Instinct</strong>, scores 1 VP for each animal from Oceania <oceania/> you studied: the Koala still counts, even covered!'
+        ),
+        ...BESIDE_NOTEBOOK
+      },
+      focus: (game) => ({ materials: [this.material(game, MaterialType.Theory).player(me).id(MY_THEORY)], ...ON_NOTEBOOK })
+    },
+    {
+      popup: {
+        text: text(
+          'theory',
+          'Take one of the <strong>3 Theories on display</strong>, or the one on top of a draw pile, without knowing it.\nTake <strong>Variation under nature</strong>: 1 VP for each Mammal <mammal/>, and you have already studied 3.\n<em>You may have up to 6 Theories.</em>'
+        ),
+        ...BESIDE_JOURNEY
+      },
+      focus: (game) => ({
+        materials: [this.material(game, MaterialType.Theory).location((l) => l.type === LocationType.TheoryDisplay || l.type === LocationType.TheoryDeck)],
+        ...ON_JOURNEY
+      }),
+      move: {
+        filter: (move, game) => {
+          if (!isMoveItemType(MaterialType.Theory)(move)) return false
+          const theory = this.material(game, MaterialType.Theory).getItem<Theory>(move.itemIndex)
+          return theory.location.type === LocationType.TheoryDisplay && theory.id === DISPLAYED_THEORY
+        }
+      }
+    },
+    this.opponentStudies(this.takesFrom(OPPONENT_THIRD)),
+
+    // Turn 4: Conrad Martens
+    {
+      popup: {
+        text: text(
+          'conrad',
+          'Not only animals face the Beagle: here is <strong>Conrad Martens</strong>, the painter of the Beagle.\nInstead of studying an animal, you may <strong>take inspiration from a character</strong>: it goes on the left of your notebook and gives you its bonus.\n<em>You may take inspiration from 3 characters at most.</em>\nTake inspiration from Conrad Martens.'
+        ),
+        ...BELOW_STUDY
+      },
+      focus: (game) => ({ materials: [this.tiles(game).id(Tile.ConradMartens), this.beagle(game), this.onDestination(game, Tile.ConradMartens)], locations: this.destination(game, Tile.ConradMartens), ...ON_STUDY }),
+      move: { filter: this.isTile(Tile.ConradMartens), interrupt: movesBeagle }
+    },
+    {
+      popup: {
+        text: text(
+          'conrad.bonus',
+          'Conrad Martens makes you hire a <guide/> Guide, and he bears a Chart icon <chart/>: with your 2 <compass/>, he already scores you 2 VP.'
+        ),
+        ...BESIDE_NOTEBOOK
+      },
+      focus: (game) => ({
+        materials: [this.myTile(game, Tile.ConradMartens), this.material(game, MaterialType.Compass).player(me), this.material(game, MaterialType.Guide).player(me)],
+        ...ON_NOTEBOOK
+      })
+    },
+    {
+      popup: {
+        text: text(
+          'publication',
+          'Each time you complete a <strong>row</strong> or a <strong>column</strong> of your notebook, you write a <pub/> <strong>Publication</strong>, which scores 5 VP.\n<em>Aim for the row of the Mammals <mammal/> and the column of Oceania <oceania/>!</em>'
+        ),
+        ...BELOW_PUBLICATIONS
+      },
+      focus: (game) => ({
+        materials: [this.material(game, MaterialType.Publication).location(LocationType.PublicationSupply)],
+        ...ON_PUBLICATIONS
+      })
+    },
+    {
+      popup: {
+        text: text(
+          'end',
+          'The game ends when the last tile of the draw pile is placed on the board: each naturalist has then played <strong>12 turns</strong>.\nYou then score:\n- the <laurel/> <strong>Discoveries</strong> of your visible tiles;\n- the <chart/> <strong>Chart</strong>: your <compass/> × your visible <chart/>;\n- 5 VP per <pub/> <strong>Publication</strong>;\n- your <theory/> <strong>Theories</strong>;\n- 2 VP for the <darwin/> <strong>Darwin token</strong>.\nIn case of a tie, the most VP in Theories wins.'
+        ),
+        ...BESIDE_NOTEBOOK
+      },
+      focus: (game) => ({ staticItems: this.notebook(me), materials: this.onMyNotebook(game), ...ON_WHOLE_NOTEBOOK })
+    },
+    {
+      popup: {
+        text: text('help', 'Did you know?\n<strong>Click a tile</strong>, a Theory, a token or a notebook to display its help, and what it scores you right now.'),
+        ...OVER_DESK
+      }
+    },
+    {
+      popup: {
+        text: text('free', 'You now know all you need to complete the voyage.\nYour turn to play: the choices are yours for the rest of the game. Bon voyage, naturalist!'),
+        ...OVER_DESK
+      },
+      move: {}
+    }
+  ]
+}

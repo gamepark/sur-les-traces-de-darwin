@@ -1,4 +1,4 @@
-import { tintedDropArea } from './dropArea'
+import { tintedDragOnlyDropArea } from './dropArea'
 import { DeckLocator, ItemContext, Locator, MaterialContext, PileLocator } from '@gamepark/react-game'
 import { Location, MaterialItem } from '@gamepark/rules-api'
 import { TheoryPile } from '@gamepark/sur-les-traces-de-darwin/rules/DevelopTheoryRule'
@@ -45,12 +45,12 @@ export class JourneySpaceLocator extends Locator {
   }
 
   getHoverTransform() {
-    return zoomOnHover()
+    return zoomOnHover(2, JOURNEY_ROTATION)
   }
 }
 
 export class BeagleSpaceLocator extends Locator {
-  locationDescription = tintedDropArea({ width: 3.6, height: 2.6, borderRadius: 1.3 })
+  locationDescription = tintedDragOnlyDropArea({ width: 3.6, height: 2.6, borderRadius: 1.3 })
 
   getCoordinates(location: Location, context: MaterialContext) {
     return getBeagleSpaceCoordinates(location.x!, context)
@@ -95,7 +95,7 @@ export class TheoryDisplayLocator extends Locator {
   }
 
   getHoverTransform() {
-    return zoomOnHover()
+    return zoomOnHover(2, JOURNEY_ROTATION)
   }
 }
 

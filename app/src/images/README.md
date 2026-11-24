@@ -12,6 +12,7 @@ them when the game is played in French (`material/edition.ts`). The other pieces
 | `boards/` | Journey board, the 5 notebooks (blue, green, yellow, red, purple) | `Boardgame_Front_EN.pdf`, `Playerboard_Front_EN.pdf` pages 1-5 | 50 px/cm, cropped on the trim frame |
 | `tiles/animals/`, `tiles/characters/`, `tiles/tile-back.jpg` | 64 Animal tiles, 5 Character tiles, their common back | `Punchboard_front_EN.pdf` / `Punchboard_back_EN.pdf` | 100 px/cm, JPG |
 | `theories/` | One image per chapter (the copies are identical), the back | Punchboard, the vertical ones turned to read | 100 px/cm |
+| `app/public/options/<colour>.webp` | The 5 player identities of the game creation form (`images.json`): the gold animal on the cover of each notebook, 400 px square | `playerboard_back_EN.pdf` pages 1-5, clip 645-935 × 205-495 pt | 400 px |
 | `tokens/` | Guides (10 portraits, JPG), Publications (16 drawings), Compass, Darwin token, Beagle | Punchboard, `token_boat_EN.pdf` | 100 px/cm |
 
 ## Recipe

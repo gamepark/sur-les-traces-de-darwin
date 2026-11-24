@@ -31,7 +31,7 @@ Checklist officielle Game Park (`step-by-step-example/checklist.md`), état au 2
 
 | Point | Qui | Remarque |
 |---|---|---|
-| Tutoriel | dev | en attente du script |
+| Tutoriel | dev | codé (4 premiers tours scénarisés, textes revus d’après le livret) : à valider en jeu |
 | Textes des 16 animaux de l'extension | éditeur | livret Appendices de Correspondances non fourni |
 | Règle anglaise de l'extension | éditeur | textes anglais traduits depuis la règle française |
 | Journal de partie | dev | design à revoir (version de travail en place) |

@@ -20,3 +20,16 @@ const tintedShineCss = css`
 
 export const tintedDropArea = (size: { width: number; height: number; borderRadius?: number }) =>
   new DropAreaDescription({ ...size, extraCss: tintedShineCss })
+
+/**
+ * A place reached with a button (a seal) or by dragging the piece, never by clicking the place itself: the framework would
+ * light it all the time, beside its button. It lights only while the piece is dragged.
+ */
+class DragOnlyDropArea extends DropAreaDescription {
+  canLongClick() {
+    return false
+  }
+}
+
+export const tintedDragOnlyDropArea = (size: { width: number; height: number; borderRadius?: number }) =>
+  new DragOnlyDropArea({ ...size, extraCss: tintedShineCss })

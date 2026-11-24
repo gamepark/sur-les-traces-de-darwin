@@ -7,7 +7,16 @@ import { fellFont, ink, inkSoft, wax } from '../../theme/logbook'
  * actions the player can play on the item, then
  * sections read from top to bottom, and the story of the specimen at the foot. Each help fills these parts.
  */
-export const SpecimenSheet: FC<{ title: ReactNode; subtitle?: ReactNode; badges?: ReactNode; actions?: ReactNode; story?: ReactNode; children?: ReactNode }> = ({
+export const SpecimenSheet: FC<{
+  title: ReactNode
+  subtitle?: ReactNode
+  badges?: ReactNode
+  actions?: ReactNode
+  story?: ReactNode
+  children?: ReactNode
+  className?: string
+}> = ({
+  className,
   title,
   subtitle,
   badges,
@@ -15,7 +24,7 @@ export const SpecimenSheet: FC<{ title: ReactNode; subtitle?: ReactNode; badges?
   story,
   children
 }) => (
-  <div css={sheetCss}>
+  <div css={sheetCss} className={className}>
     <h2 css={titleCss}>{title}</h2>
     {subtitle && <div css={subtitleCss}>{subtitle}</div>}
     {badges && <div css={badgesCss}>{badges}</div>}

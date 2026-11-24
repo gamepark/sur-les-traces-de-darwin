@@ -6,13 +6,16 @@ import { MaterialType } from '@gamepark/sur-les-traces-de-darwin/material/Materi
 import { SurLesTracesDeDarwinRules } from '@gamepark/sur-les-traces-de-darwin/SurLesTracesDeDarwinRules'
 import { FC } from 'react'
 import { countLabelCss, figureCss, timesCss } from './countStyles'
+import { playedDownCss, usePlayedDown } from './usePlayedDown'
 
 /** The number of Theories in a draw pile of the Journey board (location.id), on the slip of the counters */
 export const TheoryDeckCount: FC<{ location: Location }> = ({ location }) => {
   const rules = useRules<SurLesTracesDeDarwinRules>()!
-  const count = rules.material(MaterialType.Theory).location((l) => l.type === LocationType.TheoryDeck && l.id === location.id).length
+  const pile = rules.material(MaterialType.Theory).location((l) => l.type === LocationType.TheoryDeck && l.id === location.id)
+  const count = pile.length
+  const playedDown = usePlayedDown(pile)
   return (
-    <span css={[countLabelCss, theoryCss]}>
+    <span css={[countLabelCss, theoryCss, playedDown && playedDownCss]}>
       <small css={timesCss}>×</small>
       <span css={figureCss(count)}>{count}</span>
     </span>

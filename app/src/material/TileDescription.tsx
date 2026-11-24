@@ -61,10 +61,14 @@ export class TileDescription extends TokenDescription {
 
 /**
  * While I choose a tile, the tiles of the Journey board that do not face the Beagle are veiled, so that the 3 I can take
- * stand out (a veil on the face, not a filter: a filter would flatten the 3D)
+ * stand out (a veil on the face, not a filter: a filter would flatten the 3D); but not while a popup of the tutorial is open
  */
 const isOutOfReach = (item: MaterialItem, context: ItemContext) => {
   if (item.location.type !== LocationType.JourneySpace) return false
+  // While a popup of the tutorial is open, the framework darkens what the step does not show: the veil would darken a
+  // tile it shows
+  const tutorial = context.rules.game.tutorial
+  if (tutorial && !tutorial.popupClosed) return false
   const rule = context.rules.game.rule
   if (rule?.id !== RuleId.Study || context.player === undefined || rule.player !== context.player) return false
   return !new JourneyHelper(context.rules.game).facingSpaces.some((space) => space.x === item.location.x && space.y === item.location.y)

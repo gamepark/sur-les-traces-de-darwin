@@ -3,6 +3,7 @@ import { DeckLocator, ItemContext, ListLocator, LocationDescription, Locator, Ma
 import { Location, MaterialItem } from '@gamepark/rules-api'
 import { LocationType } from '@gamepark/sur-les-traces-de-darwin/material/LocationType'
 import { MaterialType } from '@gamepark/sur-les-traces-de-darwin/material/MaterialType'
+import { isCorrespondences } from '../expansion'
 import bag from '../images/tokens/bag.webp'
 import { BagHelp } from '../material/help/ExpansionHelps'
 import {
@@ -39,7 +40,7 @@ abstract class EnglandPileLocator extends DeckLocator {
   }
 
   getHoverTransform() {
-    return zoomOnHover()
+    return zoomOnHover(2, ENGLAND_ROTATION)
   }
 }
 
@@ -103,7 +104,11 @@ export class ClassificationBagLocator extends PileLocator {
   coordinates = classificationBagCoordinates
   radius = 1
   locationDescription = new BagDescription()
-  location = { type: LocationType.ClassificationBag }
+
+  /** The bag is on the table with the Correspondances expansion only */
+  getLocations(context: MaterialContext) {
+    return isCorrespondences(context.rules) ? [{ type: LocationType.ClassificationBag }] : []
+  }
 }
 
 /** The Envelopes of a naturalist, a little fanned at the foot of the spine of the notebook */

@@ -21,6 +21,10 @@ export enum LocationType {
   NotebookReminder,
   PublicationCount,
   TheoryDeckCount,
+  /** How many animals were studied on a space of a notebook (x, y), from 2 on: the tiles under the top one are hidden */
+  StackCount,
+  /** An icon printed on a tile (parent: the tile, id: the icon), only for the tutorial to show it */
+  TileIcon,
   // Correspondances expansion: England board
   EnglandBoard,
   /** The 2 face-up piles of Characters (id 1 and 2) */

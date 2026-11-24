@@ -20,11 +20,6 @@ export class BeagleDescription extends TokenDescription {
   menuAlwaysVisible = true
   help = BeagleHelp
 
-  /** The buttons show what the Beagle can do: the white highlight of playable items would veil the cut-out figure */
-  highlight() {
-    return false
-  }
-
   /** Turned about (see BeagleSpaceLocator), the figure shows its mirrored face rather than nothing */
   getItemExtraCss() {
     return visibleBackCss

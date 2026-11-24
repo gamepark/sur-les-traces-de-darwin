@@ -106,6 +106,12 @@ export const theme: Partial<GameTheme> = {
       text-align: center;
     `
   },
+  /* The window of the Correspondances expansion shows its new pieces: wider than the help windows */
+  extensionDialog: {
+    container: css`
+      width: min(92dvw, 105em);
+    `
+  },
   menu: {
     panel: menuPanelCss,
     button: menuEntryCss,

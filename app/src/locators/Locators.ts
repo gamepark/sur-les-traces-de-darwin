@@ -37,6 +37,8 @@ import {
 } from './NotebookLocators'
 import { NotebookReminderLocator } from './NotebookReminderLocator'
 import { PublicationCountLocator } from './PublicationCountLocator'
+import { StackCountLocator } from './StackCountLocator'
+import { TileIconLocator } from './TileIconLocator'
 import { TheoryDeckCountLocator } from './TheoryDeckCountLocator'
 
 export const Locators: Partial<Record<LocationType, Locator<PlayerColor, MaterialType, LocationType>>> = {
@@ -60,6 +62,8 @@ export const Locators: Partial<Record<LocationType, Locator<PlayerColor, Materia
   [LocationType.NotebookReminder]: new NotebookReminderLocator(),
   [LocationType.PublicationCount]: new PublicationCountLocator(),
   [LocationType.TheoryDeckCount]: new TheoryDeckCountLocator(),
+  [LocationType.StackCount]: new StackCountLocator(),
+  [LocationType.TileIcon]: new TileIconLocator(),
   [LocationType.EnglandBoard]: new EnglandBoardLocator(),
   [LocationType.EnglandCharacterPile]: new EnglandCharacterPileLocator(),
   [LocationType.EnglandAnimalPile]: new EnglandAnimalPileLocator(),

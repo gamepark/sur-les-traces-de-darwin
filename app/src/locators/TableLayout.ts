@@ -74,8 +74,14 @@ export const onEnglandBoard = ({ x, y }: XYCoordinates, context: MaterialContext
   z: 0.1
 })
 
+/**
+ * Without the expansion, the desk is a little narrower than 16:9: the room left on its left keeps the tile draw pile clear
+ * of the edge of the screen when a step of the tutorial zooms on it, without making anything smaller on a 16:9 screen
+ */
+const DECK_ROOM = 2.5
+
 export const getTableBounds = (players: number, expansion = false) => ({
-  xMin: -3.5 - (expansion ? ENGLAND_ROOM : 0),
+  xMin: -3.5 - (expansion ? ENGLAND_ROOM : DECK_ROOM),
   xMax: 2 * BOARD_WIDTH + 2.5,
   yMin: -0.5,
   yMax: OPPONENTS_TOP + 0.9 + BOARD_HEIGHT * getOpponentScale(players) + 0.8
@@ -165,5 +171,8 @@ export const getNotebookPlacementIn = (players: PlayerColor[], me: PlayerColor, 
   return { x: left + width / 2, y: top + (BOARD_HEIGHT * scale) / 2, scale, rotation: opponentRotations[index] }
 }
 
-/** Tiles and Theories grow on hover to be read; the opponents' ones, drawn smaller, grow as much more */
-export const zoomOnHover = (scale = 2) => ['translateZ(20em)', `scale(${scale})`]
+/**
+ * Tiles and Theories grow on hover to be read; the opponents' ones, drawn smaller, grow as much more. The boards and the
+ * notebooks lie askew: a piece is set straight as it grows (the rotation it takes from its board, undone).
+ */
+export const zoomOnHover = (scale = 2, rotation = 0) => ['translateZ(20em)', `rotateZ(${-rotation}deg)`, `scale(${scale})`]

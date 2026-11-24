@@ -34,7 +34,8 @@ abstract class OnNotebookLocator extends ListLocator {
   /** Tiles and Theories grow on hover; on a smaller notebook, as much more */
   getHoverTransform(item: MaterialItem, context: ItemContext) {
     if (context.type !== MaterialType.Tile && context.type !== MaterialType.Theory) return []
-    return zoomOnHover(2 / getNotebookPlacement(item.location.player!, context).scale)
+    const { scale, rotation } = getNotebookPlacement(item.location.player!, context)
+    return zoomOnHover(2 / scale, rotation)
   }
 }
 
@@ -42,11 +43,11 @@ abstract class OnNotebookLocator extends ListLocator {
 const tileSpace = tintedDropArea({ width: 4.5, height: 4.5, borderRadius: 0.4 })
 
 /** Each animal studied on a space is laid a little further on the pile */
-const STACK_SHIFT = 0.15
+export const STACK_SHIFT = 0.15
 
 /** Centres of the 16 coloured frames, measured on the notebook (outer edges of the frames) */
-const animalColumns = [26.26, 42.11, 57.95, 73.8]
-const animalRows = [12.14, 33.92, 55.79, 77.57]
+export const animalColumns = [26.26, 42.11, 57.95, 73.8]
+export const animalRows = [12.14, 33.92, 55.79, 77.57]
 
 /** Columns America, Africa, Asia, Oceania; rows Bird, Mammal, Reptile, Arthropod; a studied animal is piled on the previous ones (rulebook p. 10) */
 export class AnimalSpaceLocator extends OnNotebookLocator {

@@ -15,6 +15,7 @@ import { Material } from './material/Material'
 import { DarwinLogs } from './logs/DarwinLogs'
 import { DarwinScoring } from './scoring/DarwinScoring'
 import { theme } from './theme'
+import { Tutorial } from './tutorial/Tutorial'
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
@@ -30,6 +31,7 @@ createRoot(document.getElementById('root')!).render(
       scoring={new DarwinScoring()}
       logs={new DarwinLogs()}
       rulesHelp={rulesHelp}
+      tutorial={new Tutorial()}
       ai={(game: MaterialGame, player: PlayerColor) => Promise.resolve(new SurLesTracesDeDarwinBot(player).run(game))}
     >
       <App />

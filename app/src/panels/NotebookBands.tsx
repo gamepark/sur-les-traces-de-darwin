@@ -108,7 +108,7 @@ const NotebookBand: FC<{ player: PlayerColor; eye?: 'view' | 'viewed' }> = ({ pl
     ...(isCorrespondences(rules) ? [{ image: envelope, value: new EnglandHelper(rules.game).envelopeCount(player), wide: true }] : [])
   ]
   return (
-    <div css={[bandCss, active && activeCss, darwin && darwinRoomCss]} style={{ backgroundColor: leather[player] }}>
+    <div css={[bandCss, eye === 'view' && smallBandCss, active && activeCss, darwin && (eye === 'view' ? smallDarwinRoomCss : darwinRoomCss)]} style={{ backgroundColor: leather[player] }}>
       <Avatar playerId={player} css={avatarCss} />
       <span css={nameCss}>{name}</span>
       {eye && <FontAwesomeIcon icon={eye === 'viewed' ? faEye : faEyeOpen} css={eyeCss} />}
@@ -147,6 +147,21 @@ const darwinRoomCss = css`
   padding-right: 2.8em;
 `
 
+/**
+ * The band of a smaller notebook is as narrow as it: its content is drawn smaller, for the name to keep its room beside
+ * the timer and the counters. The band keeps its height, the Darwin token its size.
+ */
+const SMALL_BAND = 0.8
+
+const smallBandCss = css`
+  font-size: ${SMALL_BAND}em;
+  height: ${BAND_HEIGHT / SMALL_BAND}em;
+`
+
+const smallDarwinRoomCss = css`
+  padding-right: ${2.8 / SMALL_BAND}em;
+`
+
 /** Whose turn it is: a steady golden halo around the band */
 const activeCss = css`
   overflow: visible;
@@ -167,6 +182,8 @@ const avatarCss = css`
 const nameCss = css`
   font-size: 0.7em;
   flex-shrink: 1;
+  /* A name is cut last: room for about 6 letters before the counters give way */
+  min-width: 4em;
   font-weight: bold;
   overflow: hidden;
   text-overflow: ellipsis;
