@@ -4,5 +4,7 @@
   "identities.2": "Verde",
   "identities.3": "Amarillo",
   "identities.4": "Rojo",
-  "identities.5": "Morado"
+  "identities.5": "Morado",
+  "option.correspondences": "Expansión Correspondencia",
+  "option.correspondences.help": "Añade el tablero de Inglaterra, las fichas de Sobre, las fichas de Clasificación, las Publicaciones avanzadas, 16 Animales y 5 Personajes."
 }

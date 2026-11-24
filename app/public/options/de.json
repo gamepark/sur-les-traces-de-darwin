@@ -4,5 +4,7 @@
   "identities.2": "Grün",
   "identities.3": "Gelb",
   "identities.4": "Rot",
-  "identities.5": "Lila"
+  "identities.5": "Lila",
+  "option.correspondences": "Erweiterung Korrespondenz",
+  "option.correspondences.help": "Fügt die England-Tafel, die Umschlag-Marker, die Klassifizierungsmarker, die Großen Veröffentlichungen, 16 Tiere und 5 Persönlichkeiten hinzu."
 }

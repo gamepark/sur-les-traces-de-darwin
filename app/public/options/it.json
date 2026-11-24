@@ -4,5 +4,7 @@
   "identities.2": "Verde",
   "identities.3": "Giallo",
   "identities.4": "Rosso",
-  "identities.5": "Viola"
+  "identities.5": "Viola",
+  "option.correspondences": "Espansione Corrispondenze",
+  "option.correspondences.help": "Aggiunge la plancia Inghilterra, i segnalini Busta, i segnalini Classificazione, le Pubblicazioni avanzate, 16 Animali e 5 Personaggi."
 }
