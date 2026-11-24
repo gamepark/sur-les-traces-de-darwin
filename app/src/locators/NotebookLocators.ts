@@ -2,6 +2,7 @@ import { tintedDropArea } from './dropArea'
 import { ItemContext, ListLocator, LocationDescription, Locator, MaterialContext } from '@gamepark/react-game'
 import { Location, MaterialItem } from '@gamepark/rules-api'
 import { MaterialType } from '@gamepark/sur-les-traces-de-darwin/material/MaterialType'
+import { PlayerColor } from '@gamepark/sur-les-traces-de-darwin/PlayerColor'
 import { PublicationsHelp } from '../material/help/PublicationsHelp'
 import { BAND_HEIGHT, BOARD_HEIGHT, BOARD_WIDTH, getNotebookPlacement, rotateAround, zoomOnHover } from './TableLayout'
 
@@ -79,12 +80,28 @@ export class ClassificationSpaceLocator extends OnNotebookLocator {
   }
 }
 
-/** A Classification just drawn from the bag shows in the middle of the notebook, then goes to its space */
-export class ClassificationDrawLocator extends OnNotebookLocator {
-  positionOnParent = { x: 50, y: 45 }
+/**
+ * A Classification just drawn from the bag shows in the middle of the notebook, then goes to its space. Placed on the
+ * table, not as a child of the notebook: the framework would then compute the start of its flight from the notebook, and
+ * the token would rise from inside it instead of coming out of the bag.
+ */
+export class ClassificationDrawLocator extends Locator {
+  getCoordinates(location: Location, context: MaterialContext) {
+    const { x, y, scale, rotation } = getNotebookPlacement(location.player as PlayerColor, context)
+    // At 45 % of the height of the notebook, in the middle of its width
+    return { ...rotateAround({ x, y }, { x: 0, y: -0.05 * BOARD_HEIGHT * scale }, rotation), z: 2 }
+  }
 
-  getItemCoordinates() {
-    return { x: 0, y: 0, z: 2 }
+  getRotateZ(location: Location, context: MaterialContext) {
+    return getNotebookPlacement(location.player as PlayerColor, context).rotation
+  }
+
+  /** As large as on its notebook: the small notebooks of the other naturalists are scaled down */
+  placeItem(item: MaterialItem, context: ItemContext) {
+    const transform = super.placeItem(item, context)
+    const { scale } = getNotebookPlacement(item.location.player as PlayerColor, context)
+    if (scale !== 1) transform.push(`scale(${scale})`)
+    return transform
   }
 }
 

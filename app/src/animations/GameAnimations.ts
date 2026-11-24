@@ -28,14 +28,5 @@ for (const steps of [1, 2, 3]) {
   }
 }
 
-/**
- * A Classification drawn from the bag: a token in the bag is not drawn (the picture of the bag stands for it), so it is
- * animated once out of it, from the bag to the middle of the notebook, rather than appearing there
- */
-gameAnimations
-  .configure((move) => isMoveItemType(MaterialType.Classification)(move) && move.location.type === LocationType.ClassificationDraw)
-  .postMove()
-  .arc(15)
-
 /** The notebooks lie askew and overlap: a piece flies over them in an arc, instead of sliding under one on its way */
 gameAnimations.configure((move) => isMoveItem(move)).arc(15)

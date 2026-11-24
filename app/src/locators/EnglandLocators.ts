@@ -120,6 +120,12 @@ export class ClassificationBagLocator extends PileLocator {
   getLocations(context: MaterialContext) {
     return isCorrespondences(context.rules) ? [{ type: LocationType.ClassificationBag }] : []
   }
+
+  /** Under the picture of the bag: a drawn token is seen coming out of it */
+  getItemCoordinates(item: MaterialItem, context: ItemContext) {
+    const coordinates = super.getItemCoordinates(item, context)
+    return { ...coordinates, z: (coordinates.z ?? 0) - 1 }
+  }
 }
 
 /** The Envelopes of a naturalist, a little fanned at the foot of the spine of the notebook */

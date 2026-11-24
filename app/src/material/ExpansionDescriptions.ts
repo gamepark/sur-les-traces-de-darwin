@@ -64,16 +64,16 @@ export class ClassificationDescription extends TokenDescription {
   ) as Record<Classification, string>
   backImage = classificationBack
 
-  /** In the bag, a token has neither front nor back: only the bag is seen */
+  /** In the bag, a token is unknown: its back, under the picture of the bag, so that a drawn token is seen coming out of it */
   getImage(id: Classification) {
-    return id === undefined ? undefined : super.getImage(id)
+    return id === undefined ? classificationBack : super.getImage(id)
   }
 
   isFlipped(item: Partial<MaterialItem>, context: MaterialContext) {
     return !!item.location?.rotation || super.isFlipped(item, context)
   }
 
-  /** The tokens in the bag are not seen: the picture of the bag stands for them */
+  /** The tokens in the bag lie under its picture, which stands for them: they cannot be picked there */
   getItemExtraCss(item: MaterialItem) {
     return item.location.type === LocationType.ClassificationBag ? inBagCss : snapOnViewChange(item)
   }
@@ -114,6 +114,5 @@ export const classificationDescription = new ClassificationDescription()
 export const advancedPublicationDescription = new AdvancedPublicationDescription()
 
 const inBagCss = css`
-  opacity: 0;
   pointer-events: none;
 `
