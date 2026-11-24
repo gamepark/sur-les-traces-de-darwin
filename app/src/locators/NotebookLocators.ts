@@ -128,7 +128,7 @@ export class TheorySpaceLocator extends OnNotebookLocator {
 
 /**
  * The printed book, measured on the notebook image: 195 to 496 px wide, 47 to 284 px high; the first Publication covers
- * it exactly. The advanced Publications of the Correspondances expansion pile above the others, a little shifted.
+ * it exactly, the next ones pile on it, each a little shifted.
  */
 class PublicationsDescription extends LocationDescription {
   width = 3.32
@@ -140,8 +140,8 @@ export class PublicationSpaceLocator extends OnNotebookLocator {
   /** No place is drawn: its help shows all the Publications of the pile (see PublicationDescription.displayHelp) */
   locationDescription = new PublicationsDescription()
   positionOnParent = { x: 10.42, y: 7.1 }
-  gap = { z: 0.05 }
-
+  /** The first one lies exactly on the printed book; the next ones a little shifted, so that the pile shows */
+  gap = { x: 0.25, y: 0.25, z: 0.05 }
 }
 
 /** The 2 printed Guide ovals, measured on the notebook image: centred at 232.5 px and 449 px, at 2138 px */
