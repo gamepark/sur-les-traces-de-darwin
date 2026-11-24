@@ -42,11 +42,14 @@ export class TileDescription extends TokenDescription {
   menuAlwaysVisible = true
   help = TileHelp
 
-  /** A pile of the England board: only its top tile is known, a click opens the help of the pile */
+  /**
+   * A pile of the England board: its top tile has the same help as anywhere else; a click on a tile face down under it
+   * opens the help of the pile (how many are left, what a correspondence costs)
+   */
   displayHelp(item: MaterialItem, context: ItemContext) {
     const { type, id } = item.location
-    if (type !== LocationType.EnglandCharacterPile && type !== LocationType.EnglandAnimalPile) return super.displayHelp(item, context)
-    return MaterialMoveBuilder.displayLocationHelp({ type, id })
+    const underPile = (type === LocationType.EnglandCharacterPile || type === LocationType.EnglandAnimalPile) && item.id === undefined
+    return underPile ? MaterialMoveBuilder.displayLocationHelp({ type, id }) : super.displayHelp(item, context)
   }
 
   /** Probe moves the 3 facing tiles at once: it is played with its button on the Beagle, never by dragging a tile */
