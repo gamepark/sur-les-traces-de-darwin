@@ -77,6 +77,8 @@ export const summaryCss = css`
 
 export const listCss = css`
   flex: 1;
+  /* A flex child keeps the height of its content unless allowed to shrink: without it, the list cannot scroll */
+  min-height: 0;
   overflow: auto;
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(17em, 1fr));

@@ -1,6 +1,6 @@
 import { css } from '@emotion/react'
-import { BoardDescription, MaterialContext, TokenDescription } from '@gamepark/react-game'
-import { MaterialItem } from '@gamepark/rules-api'
+import { BoardDescription, ItemContext, MaterialContext, TokenDescription } from '@gamepark/react-game'
+import { MaterialItem, MaterialMoveBuilder } from '@gamepark/rules-api'
 import { AdvancedPublication } from '@gamepark/sur-les-traces-de-darwin/material/AdvancedPublication'
 import { Classification } from '@gamepark/sur-les-traces-de-darwin/material/Classification'
 import { LocationType } from '@gamepark/sur-les-traces-de-darwin/material/LocationType'
@@ -82,6 +82,12 @@ export class ClassificationDescription extends TokenDescription {
 /** The advanced Publications, open books like the Publications: an irregular shape with its shadow baked in */
 export class AdvancedPublicationDescription extends TokenDescription {
   help = AdvancedPublicationHelp
+
+  /** A click on the pile of a notebook opens the help of the pile, with all its Publications, rather than the one on top */
+  displayHelp(item: MaterialItem, context: ItemContext) {
+    if (item.location.type !== LocationType.PublicationSpace) return super.displayHelp(item, context)
+    return MaterialMoveBuilder.displayLocationHelp({ type: LocationType.PublicationSpace, player: item.location.player })
+  }
   width = 3.4
   height = 2.92
   images: Record<AdvancedPublication, string> = {

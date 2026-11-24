@@ -1,13 +1,15 @@
 import { css } from '@emotion/react'
-import { DevToolsHub, ExtensionInfoDialog, GameTable, GameTableNavigation, useRules } from '@gamepark/react-game'
+import { DevToolsHub, ExtensionInfoDialog, GameTable, useRules } from '@gamepark/react-game'
 import { SurLesTracesDeDarwinRules } from '@gamepark/sur-les-traces-de-darwin/SurLesTracesDeDarwinRules'
 import { isCorrespondences } from './expansion'
+import { CorrespondencesButton } from './extension/CorrespondencesButton'
 import { CorrespondencesPopup } from './extension/CorrespondencesPopup'
 import { getTableBounds } from './locators/TableLayout'
 import { TileViewer } from './dev/TileViewer'
 import { DeckLabel } from './panels/DeckLabel'
 import { NotebookBands } from './panels/NotebookBands'
 import { ViewOnMyAction } from './panels/ViewOnMyAction'
+import { ZoomButtons } from './panels/ZoomButtons'
 
 export function GameDisplay() {
   const rules = useRules<SurLesTracesDeDarwinRules>()!
@@ -15,7 +17,7 @@ export function GameDisplay() {
   return (
     <>
       <GameTable {...getTableBounds(rules.players.length, isCorrespondences(rules))} margin={margin} css={process.env.NODE_ENV === 'development' && tableBorder}>
-        <GameTableNavigation />
+        <ZoomButtons />
         <NotebookBands />
         <DeckLabel />
         <ViewOnMyAction />
@@ -25,6 +27,7 @@ export function GameDisplay() {
           </DevToolsHub>
         )}
       </GameTable>
+      <CorrespondencesButton />
       <ExtensionInfoDialog popups={isCorrespondences(rules) ? [<CorrespondencesPopup key="correspondences" />] : []} />
     </>
   )

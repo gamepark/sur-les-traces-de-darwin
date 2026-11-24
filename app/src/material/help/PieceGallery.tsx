@@ -11,10 +11,10 @@ const ZOOM = 3
 const MARGIN = 16
 
 /**
- * The new pieces of the expansion, small, side by side (as in Paper Tales): hovered, a piece grows to be read; a click
- * opens its help
+ * Pieces of the game, small, side by side (as in Paper Tales): hovered, a piece grows to be read (unless zoom is
+ * false, for pieces shown large enough); a click opens its help
  */
-export const PieceGallery: FC<{ type: MaterialType; ids: number[]; scale?: number; gap?: number; spread?: boolean }> = ({ type, ids, scale = 0.8, gap = 0.5, spread }) => {
+export const PieceGallery: FC<{ type: MaterialType; ids: number[]; scale?: number; gap?: number; spread?: boolean; zoom?: boolean }> = ({ type, ids, scale = 0.8, gap = 0.5, spread, zoom = true }) => {
   const [hover, setHover] = useState<{ id: number; x: number; y: number }>()
   const description = useMaterialDescription(type)
   /* An irregular piece has its shadow baked in its image: a second one would be drawn beside it */
@@ -52,8 +52,8 @@ export const PieceGallery: FC<{ type: MaterialType; ids: number[]; scale?: numbe
             style={size && { width: `${size.width}em`, height: `${size.height}em` }}
             move={displayHelp({ type: HelpDisplayType.Material, itemType: type, item: { id } }, HelpHistory.Keep)}
             transient
-            onMouseEnter={onEnter(id)}
-            onMouseLeave={() => setHover(undefined)}
+            onMouseEnter={zoom ? onEnter(id) : undefined}
+            onMouseLeave={zoom ? () => setHover(undefined) : undefined}
           >
             <div css={[zoomCss, !bakedShadow && shadowCss]} style={hover?.id === id ? { transform: `translate(-50%, -50%) translate(${hover.x}px, ${hover.y}px)` } : undefined}>
               <MaterialComponent type={type} itemId={id} />

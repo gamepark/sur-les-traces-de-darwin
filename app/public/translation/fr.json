@@ -368,8 +368,6 @@
   "help.rule.publication": "Remplissez les 4 cases d’une ligne (une <cls>classe</cls>) ou d’une colonne (un <eco>écosystème</eco>) : écrivez une <piece>Publication</piece>. Une seule fois par ligne et par colonne.",
   "help.publication.supply": "{count, plural, =0 {Plus aucune Publication sur le plateau} one {Il reste # Publication sur le plateau} other {Il reste # Publications sur le plateau}}",
   "help.theory-deck.count": "{count, plural, =0 {Plus aucune Théorie} one {Il reste # Théorie} other {Il reste # Théories}}",
-  "help.publication.mine": "{count, plural, one {Votre Publication} other {Vos # Publications}}",
-  "help.publication.theirs": "{count, plural, one {La Publication de {player}} other {Les # Publications de {player}}}",
   "tile.65.name": "Flamant du Chili",
   "tile.66.name": "Grizzli",
   "tile.67.name": "Crotale des bois",
@@ -498,5 +496,14 @@
   "extension.correspondences.send": "<b>Envoyer une correspondance</b> : une fois par tour, avant de prendre une tuile ou après le Voyage du Beagle, dépensez 2 <env/> pour un Personnage ou 3 <env/> pour un Animal du dessus d’une pile. Il rejoint votre carnet avec son bonus.",
   "extension.correspondences.darwin": "<b>Le jeton Darwin</b> n’appartient plus à personne et ne rapporte plus de PV. Chaque couronne le fait avancer d’une case sur le plateau Angleterre : vous gagnez ce qui est dessiné sur sa nouvelle case.",
   "extension.correspondences.classifications": "<b>Les Classifications</b> <cls/> sont piochées dans le sac et se posent sur une case de votre carnet. Couvrez cette case d’une tuile pour la retourner : 2 PV en fin de partie.",
-  "extension.correspondences.publications": "<b>Les Publications avancées</b> : le premier à compléter une ligne ou une colonne prend son livre au lieu d’une Publication. Il rapporte ses PV, et parfois un bonus."
+  "extension.correspondences.publications": "<b>Les Publications avancées</b> : le premier à compléter une ligne ou une colonne prend son livre au lieu d’une Publication. Il rapporte ses PV, et parfois un bonus.",
+  "extension.correspondences.button": "Extension Correspondances",
+  "help.pile.characters": "Personnages d’Angleterre",
+  "help.pile.animals": "Animaux d’Angleterre",
+  "help.pile.hidden": "{count, plural, =0 {Plus rien dessous.} one {# tuile face cachée dessous : personne ne la connaît.} other {# tuiles face cachée dessous : personne ne les connaît.}}",
+  "help.publications.written": "Publiées",
+  "help.publications.mine": "{count, plural, one {Vous avez écrit # Publication : elle vous rapporte {vp} PV en fin de partie.} other {Vous avez écrit # Publications : elles vous rapportent {vp} PV en fin de partie.}}",
+  "help.publications.theirs": "{count, plural, one {{player} a écrit # Publication : elle lui rapporte {vp} PV en fin de partie.} other {{player} a écrit # Publications : elles lui rapportent {vp} PV en fin de partie.}}",
+  "help.publications.click": "Cliquez sur un livre pour voir son aide.",
+  "help.publications.title": "Publications"
 }

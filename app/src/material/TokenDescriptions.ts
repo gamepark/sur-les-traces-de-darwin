@@ -1,6 +1,7 @@
 import { css } from '@emotion/react'
-import { TokenDescription } from '@gamepark/react-game'
-import { MaterialItem } from '@gamepark/rules-api'
+import { ItemContext, TokenDescription } from '@gamepark/react-game'
+import { MaterialItem, MaterialMoveBuilder } from '@gamepark/rules-api'
+import { LocationType } from '@gamepark/sur-les-traces-de-darwin/material/LocationType'
 import compass from '../images/tokens/compass.webp'
 import darwin from '../images/tokens/darwin.webp'
 import guide1 from '../images/tokens/guide-1.jpg'
@@ -78,6 +79,12 @@ export class GuideDescription extends TokenDescription {
 
 export class PublicationDescription extends TokenDescription {
   help = PublicationHelp
+
+  /** A click on the pile of a notebook opens the help of the pile, with all its Publications, rather than the one on top */
+  displayHelp(item: MaterialItem, context: ItemContext) {
+    if (item.location.type !== LocationType.PublicationSpace) return super.displayHelp(item, context)
+    return MaterialMoveBuilder.displayLocationHelp({ type: LocationType.PublicationSpace, player: item.location.player })
+  }
 
   getItemExtraCss(item: MaterialItem) {
     return snapOnViewChange(item)

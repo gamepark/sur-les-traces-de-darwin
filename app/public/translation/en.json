@@ -368,8 +368,6 @@
   "help.rule.publication": "Fill the 4 spaces of a row (a <cls>class</cls>) or of a column (an <eco>ecosystem</eco>): write a <piece>Publication</piece>. Only once per row and per column.",
   "help.publication.supply": "{count, plural, =0 {No Publication left on the board} one {# Publication left on the board} other {# Publications left on the board}}",
   "help.theory-deck.count": "{count, plural, =0 {No Theory left} one {# Theory left} other {# Theories left}}",
-  "help.publication.mine": "{count, plural, one {Your Publication} other {Your # Publications}}",
-  "help.publication.theirs": "{count, plural, one {The Publication of {player}} other {The # Publications of {player}}}",
   "tile.65.name": "Chilean flamingo",
   "tile.66.name": "Grizzly bear",
   "tile.67.name": "Timber rattlesnake",
@@ -498,5 +496,14 @@
   "extension.correspondences.send": "<b>Send a Correspondence</b>: once per turn, before you take a tile or after the Voyage of the Beagle, spend 2 <env/> for a Character or 3 <env/> for an Animal on top of a pile. It joins your notebook with its bonus.",
   "extension.correspondences.darwin": "<b>The Darwin token</b> belongs to no one and no longer gives VP. Each crown moves it one space forward on the England board: you gain what is drawn on its new space.",
   "extension.correspondences.classifications": "<b>The Classifications</b> <cls/> are drawn from the bag and placed on a space of your notebook. Cover that space with a tile to flip it: 2 VP at the end of the game.",
-  "extension.correspondences.publications": "<b>The Advanced Publications</b>: the first to complete a row or a column takes its book instead of a Publication. It gives its VP, and sometimes a bonus."
+  "extension.correspondences.publications": "<b>The Advanced Publications</b>: the first to complete a row or a column takes its book instead of a Publication. It gives its VP, and sometimes a bonus.",
+  "extension.correspondences.button": "Correspondence expansion",
+  "help.pile.characters": "Characters of England",
+  "help.pile.animals": "Animals of England",
+  "help.pile.hidden": "{count, plural, =0 {Nothing left under it.} one {# tile face down under it: no one knows it.} other {# tiles face down under it: no one knows them.}}",
+  "help.publications.written": "Written",
+  "help.publications.mine": "{count, plural, one {You wrote # Publication: it scores {vp} VP at the end of the game.} other {You wrote # Publications: they score {vp} VP at the end of the game.}}",
+  "help.publications.theirs": "{count, plural, one {{player} wrote # Publication: it scores {vp} VP at the end of the game.} other {{player} wrote # Publications: they score {vp} VP at the end of the game.}}",
+  "help.publications.click": "Click a book to see its help.",
+  "help.publications.title": "Publications"
 }

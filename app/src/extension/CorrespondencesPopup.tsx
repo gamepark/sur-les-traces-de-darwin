@@ -14,7 +14,7 @@ import darwin from '../images/tokens/darwin.webp'
 import advancedPublication from '../images/tokens/advanced-publication-1.webp'
 import { SheetIcon, SheetLine, SheetSection, SpecimenSheet } from '../material/help/SpecimenSheet'
 import { pieceIcons } from '../material/help/PieceIcons'
-import { PieceGallery } from './PieceGallery'
+import { PieceGallery } from '../material/help/PieceGallery'
 
 /* The England board is tall: its line shows a square of it, as the other icons of the line */
 const boardIconCss = css`

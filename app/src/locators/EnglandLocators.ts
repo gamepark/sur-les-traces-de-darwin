@@ -6,6 +6,7 @@ import { MaterialType } from '@gamepark/sur-les-traces-de-darwin/material/Materi
 import { isCorrespondences } from '../expansion'
 import bag from '../images/tokens/bag.webp'
 import { BagHelp } from '../material/help/ExpansionHelps'
+import { EnglandPileHelp } from '../material/help/EnglandPileHelp'
 import {
   advancedPublicationSlots,
   classificationBagCoordinates,
@@ -29,8 +30,18 @@ export class EnglandBoardLocator extends Locator {
   }
 }
 
+/** No place is drawn: the help of a pile, opened by a click on any of its tiles (see TileDescription.displayHelp) */
+class EnglandPileDescription extends LocationDescription {
+  width = 4.47
+  height = 4.47
+  help = EnglandPileHelp
+}
+
 /** The two face-up piles of Characters, and of Animals, on their printed spaces; the top one only can be taken */
 abstract class EnglandPileLocator extends DeckLocator {
+  locationDescription = new EnglandPileDescription()
+  /** Only the top tile of a pile is known, the others lie face down: its help is not browsed from tile to tile */
+  navigationSorts = []
   abstract piles: Record<number, { x: number; y: number }>
   rotateZ = ENGLAND_ROTATION
   gap = { x: -0.05, y: -0.05 }

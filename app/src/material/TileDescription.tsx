@@ -1,5 +1,5 @@
 import { ItemContext, TokenDescription } from '@gamepark/react-game'
-import { isMoveItemsAtOnce, isMoveItemType, MaterialItem, MaterialMove } from '@gamepark/rules-api'
+import { isMoveItemsAtOnce, isMoveItemType, MaterialItem, MaterialMove, MaterialMoveBuilder } from '@gamepark/rules-api'
 import { LocationType } from '@gamepark/sur-les-traces-de-darwin/material/LocationType'
 import { MaterialType } from '@gamepark/sur-les-traces-de-darwin/material/MaterialType'
 import { isCharacter, Tile } from '@gamepark/sur-les-traces-de-darwin/material/Tile'
@@ -41,6 +41,13 @@ export class TileDescription extends TokenDescription {
   }
   menuAlwaysVisible = true
   help = TileHelp
+
+  /** A pile of the England board: only its top tile is known, a click opens the help of the pile */
+  displayHelp(item: MaterialItem, context: ItemContext) {
+    const { type, id } = item.location
+    if (type !== LocationType.EnglandCharacterPile && type !== LocationType.EnglandAnimalPile) return super.displayHelp(item, context)
+    return MaterialMoveBuilder.displayLocationHelp({ type, id })
+  }
 
   /** Probe moves the 3 facing tiles at once: it is played with its button on the Beagle, never by dragging a tile */
   canDrag(move: MaterialMove, context: ItemContext) {

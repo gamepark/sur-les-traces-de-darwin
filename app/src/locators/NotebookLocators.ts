@@ -1,7 +1,8 @@
 import { tintedDropArea } from './dropArea'
-import { ItemContext, ListLocator, Locator, MaterialContext } from '@gamepark/react-game'
+import { ItemContext, ListLocator, LocationDescription, Locator, MaterialContext } from '@gamepark/react-game'
 import { Location, MaterialItem } from '@gamepark/rules-api'
 import { MaterialType } from '@gamepark/sur-les-traces-de-darwin/material/MaterialType'
+import { PublicationsHelp } from '../material/help/PublicationsHelp'
 import { BAND_HEIGHT, BOARD_HEIGHT, BOARD_WIDTH, getNotebookPlacement, rotateAround, zoomOnHover } from './TableLayout'
 
 /** My notebook at full size, the opponents' ones smaller, each a little askew: the items on them follow */
@@ -112,7 +113,15 @@ export class TheorySpaceLocator extends OnNotebookLocator {
  * The printed book, measured on the notebook image: 195 to 496 px wide, 47 to 284 px high; the first Publication covers
  * it exactly. The advanced Publications of the Correspondances expansion pile above the others, a little shifted.
  */
+class PublicationsDescription extends LocationDescription {
+  width = 3.32
+  height = 2.85
+  help = PublicationsHelp
+}
+
 export class PublicationSpaceLocator extends OnNotebookLocator {
+  /** No place is drawn: its help shows all the Publications of the pile (see PublicationDescription.displayHelp) */
+  locationDescription = new PublicationsDescription()
   positionOnParent = { x: 10.42, y: 7.1 }
   gap = { z: 0.05 }
 
