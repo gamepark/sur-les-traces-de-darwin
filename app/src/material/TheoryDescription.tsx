@@ -1,5 +1,6 @@
 import { faArrowDown } from '@fortawesome/free-solid-svg-icons/faArrowDown'
 import { faBookOpen } from '@fortawesome/free-solid-svg-icons/faBookOpen'
+import { faXmark } from '@fortawesome/free-solid-svg-icons/faXmark'
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
 import { ItemContext, TokenDescription } from '@gamepark/react-game'
 import { isMoveItemType, MaterialItem, MaterialMove } from '@gamepark/rules-api'
@@ -7,7 +8,6 @@ import { LocationType } from '@gamepark/sur-les-traces-de-darwin/material/Locati
 import { MaterialType } from '@gamepark/sur-les-traces-de-darwin/material/MaterialType'
 import { Trans } from 'react-i18next'
 import { Theory } from '@gamepark/sur-les-traces-de-darwin/material/Theory'
-import { TheoryPile } from '@gamepark/sur-les-traces-de-darwin/rules/DevelopTheoryRule'
 import chapter1 from '../images/theories/chapter-1.webp'
 import chapter2 from '../images/theories/chapter-2.webp'
 import chapter3 from '../images/theories/chapter-3.webp'
@@ -82,38 +82,52 @@ export class TheoryDescription extends TokenDescription {
 
   /**
    * A click on a Theory opens its help. It is taken (on display or on top of a draw pile) with its button, at the left
-   * of the banner; a 7th Theory is returned under the upper or the lower draw pile, one button for each.
+   * of the banner.
+   * With a 7th Theory, each one of the notebook has a single seal to discard it: once pressed, the Theory is chosen, and
+   * each draw pile shows a seal to put it underneath. A Theory may also be dragged onto a pile. Two buttons on each of the
+   * 7 Theories would cover the whole notebook.
    */
-  getItemMenu(_item: MaterialItem, context: ItemContext, legalMoves: MaterialMove[]) {
+  getItemMenu(item: MaterialItem, context: ItemContext, legalMoves: MaterialMove[]) {
     const moves = legalMoves.filter(isMoveItemType(MaterialType.Theory)).filter((move) => move.itemIndex === context.index)
-    if (!moves.length) return
+    const take = moves.find((move) => move.location.type === LocationType.TheorySpace)
+    if (take) {
+      return (
+        <SealButton move={take} x={-2.4} y={0} labelPosition="left" label={<Trans i18nKey="button.take-theory" defaults="Take" />}>
+          <FontAwesomeIcon icon={faBookOpen} />
+        </SealButton>
+      )
+    }
+    return moves.length ? this.getDiscardMenu(item, context) : undefined
+  }
+
+  /** The seal of a Theory of the notebook: choose it to be discarded, or change one's mind */
+  getDiscardMenu(item: MaterialItem, context: ItemContext) {
+    const theories = context.rules.material(MaterialType.Theory)
+    if (!item.selected) {
+      return (
+        <SealButton
+          moves={[...theories.selected().unselectItems(), theories.index(context.index).selectItem()]}
+          options={{ transient: true }}
+          x={-2.4}
+          y={0}
+          labelPosition="left"
+          label={<Trans i18nKey="button.return-theory" defaults="Discard" />}
+        >
+          <FontAwesomeIcon icon={faArrowDown} />
+        </SealButton>
+      )
+    }
     return (
-      <>
-        {moves.map((move, index) =>
-          move.location.type === LocationType.TheoryDeck ? (
-            <SealButton
-              key={move.location.id}
-              move={move}
-              x={-2.4}
-              y={index ? 0.9 : -0.9}
-              labelPosition="left"
-              label={
-                move.location.id === TheoryPile.First ? (
-                  <Trans i18nKey="button.return-theory.first" defaults="Under the upper pile" />
-                ) : (
-                  <Trans i18nKey="button.return-theory.second" defaults="Under the lower pile" />
-                )
-              }
-            >
-              <FontAwesomeIcon icon={faArrowDown} />
-            </SealButton>
-          ) : (
-            <SealButton key="take" move={move} x={-2.4} y={0} labelPosition="left" label={<Trans i18nKey="button.take-theory" defaults="Take" />}>
-              <FontAwesomeIcon icon={faBookOpen} />
-            </SealButton>
-          )
-        )}
-      </>
+      <SealButton
+        move={theories.index(context.index).unselectItem()}
+        options={{ transient: true }}
+        x={-2.4}
+        y={0}
+        labelPosition="left"
+        label={<Trans i18nKey="button.return-theory.cancel" defaults="Cancel" />}
+      >
+        <FontAwesomeIcon icon={faXmark} />
+      </SealButton>
     )
   }
 }

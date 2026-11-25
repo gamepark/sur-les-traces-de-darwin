@@ -1,7 +1,10 @@
-import { tintedDragOnlyDropArea } from './dropArea'
+import { DragOnlyDropArea, tintedDragOnlyDropArea, tintedShineCss } from './dropArea'
+import { TheoryPileSeal } from '../material/TheoryPileSeal'
 import { DeckLocator, ItemContext, Locator, MaterialContext, PileLocator } from '@gamepark/react-game'
-import { Location, MaterialItem } from '@gamepark/rules-api'
-import { TheoryPile } from '@gamepark/sur-les-traces-de-darwin/rules/DevelopTheoryRule'
+import { isMoveItemType, Location, MaterialItem, MaterialMove } from '@gamepark/rules-api'
+import { LocationType } from '@gamepark/sur-les-traces-de-darwin/material/LocationType'
+import { MaterialType } from '@gamepark/sur-les-traces-de-darwin/material/MaterialType'
+import { TheoryPile, theoryPiles } from '@gamepark/sur-les-traces-de-darwin/rules/DevelopTheoryRule'
 import {
   compassSupplyOnBoard,
   getBeagleSpaceCoordinates,
@@ -74,10 +77,35 @@ export class BeagleSpaceLocator extends Locator {
   }
 }
 
-/** The two draw piles on their spaces of the scroll (the lower one is the dashed space); no offset between their cards */
+/**
+ * The two draw piles on their spaces of the scroll (the lower one is the dashed space); no offset between their cards.
+ * A 7th Theory can be dragged onto either pile, to go underneath. Once chosen with its seal (see TheoryDescription), each
+ * pile shows a seal (TheoryPileSeal) that puts it there: an empty pile too, since the place bears it, not its Theories.
+ * The framework puts buttons on items only: the seal is the content of the place.
+ */
+export class TheoryPileDescription extends DragOnlyDropArea {
+  constructor() {
+    super({ width: 6.16, height: 3.42, extraCss: tintedShineCss })
+  }
+
+  content = TheoryPileSeal
+
+  /** The move of the seal: the chosen Theory put under this pile */
+  isChosenTheoryMove(move: MaterialMove, location: Location, context: MaterialContext) {
+    const chosen = context.rules.material(MaterialType.Theory).selected().getIndexes()[0]
+    return chosen !== undefined && isMoveItemType(MaterialType.Theory)(move) && move.itemIndex === chosen && this.isMoveToLocation(move, location, context)
+  }
+}
+
 export class TheoryDeckLocator extends DeckLocator {
   /** The help of a draw pile or of a supply of identical pieces is not browsed from piece to piece */
   navigationSorts = []
+
+  locationDescription = new TheoryPileDescription()
+
+  getLocations() {
+    return theoryPiles.map((id) => ({ type: LocationType.TheoryDeck, id }))
+  }
 
   getCoordinates(location: Location, context: MaterialContext) {
     return onJourneyBoard(theoryDeckOnBoard[(location.id as TheoryPile) ?? TheoryPile.First], context)

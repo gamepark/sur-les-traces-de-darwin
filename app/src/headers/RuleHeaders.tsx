@@ -76,10 +76,13 @@ export const DevelopTheoryHeader = () => {
 export const ReturnTheoryHeader = () => {
   const { t } = useTranslation()
   const { itsMe, name } = useActivePlayer()
+  // The Theory chosen with its seal: each draw pile has its seal
+  const chosen = useRules<SurLesTracesDeDarwinRules>()?.material(MaterialType.Theory).selected().length
+  if (itsMe && chosen) return <>{t('header.return-theory.pile', 'Choose the draw pile to discard this Theory under')}</>
   return itsMe ? (
-    <>{t('header.return-theory.me', 'You have 7 Theories: return one to the bottom of a draw pile')}</>
+    <>{t('header.return-theory.me', 'You have 7 Theories: discard one under a draw pile')}</>
   ) : (
-    <>{t('header.return-theory', { defaultValue: '{player} must return a Theory to the bottom of a draw pile', player: name })}</>
+    <>{t('header.return-theory', { defaultValue: '{player} must discard a Theory under a draw pile', player: name })}</>
   )
 }
 
