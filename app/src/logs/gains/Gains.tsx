@@ -6,7 +6,7 @@ import { MaterialType } from '@gamepark/sur-les-traces-de-darwin/material/Materi
 import { PUBLICATION_VP } from '@gamepark/sur-les-traces-de-darwin/rules/helpers/ScoreHelper'
 import { PlayerColor } from '@gamepark/sur-les-traces-de-darwin/PlayerColor'
 import { FC, ReactNode } from 'react'
-import { Trans } from 'react-i18next'
+import { Trans, useTranslation } from 'react-i18next'
 import compass from '../../images/tokens/compass.webp'
 import darwin from '../../images/tokens/darwin.webp'
 import envelope from '../../images/tokens/envelope.jpg'
@@ -20,26 +20,24 @@ import { drawOf, GainContext, gainContext, gainMatches } from './gainMatches'
 type GainProps = GainContext & { moves: MoveItem[] }
 
 type GainLineProps = {
-  /** The picture of the piece */
+  /** The picture of the piece, which opens its help; its name shows on hover */
   src?: string
+  name: string
   round?: boolean
-  /** The piece whose help its name opens */
   type: MaterialType
   id?: number
-  /** Several pieces of the same kind gained at once */
+  /** How many pieces of the same kind, or spaces for Darwin */
   count?: number
   vp?: number
-  children?: ReactNode
   after?: ReactNode
 }
 
-/** One gain on its own line: how many, the piece, its name opening its help, then what it is worth */
-const GainLine: FC<GainLineProps> = ({ src, round, type, id, count = 1, vp, children, after }) => (
+/** One gain on its own line: how many, the picture of the piece (a click opens its help), then what it is worth */
+const GainLine: FC<GainLineProps> = ({ src, name, round, type, id, count = 1, vp, after }) => (
   <div css={gainCss}>
     <span css={gainCountCss}>+{count}</span>
-    <span css={[gainIconCss, round && roundIconCss]}>{src && <img src={src} alt="" />}</span>
     <HelpLink type={type} id={id}>
-      {children}
+      <span css={[gainIconCss, round && roundIconCss]}>{src && <img src={src} alt={name} title={name} />}</span>
     </HelpLink>
     {after}
     {vp !== undefined && (
@@ -55,41 +53,54 @@ const classificationId = (move: MoveItem, { rules, consequences }: GainContext) 
 
 /** A Classification, validated or not: 2 VP once a tile covers its space */
 const ClassificationLine: FC<{ move: MoveItem; context: GainContext }> = ({ move, context }) => {
+  const { t } = useTranslation()
   const id = classificationId(move, context)
   const validated = !!move.location.rotation
   return (
     <GainLine
       src={id !== undefined ? classificationDescription.getImage(id) : undefined}
+      name={validated ? t('log.gain.classification.validated', 'Validated Classification') : t('log.gain.classification', 'Classification')}
       round
       type={MaterialType.Classification}
       id={id}
       vp={validated ? CLASSIFICATION_VP : undefined}
-    >
-      {validated ? <Trans i18nKey="log.gain.classification.validated" defaults="Validated Classification" /> : <Trans i18nKey="log.gain.classification" defaults="Classification" />}
-    </GainLine>
+    />
+  )
+}
+
+const PublicationLine: FC<{ move: MoveItem; rules: GainContext['rules'] }> = ({ move, rules }) => {
+  const { t } = useTranslation()
+  const id = rules.material(MaterialType.Publication).getItem<number>(move.itemIndex).id
+  const advanced = isAdvancedPublication(id)
+  return (
+    <GainLine
+      src={publicationDescription.getImage(id)}
+      name={advanced ? t('log.gain.publication.advanced', 'Advanced Publication') : t('log.gain.publication', 'Publication')}
+      type={MaterialType.Publication}
+      id={id}
+      vp={advanced ? AdvancedPublicationDescriptions[id].vp : PUBLICATION_VP}
+    />
   )
 }
 
 /** How each kind of gain is told */
 const gainComponents: Record<GainKind, FC<GainProps>> = {
   [GainKind.Guide]: ({ moves, rules }) => {
+    const { t } = useTranslation()
     const id = rules.material(MaterialType.Guide).getItem<number>(moves[0].itemIndex).id
-    return (
-      <GainLine src={guideDescription.getImage(id)} round type={MaterialType.Guide} id={id} count={moves.length}>
-        <Trans i18nKey="log.gain.guide" defaults="{count, plural, one {Guide} other {Guides}}" values={{ count: moves.length }} />
-      </GainLine>
-    )
+    return <GainLine src={guideDescription.getImage(id)} name={t('log.gain.guide', 'Guide')} round type={MaterialType.Guide} id={id} count={moves.length} />
   },
-  [GainKind.Compass]: ({ moves }) => (
-    <GainLine src={compass} type={MaterialType.Compass} count={moves.length}>
-      <Trans i18nKey="log.gain.compass" defaults="{count, plural, one {Compass} other {Compasses}}" values={{ count: moves.length }} />
-    </GainLine>
-  ),
+  [GainKind.Compass]: ({ moves }) => {
+    const { t } = useTranslation()
+    return <GainLine src={compass} name={t('log.gain.compass', 'Compass')} type={MaterialType.Compass} count={moves.length} />
+  },
   [GainKind.DarwinToken]: ({ rules }) => {
+    const { t } = useTranslation()
     const holder = rules.material(MaterialType.DarwinToken).getItem()?.location.player as PlayerColor | undefined
     return (
       <GainLine
         src={darwin}
+        name={t('log.gain.darwin', 'Darwin token')}
         type={MaterialType.DarwinToken}
         after={
           holder !== undefined && (
@@ -98,23 +109,17 @@ const gainComponents: Record<GainKind, FC<GainProps>> = {
             </span>
           )
         }
-      >
-        <Trans i18nKey="log.gain.darwin" defaults="Darwin token" />
-      </GainLine>
+      />
     )
   },
-  [GainKind.DarwinWalk]: ({ moves }) => (
-    <GainLine src={darwin} type={MaterialType.DarwinToken} count={moves.length}>
-      <Trans i18nKey="log.gain.darwin.walk" defaults="{count, plural, one {Space for Darwin} other {Spaces for Darwin}}" values={{ count: moves.length }} />
-    </GainLine>
-  ),
+  [GainKind.DarwinWalk]: ({ moves }) => {
+    const { t } = useTranslation()
+    return <GainLine src={darwin} name={t('log.gain.darwin.walk', 'Darwin walks in England')} type={MaterialType.DarwinToken} count={moves.length} />
+  },
   [GainKind.Envelope]: ({ moves }) => {
+    const { t } = useTranslation()
     const count = moves.reduce((sum, move) => sum + (move.quantity ?? 1), 0)
-    return (
-      <GainLine src={envelope} type={MaterialType.Envelope} count={count}>
-        <Trans i18nKey="log.gain.envelope" defaults="{count, plural, one {Envelope} other {Envelopes}}" values={{ count }} />
-      </GainLine>
-    )
+    return <GainLine src={envelope} name={t('log.gain.envelope', 'Envelope')} type={MaterialType.Envelope} count={count} />
   },
   [GainKind.Classification]: ({ moves, ...context }) => (
     <>
@@ -132,32 +137,16 @@ const gainComponents: Record<GainKind, FC<GainProps>> = {
   ),
   [GainKind.Publication]: ({ moves, rules }) => (
     <>
-      {moves.map((move) => {
-        const id = rules.material(MaterialType.Publication).getItem<number>(move.itemIndex).id
-        return (
-          <GainLine key={move.itemIndex} src={publicationDescription.getImage(id)} type={MaterialType.Publication} id={id} vp={PUBLICATION_VP}>
-            <Trans i18nKey="log.gain.publication" defaults="Publication" />
-          </GainLine>
-        )
-      })}
+      {moves.map((move) => (
+        <PublicationLine key={move.itemIndex} move={move} rules={rules} />
+      ))}
     </>
   ),
   [GainKind.AdvancedPublication]: ({ moves, rules }) => (
     <>
-      {moves.map((move) => {
-        const id = rules.material(MaterialType.Publication).getItem<number>(move.itemIndex).id
-        return (
-          <GainLine
-            key={move.itemIndex}
-            src={publicationDescription.getImage(id)}
-            type={MaterialType.Publication}
-            id={id}
-            vp={isAdvancedPublication(id) ? AdvancedPublicationDescriptions[id].vp : undefined}
-          >
-            <Trans i18nKey="log.gain.publication.advanced" defaults="Advanced Publication" />
-          </GainLine>
-        )
-      })}
+      {moves.map((move) => (
+        <PublicationLine key={move.itemIndex} move={move} rules={rules} />
+      ))}
     </>
   )
 }

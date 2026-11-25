@@ -7,7 +7,8 @@ import { FC } from 'react'
 import { Trans } from 'react-i18next'
 import { TileLink } from '../LogLinks'
 import { rulesOf } from '../logHelpers'
-import { costCss } from '../logs.css'
+import envelope from '../../images/tokens/envelope.jpg'
+import { costCss, costIconCss } from '../logs.css'
 import { TileThumb } from '../thumbs'
 
 /** An animal studied (rulebook p. 7) */
@@ -45,9 +46,9 @@ export const CorrespondenceLog: FC<MaterialLogProps<MoveItem>> = ({ move, contex
       <span>
         <Trans
           i18nKey="log.correspondence"
-          defaults="<b>Correspondence</b>: <tile/> <cost>(−{cost} Envelopes)</cost>"
+          defaults="<b>Correspondence</b>: takes the tile <tile/> <cost>−{cost}</cost> <env/>"
           values={{ cost: correspondenceCost(item.location.type) }}
-          components={{ b: <b />, tile: <TileLink tile={item.id} />, cost: <span css={costCss} /> }}
+          components={{ b: <b />, tile: <TileLink tile={item.id} />, cost: <span css={costCss} />, env: <img src={envelope} alt="" css={costIconCss} /> }}
         />
       </span>
     </>

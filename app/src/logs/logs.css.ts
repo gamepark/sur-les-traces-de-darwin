@@ -76,11 +76,20 @@ export const actionCss = css`
   }
 `
 
-/** What the action costs, after it, in the red of the wax */
+/** What the action costs, after it, in the red of the wax, then the piece paid */
 export const costCss = css`
-  margin-left: 0.2em;
+  margin-left: 0.3em;
   color: ${wax};
   font-weight: 700;
+`
+
+export const costIconCss = css`
+  && {
+    height: 1em;
+    width: auto;
+    vertical-align: -0.12em;
+    border-radius: 0.08em;
+  }
 `
 
 /** What the action brings: one gain a line under it, joined to it by a thin stroke */
