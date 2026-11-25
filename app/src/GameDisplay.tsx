@@ -5,6 +5,7 @@ import { isCorrespondences } from './expansion'
 import { CorrespondencesButton } from './extension/CorrespondencesButton'
 import { CorrespondencesPopup } from './extension/CorrespondencesPopup'
 import { getTableBounds } from './locators/TableLayout'
+import { TestStates } from './dev/TestStates'
 import { TileViewer } from './dev/TileViewer'
 import { DeckLabel } from './panels/DeckLabel'
 import { NotebookBands } from './panels/NotebookBands'
@@ -23,6 +24,7 @@ export function GameDisplay() {
         <ViewOnMyAction />
         {process.env.NODE_ENV === 'development' && (
           <DevToolsHub fabBottom="calc(5em)">
+            <TestStates />
             <TileViewer />
           </DevToolsHub>
         )}
