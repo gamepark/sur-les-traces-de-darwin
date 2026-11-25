@@ -1,5 +1,6 @@
 import { MaterialMove } from '@gamepark/rules-api'
 import { describe, expect, it } from 'vitest'
+import { AdvancedPublication } from '../material/AdvancedPublication'
 import { LocationType } from '../material/LocationType'
 import { MaterialType } from '../material/MaterialType'
 import { Theory } from '../material/Theory'
@@ -85,5 +86,15 @@ describe('Scoring (rulebook p. 11)', () => {
     animal(Tile.Moose, 0, 1) // 1 icon
     theory(Theory.MorphologyAndEmbryology)
     expect(new ScoreHelper(rules.game, player).theoriesScore).toBe(6)
+  })
+})
+
+describe('Chapter XV (Recapitulation)', () => {
+  it('2 VP per book: the Publications of the base game and the advanced ones of Correspondances', () => {
+    const { rules, theory, take } = setupNotebook()
+    take(MaterialType.Publication, LocationType.PublicationSupply, LocationType.PublicationSpace, 2)
+    rules.play(rules.material(MaterialType.Publication).createItem({ id: AdvancedPublication.RedPanda, location: { type: LocationType.PublicationSpace, player } }))
+    theory(Theory.Recapitulation)
+    expect(new ScoreHelper(rules.game, player).theoriesScore).toBe(2 * 3)
   })
 })

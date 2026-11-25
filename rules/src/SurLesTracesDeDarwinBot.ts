@@ -18,7 +18,7 @@ import { PlayerColor } from './PlayerColor'
 import { EnglandHelper } from './rules/helpers/EnglandHelper'
 import { JourneyHelper } from './rules/helpers/JourneyHelper'
 import { NotebookHelper } from './rules/helpers/NotebookHelper'
-import { Memory } from './rules/Memory'
+import { RuleId } from './rules/RuleId'
 import { SurLesTracesDeDarwinRules } from './SurLesTracesDeDarwinRules'
 
 type Game = MaterialGame<PlayerColor, MaterialType, LocationType>
@@ -95,7 +95,7 @@ export class SurLesTracesDeDarwinBot extends RandomBot<MaterialGame, MaterialMov
   }
 
   /**
-   * A Probe spends a Guide and replaces the 3 tiles facing the Beagle with 3 tiles of the draw pile, unknown: the bot
+   * A Probe, once the Guide is discarded, replaces the 3 tiles facing the Beagle with 3 tiles of the draw pile, unknown: the bot
    * draws them a few times among the tiles it has not seen, and takes the average of the best tile it would then take
    */
   private probe(view: Game): number {
@@ -110,8 +110,7 @@ export class SurLesTracesDeDarwinBot extends RandomBot<MaterialGame, MaterialMov
       rules.play(journey.facingTiles.deleteItemsAtOnce())
       const tiles = sampleSize(unseen, 3)
       rules.play(rules.material(MaterialType.Tile).createItemsAtOnce(spaces.map((space, i) => ({ id: tiles[i], location: { type: LocationType.JourneySpace, ...space } }))))
-      rules.play(new NotebookHelper(game, this.player).guides.limit(1).moveItem({ type: LocationType.GuideSupply }))
-      rules.memorize(Memory.GuideUsed, true)
+      rules.play(rules.startPlayerTurn(RuleId.Study, this.player))
       total += this.bestChoice(game, 1)
     }
     return total / PROBE_DRAWS

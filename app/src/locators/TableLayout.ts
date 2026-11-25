@@ -109,24 +109,30 @@ export const onJourneyBoard = (offset: XYCoordinates, context: MaterialContext) 
 
 /** The Beagle sails clockwise on the arrows printed around the grid: above, right, below then left of it */
 /** Above the tiles (z), clear of the grid */
+/**
+ * The height the Beagle rests and sails at (em): above the draw piles of Theories it lies beside on the right column, and
+ * above their counters (z 2). Seen from above, the height does not show.
+ */
+export const BEAGLE_HEIGHT = 2.5
+
 export const getBeagleSpaceCoordinates = (space: number, context: MaterialContext) => {
   const k = space % 3
   switch (Math.floor(space / 3)) {
     case 0:
-      return { ...onJourneyBoard({ x: journeyColumns[k], y: -7.25 }, context), z: 0.5 }
+      return { ...onJourneyBoard({ x: journeyColumns[k], y: -7.25 }, context), z: BEAGLE_HEIGHT }
     case 1:
-      return { ...onJourneyBoard({ x: 9.55, y: journeyRows[k] }, context), z: 0.5 }
+      return { ...onJourneyBoard({ x: 9.55, y: journeyRows[k] }, context), z: BEAGLE_HEIGHT }
     case 2:
-      return { ...onJourneyBoard({ x: journeyColumns[2 - k], y: 10.24 }, context), z: 0.5 }
+      return { ...onJourneyBoard({ x: journeyColumns[2 - k], y: 10.24 }, context), z: BEAGLE_HEIGHT }
     default:
-      return { ...onJourneyBoard({ x: -8.29, y: journeyRows[2 - k] }, context), z: 0.5 }
+      return { ...onJourneyBoard({ x: -8.29, y: journeyRows[2 - k] }, context), z: BEAGLE_HEIGHT }
   }
 }
 
 /** The corner of the board the Beagle rounds when it sails from a side (0 above, 1 right, 2 below, 3 left) to the next one */
 export const getBeagleCorner = (side: number, context: MaterialContext) => {
   const [x, y] = [[9.55, -7.25], [9.55, 10.24], [-8.29, 10.24], [-8.29, -7.25]][side % 4]
-  return { ...onJourneyBoard({ x, y }, context), z: 0.5 }
+  return { ...onJourneyBoard({ x, y }, context), z: BEAGLE_HEIGHT }
 }
 
 /** From a Beagle space, the side away from the grid */

@@ -1,5 +1,5 @@
 import { css } from '@emotion/react'
-import { fellFont, wax } from '../theme/logbook'
+import { fellFont, mulishFont, wax } from '../theme/logbook'
 import { slipCss } from './sealStyles'
 
 /** The slip of paper of the counters laid across a pile (Publications, Theory draw piles), like the one of the tile draw pile */
@@ -9,30 +9,30 @@ export const countLabelCss = css`
   align-items: center;
   justify-content: center;
   gap: 0.05em;
-  padding: 0 0.35em 0 0.15em;
+  padding: 0 0.45em 0 0.3em;
   line-height: 1;
   width: 100%;
   height: 100%;
   color: ${wax};
   font-family: ${fellFont};
-  font-size: 0.85em;
+  font-size: 0.8em;
   box-shadow: none;
 `
 
 /** The sign stays small, so that the number has room */
 export const timesCss = css`
-  font-size: 0.65em;
+  font-family: ${mulishFont};
+  font-weight: 600;
+  font-size: 0.7em;
 `
 
 /**
- * The old-style figures of the logbook serif are not on one line: 3, 4, 5, 7 and 9 hang below it, the others sit on it.
- * The hanging ones are lifted to look centred in the slip, like the others.
+ * The figures in Mulish, as everywhere else in the game: the old-style figures of the logbook serif hang below the line
+ * and its 11 reads II
  */
-export const figureCss = (count: number) => ([3, 4, 5, 7, 9].includes(count) ? hangingCss : undefined)
-
-const hangingCss = css`
-  display: inline-block;
-  translate: 0 -0.12em;
+export const figuresCss = css`
+  font-family: ${mulishFont};
+  font-weight: 700;
 `
 
 /**

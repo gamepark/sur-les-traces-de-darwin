@@ -20,6 +20,7 @@ import publication from '../images/tokens/publication-1.webp'
 import { BAND_HEIGHT, BOARD_HEIGHT, BOARD_WIDTH, getMainPlayer, getMe, getNotebookPlacement } from '../locators/TableLayout'
 import { leather } from './leather'
 import { TableAnchor } from '../table/TableAnchor'
+import { TurnOrderSeal } from './TurnOrderSeal'
 
 
 /**
@@ -110,6 +111,7 @@ const NotebookBand: FC<{ player: PlayerColor; eye?: 'view' | 'viewed' }> = ({ pl
   return (
     <div css={[bandCss, eye === 'view' && smallBandCss, active && activeCss, darwin && (eye === 'view' ? smallDarwinRoomCss : darwinRoomCss)]} style={{ backgroundColor: leather[player] }}>
       <Avatar playerId={player} css={avatarCss} />
+      <TurnOrderSeal player={player} />
       <span css={nameCss}>{name}</span>
       {eye && <FontAwesomeIcon icon={eye === 'viewed' ? faEye : faEyeOpen} css={eyeCss} />}
       {active && <FontAwesomeIcon icon={faHourglassHalf} css={hourglassCss} title={t('band.active', 'Has to play')} />}
@@ -126,6 +128,9 @@ const NotebookBand: FC<{ player: PlayerColor; eye?: 'view' | 'viewed' }> = ({ pl
   )
 }
 
+/** The avatar, larger than the band: see avatarCss */
+const AVATAR_SIZE = 1.9
+
 const bandCss = css`
   width: 100%;
   height: ${BAND_HEIGHT}em;
@@ -133,12 +138,14 @@ const bandCss = css`
   display: flex;
   align-items: center;
   gap: 0.35em;
-  padding: 0 0.4em 0 0.2em;
+  position: relative;
+  padding: 0 0.4em 0 ${AVATAR_SIZE - 0.15}em;
   border-radius: 0.35em 0.35em 0 0;
   color: #f4ead6;
   font-size: 1em;
   white-space: nowrap;
-  overflow: hidden;
+  /* The avatar overflows the top left corner; the name is cut with an ellipsis on its own */
+  overflow: visible;
   box-shadow: inset 0 -0.08em 0 rgba(0, 0, 0, 0.35);
 `
 
@@ -170,13 +177,22 @@ const activeCss = css`
     0 0 0.7em 0.2em rgba(255, 200, 70, 0.85);
 `
 
+/**
+ * The avatar is drawn larger than the band and overflows its top left corner (validated mockup S1), edged with paper to
+ * stand out from the band and the table; its room is kept by the padding of the band (AVATAR_SIZE)
+ */
 const avatarCss = css`
-  position: relative;
-  width: 1.3em;
-  height: 1.3em;
+  position: absolute;
+  left: -0.3em;
+  top: -0.45em;
+  width: ${AVATAR_SIZE}em;
+  height: ${AVATAR_SIZE}em;
   border-radius: 50%;
   background: #f4ead6;
-  flex-shrink: 0;
+  box-shadow:
+    0 0 0 0.07em #f8efd9,
+    0 0.06em 0.15em 0.04em rgba(20, 12, 4, 0.6);
+  z-index: 1;
 `
 
 const nameCss = css`

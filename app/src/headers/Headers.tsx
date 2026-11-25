@@ -1,6 +1,6 @@
 import { RuleId } from '@gamepark/sur-les-traces-de-darwin/rules/RuleId'
 import { ComponentType } from 'react'
-import { BonusHeader, CorrespondenceHeader, DevelopTheoryHeader, ReturnTheoryHeader, StudyHeader, SwapTheoryHeader, VoyageHeader } from './RuleHeaders'
+import { BonusHeader, CorrespondenceHeader, DevelopTheoryHeader, GuideHeader, ReturnTheoryHeader, StudyHeader, SwapTheoryHeader, VoyageHeader } from './RuleHeaders'
 
 export const Headers: Partial<Record<RuleId, ComponentType>> = {
   [RuleId.Study]: StudyHeader,
@@ -10,5 +10,6 @@ export const Headers: Partial<Record<RuleId, ComponentType>> = {
   [RuleId.Bonus]: BonusHeader,
   [RuleId.SwapTheory]: SwapTheoryHeader,
   [RuleId.Correspondence]: CorrespondenceHeader,
-  [RuleId.EndTurn]: VoyageHeader
+  [RuleId.EndTurn]: VoyageHeader,
+  [RuleId.Guide]: GuideHeader
 }

@@ -23,7 +23,7 @@ export function GameDisplay() {
         <DeckLabel />
         <ViewOnMyAction />
         {process.env.NODE_ENV === 'development' && (
-          <DevToolsHub fabBottom="calc(5em)">
+          <DevToolsHub fabBottom="calc(9em)">
             <TestStates />
             <TileViewer />
           </DevToolsHub>

@@ -307,7 +307,12 @@ export class Tutorial extends MaterialTutorial<PlayerColor, MaterialType, Locati
       })
     },
     {
-      popup: { text: text('sail', '<strong>Sail one space forward</strong>.'), ...BESIDE_JOURNEY },
+      popup: { text: text('use-guide', 'Use your <guide/> <strong>Guide</strong>: it goes back to the board.'), ...BELOW_GUIDE },
+      focus: (game) => ({ materials: [this.material(game, MaterialType.Guide).player(me)], ...ON_GUIDE }),
+      move: { filter: isMoveItemType(MaterialType.Guide) }
+    },
+    {
+      popup: { text: text('sail', '<strong>Move</strong> the Beagle one space forward.'), ...BESIDE_JOURNEY },
       focus: (game) => ({ materials: [this.beagle(game)], locations: [this.beagleSpace(9)], ...ON_BEAGLE }),
       move: { filter: sailsTo(9) }
     },

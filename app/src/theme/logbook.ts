@@ -13,6 +13,10 @@ export const wax = '#a3161a'
 export const waxLight = '#d94a3a'
 export const waxDeep = '#6d0d10'
 export const fellFont = "'IM Fell English', Georgia, serif"
+/** The type of the figures and of the bands, as in the rest of Game Park */
+export const mulishFont = "'Mulish', sans-serif"
+/** A period serif with figures on the line, for the points of the end of the game */
+export const didoneFont = "'Playfair Display', Georgia, serif"
 
 /** A pressed lump of red wax: the buttons of the header and of the windows, the actions of the table */
 export const waxButtonCss = css`

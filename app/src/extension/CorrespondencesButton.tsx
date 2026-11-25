@@ -9,7 +9,7 @@ import { fellFont, wax } from '../theme/logbook'
 import { CorrespondencesPopup } from './CorrespondencesPopup'
 
 /**
- * In a game with Correspondances, a parchment label at the bottom right of the screen opens again the window of the expansion,
+ * In a game with Correspondances, a parchment label at the bottom left of the screen opens again the window of the expansion,
  * shown once at the start of the game
  */
 export const CorrespondencesButton: FC = () => {
@@ -34,7 +34,7 @@ export const CorrespondencesButton: FC = () => {
 /** A parchment label edged with wax, like the windows of the game: plain to see, quieter than the action seals */
 const buttonCss = css`
   position: fixed;
-  right: 1.4em;
+  left: 1.4em;
   bottom: 1.4em;
   display: flex;
   align-items: center;

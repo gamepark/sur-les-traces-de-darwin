@@ -162,13 +162,20 @@ export const theme: Partial<GameTheme> = {
       gap: 0.8em;
       margin-bottom: 0.6em;
     `,
-    /* The ribbon of a medal is drawn cut at the top of its picture: it fades out instead */
+    /* Every cell centres its content on the height of its line, so that the figures line up with the names of the lines */
     table: css`
       font-family: ${fellFont};
       color: ${ink};
 
-      > div > div > svg {
-        mask-image: linear-gradient(180deg, transparent, #000 35%);
+      > div {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+      }
+
+      /* The ribbon of a medal rises above the avatar: the line of the naturalists gives it room, rather than cutting it */
+      > div:has(> div > svg) {
+        padding-top: 1em;
       }
     `
   }

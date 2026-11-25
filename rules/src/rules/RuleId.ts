@@ -10,5 +10,7 @@ export enum RuleId {
   /** Correspondances: after the Beagle sailed, the naturalist may still send a correspondence */
   Correspondence,
   /** Next naturalist, or end of the game */
-  EndTurn
+  EndTurn,
+  /** A Guide was discarded: Sail the Beagle one space forward or back, or Probe the facing tiles */
+  Guide
 }

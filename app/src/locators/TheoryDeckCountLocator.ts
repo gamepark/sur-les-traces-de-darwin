@@ -9,8 +9,8 @@ import { JOURNEY_ROTATION, onJourneyBoard, theoryDeckOnBoard } from './TableLayo
 
 class TheoryDeckCountDescription extends LocationDescription {
   extraCss = countShadowCss
-  width = 1.6
-  height = 1
+  width = 1.85
+  height = 1.15
   content = TheoryDeckCount
 }
 

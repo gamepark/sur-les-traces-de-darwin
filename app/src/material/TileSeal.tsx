@@ -1,5 +1,5 @@
 import { faFeatherPointed } from '@fortawesome/free-solid-svg-icons/faFeatherPointed'
-import { faMagnifyingGlass } from '@fortawesome/free-solid-svg-icons/faMagnifyingGlass'
+import { faHand } from '@fortawesome/free-solid-svg-icons/faHand'
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
 import { MaterialMove } from '@gamepark/rules-api'
 import { FC } from 'react'
@@ -15,7 +15,7 @@ export const TileSeal: FC<{ move: MaterialMove; character: boolean }> = ({ move,
   const { t } = useTranslation()
   return (
     <SealButton move={move} x={character ? -1.75 : 0} y={character ? -1.75 : 1.6} title={character ? t('button.inspire', 'Take inspiration') : t('button.study', 'Study')}>
-      <FontAwesomeIcon icon={character ? faFeatherPointed : faMagnifyingGlass} />
+      <FontAwesomeIcon icon={character ? faFeatherPointed : faHand} />
     </SealButton>
   )
 }

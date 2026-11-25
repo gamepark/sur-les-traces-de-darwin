@@ -2,7 +2,7 @@ import { css } from '@emotion/react'
 import { faArrowDown } from '@fortawesome/free-solid-svg-icons/faArrowDown'
 import { faBookOpen } from '@fortawesome/free-solid-svg-icons/faBookOpen'
 import { faFeatherPointed } from '@fortawesome/free-solid-svg-icons/faFeatherPointed'
-import { faMagnifyingGlass } from '@fortawesome/free-solid-svg-icons/faMagnifyingGlass'
+import { faHand } from '@fortawesome/free-solid-svg-icons/faHand'
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
 import { PlayMoveButton, useLegalMoves, useRules } from '@gamepark/react-game'
 import { isMoveItemType, isMoveItemTypeAtOnce, MaterialMove } from '@gamepark/rules-api'
@@ -38,7 +38,7 @@ export const TileActions: FC<{ itemIndex?: number; character: boolean; closeDial
   if (!move) return null
   return (
     <div css={rowCss}>
-      <Action move={move} onPlay={closeDialog} icon={<FontAwesomeIcon icon={character ? faFeatherPointed : faMagnifyingGlass} />}>
+      <Action move={move} onPlay={closeDialog} icon={<FontAwesomeIcon icon={character ? faFeatherPointed : faHand} />}>
         {character ? t('button.inspire', 'Take inspiration') : t('button.study', 'Study')}
       </Action>
     </div>
@@ -67,15 +67,21 @@ export const TheoryActions: FC<{ itemIndex?: number; closeDialog: () => void }> 
   )
 }
 
-/** Use a Guide: Sail back or forward, or Probe */
-export const GuideActions: FC<{ closeDialog: () => void }> = ({ closeDialog }) => {
+/** Use a Guide: discard it, then Sail back or forward, or Probe */
+export const GuideActions: FC<{ itemIndex?: number; closeDialog: () => void }> = ({ itemIndex, closeDialog }) => {
   const { t } = useTranslation()
+  const discard = useLegalMoves(isMoveItemType(MaterialType.Guide)).find((move) => itemIndex === undefined || move.itemIndex === itemIndex)
   const sails = useLegalMoves(isMoveItemType(MaterialType.Beagle))
   const probe = useLegalMoves(isMoveItemTypeAtOnce(MaterialType.Tile))[0]
   const beagle = useRules<SurLesTracesDeDarwinRules>()!.material(MaterialType.Beagle).getItem()!.location.x!
-  if (!sails.length && !probe) return null
+  if (!discard && !sails.length && !probe) return null
   return (
     <div css={rowCss}>
+      {discard && (
+        <Action move={discard} onPlay={closeDialog} icon={<GuideIcon />}>
+          {t('button.use-guide', 'Use')}
+        </Action>
+      )}
       {sails.map((move) => (
         <Action key={move.location.x} move={move} onPlay={closeDialog} icon={<GuideIcon />}>
           {move.location.x === (beagle + 1) % BEAGLE_SPACES ? t('button.sail-forward', 'Sail forward') : t('button.sail-back', 'Sail back')}

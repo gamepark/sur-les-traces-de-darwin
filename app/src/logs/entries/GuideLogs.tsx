@@ -1,8 +1,8 @@
 import { MaterialLogProps } from '@gamepark/react-game'
 import { MaterialGame, MoveItem } from '@gamepark/rules-api'
-import { LocationType } from '@gamepark/sur-les-traces-de-darwin/material/LocationType'
 import { MaterialType } from '@gamepark/sur-les-traces-de-darwin/material/MaterialType'
 import { BEAGLE_SPACES } from '@gamepark/sur-les-traces-de-darwin/rules/helpers/JourneyHelper'
+import { Memory } from '@gamepark/sur-les-traces-de-darwin/rules/Memory'
 import { FC } from 'react'
 import { Trans } from 'react-i18next'
 import { guideDescription } from '../../material/TokenDescriptions'
@@ -11,10 +11,10 @@ import { rulesOf } from '../logHelpers'
 import { guideThumbCss, roundCss } from '../logs.css'
 import { ActionIcon } from '../thumbs'
 
-/** The Guide spent by the naturalist */
+/** The Guide the naturalist discarded to Sail or Probe, remembered by the rules */
 const GuideThumb: FC<{ game: MaterialGame }> = ({ game }) => {
-  const guide = rulesOf(game).material(MaterialType.Guide).location(LocationType.GuideSpace).player(game.rule?.player).getItem()
-  const image = guideDescription.images[guide?.id as keyof typeof guideDescription.images] ?? guideDescription.images[1]
+  const guide = rulesOf(game).remind<keyof typeof guideDescription.images | undefined>(Memory.GuideUsed)
+  const image = guideDescription.images[guide ?? 1]
   return (
     <ActionIcon>
       <img src={image} alt="" css={[guideThumbCss, roundCss]} />

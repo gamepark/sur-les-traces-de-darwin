@@ -9,12 +9,12 @@ import { animalColumns, animalRows, STACK_SHIFT } from './NotebookLocators'
 import { BOARD_HEIGHT, BOARD_WIDTH, getNotebookPlacement, rotateAround } from './TableLayout'
 
 /** The slip across the top right corner of the top tile of a pile, from its centre */
-const ON_CORNER = { x: 1.95, y: -2.05 }
+const ON_CORNER = { x: 2.15, y: -2.2 }
 
 class StackCountDescription extends LocationDescription {
   extraCss = countShadowCss
-  width = 1.35
-  height = 0.9
+  width = 1.6
+  height = 1.05
   content = StackCount
 }
 

@@ -13,8 +13,8 @@ const ON_BOOK = { x: 4.75 - BOARD_WIDTH / 2, y: 2.6 - BOARD_HEIGHT / 2 }
 
 class PublicationCountDescription extends LocationDescription {
   extraCss = countShadowCss
-  width = 1.35
-  height = 0.9
+  width = 1.6
+  height = 1.05
   content = PublicationCount
 }
 

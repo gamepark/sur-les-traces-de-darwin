@@ -3,18 +3,13 @@ import { Animation, ItemContext } from '@gamepark/react-game'
 import { Coordinates, MaterialMove, MaterialRules, MoveItem } from '@gamepark/rules-api'
 import { MaterialType } from '@gamepark/sur-les-traces-de-darwin/material/MaterialType'
 import { BEAGLE_SPACES } from '@gamepark/sur-les-traces-de-darwin/rules/helpers/JourneyHelper'
-import { getBeagleCorner, getBeagleSpaceCoordinates, JOURNEY_ROTATION } from '../locators/TableLayout'
+import { BEAGLE_HEIGHT, getBeagleCorner, getBeagleSpaceCoordinates, JOURNEY_ROTATION } from '../locators/TableLayout'
 
 const side = (space: number) => Math.floor(space / 3)
 
 /** The time the Beagle takes to turn round a corner, as the time it takes to sail that far (em) */
 const TURN_LENGTH = 2
 
-/**
- * The height the Beagle sails at (em): above the draw piles of Theories it brushes past at the top right corner (they
- * rise to 0.6 em), while it rests at 0.5 em on its spaces. Seen from above, the change of height does not show.
- */
-const SAIL_HEIGHT = 2
 
 /** A stop of the Beagle on its way: where it is, and its heading, not reduced to one turn */
 type Stop = { coordinates: Coordinates; heading: number }
@@ -77,7 +72,7 @@ export const beagleVoyage = (context: ItemContext, animation: Animation<Material
   let sailed = 0
   const frames = stops.map(({ coordinates: { x, y }, heading }, i) => {
     if (i > 0) sailed += legs[i - 1]
-    const transform = `translate(-50%, -50%) translate3d(${x}em, ${y}em, ${SAIL_HEIGHT}em) rotateZ(${heading}deg) rotateY(180deg)`
+    const transform = `translate(-50%, -50%) translate3d(${x}em, ${y}em, ${BEAGLE_HEIGHT}em) rotateZ(${heading}deg) rotateY(180deg)`
     return `${((sailed / total) * 100).toFixed(2)}% { transform: ${transform}; }`
   })
   return css`

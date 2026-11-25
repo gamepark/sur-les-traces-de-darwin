@@ -31,14 +31,14 @@ const useReader = (player?: number) => {
   }
 }
 
-export const GuideHelp: FC<MaterialHelpProps> = ({ item, closeDialog }) => {
+export const GuideHelp: FC<MaterialHelpProps> = ({ item, itemIndex, closeDialog }) => {
   const { t } = useTranslation()
   const { notebook } = useReader(item.location?.player)
   return (
     <SpecimenSheet
       title={t('help.guide.title', 'Guide')}
       story={t('help.guide.story', 'A local guide who knows the coasts and the paths: with him, the Beagle goes where you need it.')}
-      actions={<GuideActions closeDialog={closeDialog} />}
+      actions={<GuideActions itemIndex={itemIndex} closeDialog={closeDialog} />}
     >
       <SheetSection title={t('help.guide.hire', 'Hire a Guide')}>
         <GuideRule now={notebook && t('help.guide.count', { defaultValue: 'You have {count} of 2.', count: notebook.guides.length })} />

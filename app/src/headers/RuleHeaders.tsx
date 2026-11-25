@@ -6,6 +6,7 @@ import { CustomMoveType } from '@gamepark/sur-les-traces-de-darwin/rules/CustomM
 import { Memory } from '@gamepark/sur-les-traces-de-darwin/rules/Memory'
 import { SurLesTracesDeDarwinRules } from '@gamepark/sur-les-traces-de-darwin/SurLesTracesDeDarwinRules'
 import { Trans, useTranslation } from 'react-i18next'
+import { isCorrespondences } from '../expansion'
 
 const useActivePlayer = () => {
   const rules = useRules<SurLesTracesDeDarwinRules>()!
@@ -25,18 +26,40 @@ const useCanCorrespond = () => {
   })
 }
 
+/**
+ * With Correspondances, the Characters are on the England board and no longer on the Journey board (rules p. 2): the
+ * study is of an animal only
+ */
 export const StudyHeader = () => {
   const { t } = useTranslation()
   const { itsMe, name } = useActivePlayer()
   const canCorrespond = useCanCorrespond()
-  return itsMe ? (
-    canCorrespond ? (
-      <>{t('header.study.me.correspondence', 'Study an animal or take inspiration from a character facing the Beagle, or send a Correspondence')}</>
+  const expansion = isCorrespondences(useRules<SurLesTracesDeDarwinRules>()!)
+  if (!itsMe) {
+    return expansion ? (
+      <>{t('header.study.animal', { defaultValue: '{player} must study an animal', player: name })}</>
     ) : (
-      <>{t('header.study.me', 'Study an animal or take inspiration from a character facing the Beagle')}</>
+      <>{t('header.study', { defaultValue: '{player} must study an animal or take inspiration from a character', player: name })}</>
     )
+  }
+  if (expansion) {
+    return canCorrespond ? (
+      <>{t('header.study.me.animal.correspondence', 'Study an animal facing the Beagle, or send a Correspondence')}</>
+    ) : (
+      <>{t('header.study.me.animal', 'Study an animal facing the Beagle')}</>
+    )
+  }
+  return <>{t('header.study.me', 'Study an animal or take inspiration from a character facing the Beagle')}</>
+}
+
+/** A Guide was discarded: it is used now */
+export const GuideHeader = () => {
+  const { t } = useTranslation()
+  const { itsMe, name } = useActivePlayer()
+  return itsMe ? (
+    <>{t('header.guide.me', 'Use your Guide: move the Beagle or Probe the tiles facing it')}</>
   ) : (
-    <>{t('header.study', { defaultValue: '{player} must study an animal or take inspiration from a character', player: name })}</>
+    <>{t('header.guide', { defaultValue: '{player} uses a Guide', player: name })}</>
   )
 }
 

@@ -1,4 +1,4 @@
-import { isMoveItem, isMoveItemsAtOnce, isMoveItemType } from '@gamepark/rules-api'
+import { isMoveItem, isMoveItemsAtOnce, isMoveItemType, isShuffleItemType } from '@gamepark/rules-api'
 import { describe, expect, it } from 'vitest'
 import { LocationType } from '../material/LocationType'
 import { MaterialType } from '../material/MaterialType'
@@ -10,6 +10,9 @@ import { theoryPiles } from '../rules/DevelopTheoryRule'
 import { RuleId } from '../rules/RuleId'
 import { SurLesTracesDeDarwinRules } from '../SurLesTracesDeDarwinRules'
 import { newGame, playMove, playRandomGame } from './utils'
+
+const discardGuide = (rules: SurLesTracesDeDarwinRules) =>
+  playMove(rules, rules.getLegalMoves(rules.getActivePlayer()!).find(isMoveItemType(MaterialType.Guide))!)
 
 describe('Journey board', () => {
   it('the Beagle faces a column from above and below, a row from the sides, the nearest tile first', () => {
@@ -34,12 +37,18 @@ describe('Setup', () => {
 })
 
 describe('Study', () => {
-  it('offers the 3 facing tiles, Sail both ways and Probe', () => {
+  it('offers the 3 facing tiles and to discard a Guide; the Guide then offers Sail both ways and Probe', () => {
     const rules = new SurLesTracesDeDarwinRules(newGame(2))
     const moves = rules.getLegalMoves(PlayerColor.Blue)
     expect(moves.filter(isMoveItemType(MaterialType.Tile))).toHaveLength(3)
-    expect(moves.filter(isMoveItemType(MaterialType.Beagle))).toHaveLength(2)
-    expect(moves.filter(isMoveItemsAtOnce)).toHaveLength(1)
+    expect(moves.filter(isMoveItemType(MaterialType.Guide))).toHaveLength(1)
+    expect(moves.filter(isMoveItemType(MaterialType.Beagle))).toHaveLength(0)
+    discardGuide(rules)
+    expect(rules.game.rule).toMatchObject({ id: RuleId.Guide, player: PlayerColor.Blue })
+    const guideMoves = rules.getLegalMoves(PlayerColor.Blue)
+    expect(guideMoves.filter(isMoveItemType(MaterialType.Beagle))).toHaveLength(2)
+    expect(guideMoves.filter(isMoveItemsAtOnce)).toHaveLength(1)
+    expect(guideMoves).toHaveLength(3)
   })
 
   it('the Beagle moves as far as the tile taken, a new tile fills the space, and the turn passes', () => {
@@ -57,20 +66,27 @@ describe('Study', () => {
 
   it('a Guide is used for Sail, then no other guide action this turn', () => {
     const rules = new SurLesTracesDeDarwinRules(newGame(2))
+    discardGuide(rules)
     playMove(rules, rules.getLegalMoves(PlayerColor.Blue).filter(isMoveItemType(MaterialType.Beagle))[0])
+    expect(rules.game.rule).toMatchObject({ id: RuleId.Study, player: PlayerColor.Blue })
     expect(new NotebookHelper(rules.game, PlayerColor.Blue).guides).toHaveLength(0)
     const moves = rules.getLegalMoves(PlayerColor.Blue)
     expect(moves.every(isMoveItemType(MaterialType.Tile))).toBe(true)
   })
 
-  it('Probe puts the 3 facing tiles at the bottom of the draw pile and reveals 3 new ones', () => {
+  it('Probe puts the 3 facing tiles at the bottom of the draw pile, shuffled, and reveals 3 new ones', () => {
     const rules = new SurLesTracesDeDarwinRules(newGame(2))
     const facing = rules.material(MaterialType.Tile).location(LocationType.JourneySpace).location((l) => l.x === 1).getItems<Tile>().map((item) => item.id)
-    playMove(rules, rules.getLegalMoves(PlayerColor.Blue).find(isMoveItemsAtOnce)!)
+    discardGuide(rules)
+    const probe = rules.getLegalMoves(PlayerColor.Blue).find(isMoveItemsAtOnce)!
+    const consequences = rules.play(probe)
+    expect(consequences.filter(isShuffleItemType(MaterialType.Tile))).toHaveLength(1)
+    consequences.forEach((move) => playMove(rules, move))
     const deck = rules.material(MaterialType.Tile).location(LocationType.TileDeck)
     expect(deck).toHaveLength(24)
     expect(deck.location((l) => l.x! < 3).getItems().map((item) => item.id).sort()).toEqual(facing.sort())
     expect(rules.material(MaterialType.Tile).location(LocationType.JourneySpace)).toHaveLength(9)
+    expect(rules.game.rule).toMatchObject({ id: RuleId.Study, player: PlayerColor.Blue })
   })
 })
 

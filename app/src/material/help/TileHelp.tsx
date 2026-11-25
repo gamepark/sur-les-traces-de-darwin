@@ -95,6 +95,8 @@ const AnimalHelp: FC<{ tile: Tile; location?: AnimalLocation; actions: ReactNode
   const notebook = reader !== undefined ? new NotebookHelper(rules.game, reader) : undefined
   const darwinOwner = rules.material(MaterialType.DarwinToken).getItem()?.location.player as PlayerColor | undefined
   const onBoard = location?.type === LocationType.JourneySpace
+  /** On the board or on a pile of England: it can still be taken */
+  const takeable = owner === undefined
   const covered = owner !== undefined && notebook !== undefined && notebook.animals.filter((other) => other.location.x === x && other.location.y === y && other.location.z! > (location?.z ?? 0)).length > 0
 
   // What the tile would cover in my notebook
@@ -156,49 +158,48 @@ const AnimalHelp: FC<{ tile: Tile; location?: AnimalLocation; actions: ReactNode
           )}
         </SheetSection>
       )}
-      {(owner === undefined || onBoard) && (
-        <SheetSection title={t('help.when-studied', 'When you study it')}>
-          {survey && (
-            <SheetLine
-              now={notebook && (notebook.compassCount >= MAX_COMPASSES ? t('help.compass.full', 'You already have 5: you take none.') : t('help.compass.now', { defaultValue: 'You will have {count} of 5.', count: notebook.compassCount + 1 }))}
-            >
-              <Trans i18nKey="help.survey" defaults="Take a <compass/>." components={links()} />
-            </SheetLine>
-          )}
-          {!!guides && (
-            <SheetLine
-              icon={<SheetIcon src={guideSymbol} oval />}
-              now={notebook && (notebook.guides.length >= MAX_GUIDES ? t('help.guide.full', 'You already have 2: you hire none.') : t('help.guide.now', { defaultValue: 'You will have {count} of 2.', count: notebook.guides.length + 1 }))}
-            >
-              <Trans i18nKey="help.hire-guide" defaults="Hire a <piece>Guide</piece>: later, it lets you Sail or Probe." components={guideLink()} />
-            </SheetLine>
-          )}
-          <ExpansionTileLines tile={tile} />
-          {emblematic && !isCorrespondences(rules) && (
-            <SheetLine now={me !== undefined && darwinOwner !== undefined && (darwinOwner === me ? t('help.darwin.mine', 'You already have it.') : <DarwinOwner owner={darwinOwner} />)}>
-              <Trans i18nKey="help.emblematic" defaults="<icons>Emblematic animal</icons>: take the <darwin/>." components={links()} />
-            </SheetLine>
-          )}
-          {onBoard && notebook && top !== undefined && (
-            <SheetLine
-              icon={<SheetIcon src={theoryBackImage()} />}
-              now={topDiscovery ? t('help.covers.vp', { defaultValue: '{animal} will lose its {vp} VP.', animal: t(`tile.${top}.name`, animalFacts[top]!.name), vp: topDiscovery }) : undefined}
-            >
-              <Trans
-                i18nKey="help.covers"
-                defaults="Your space <eco/> <cls/> already holds the <animal>{animal}</animal>: it covers it and you develop a Theory."
-                values={{ animal: t(`tile.${top}.name`, animalFacts[top]!.name) }}
-                components={{ ...pills, animal: <PieceLink type={MaterialType.Tile} id={top} /> }}
-              />
-            </SheetLine>
-          )}
-          {onBoard && notebook && top === undefined && (completesRow || completesColumn) && (
-            <SheetLine>
-              <Trans i18nKey="help.publication.now" defaults="It completes a line of your notebook: you write a <pub/>." components={links()} />
-            </SheetLine>
-          )}
-        </SheetSection>
-      )}
+      {/* What the tile gives is told wherever it lies, in a notebook as on the board; what it would give you, only while it can be taken */}
+      <SheetSection title={t('help.when-studied', 'When it is studied')}>
+        {survey && (
+          <SheetLine
+            now={takeable && notebook && (notebook.compassCount >= MAX_COMPASSES ? t('help.compass.full', 'You already have 5: you take none.') : t('help.compass.now', { defaultValue: 'You will have {count} of 5.', count: notebook.compassCount + 1 }))}
+          >
+            <Trans i18nKey="help.survey" defaults="Take a <compass/>." components={links()} />
+          </SheetLine>
+        )}
+        {!!guides && (
+          <SheetLine
+            icon={<SheetIcon src={guideSymbol} oval />}
+            now={takeable && notebook && (notebook.guides.length >= MAX_GUIDES ? t('help.guide.full', 'You already have 2: you hire none.') : t('help.guide.now', { defaultValue: 'You will have {count} of 2.', count: notebook.guides.length + 1 }))}
+          >
+            <Trans i18nKey="help.hire-guide" defaults="Hire a <piece>Guide</piece>: later, it lets you Sail or Probe." components={guideLink()} />
+          </SheetLine>
+        )}
+        <ExpansionTileLines tile={tile} />
+        {emblematic && !isCorrespondences(rules) && (
+          <SheetLine now={takeable && me !== undefined && darwinOwner !== undefined && (darwinOwner === me ? t('help.darwin.mine', 'You already have it.') : <DarwinOwner owner={darwinOwner} />)}>
+            <Trans i18nKey="help.emblematic" defaults="<icons>Emblematic animal</icons>: take the <darwin/>." components={links()} />
+          </SheetLine>
+        )}
+        {onBoard && notebook && top !== undefined && (
+          <SheetLine
+            icon={<SheetIcon src={theoryBackImage()} />}
+            now={topDiscovery ? t('help.covers.vp', { defaultValue: '{animal} will lose its {vp} VP.', animal: t(`tile.${top}.name`, animalFacts[top]!.name), vp: topDiscovery }) : undefined}
+          >
+            <Trans
+              i18nKey="help.covers"
+              defaults="Your space <eco/> <cls/> already holds the <animal>{animal}</animal>: it covers it and you develop a Theory."
+              values={{ animal: t(`tile.${top}.name`, animalFacts[top]!.name) }}
+              components={{ ...pills, animal: <PieceLink type={MaterialType.Tile} id={top} /> }}
+            />
+          </SheetLine>
+        )}
+        {onBoard && notebook && top === undefined && (completesRow || completesColumn) && (
+          <SheetLine>
+            <Trans i18nKey="help.publication.now" defaults="It completes a line of your notebook: you write a <pub/>." components={links()} />
+          </SheetLine>
+        )}
+      </SheetSection>
       <SheetSection title={t('help.at-the-end', 'At the end of the game')}>
         {!!discovery && (
           <SheetLine icon={<SheetIcon src={discoveryIcons[discovery]} />}>
@@ -238,7 +239,7 @@ const CharacterHelp: FC<{ tile: Tile; owner?: number; actions: ReactNode }> = ({
           {t('help.character.limit', 'A player can only be inspired by 3 characters at most.')}
         </SheetLine>
       </SheetSection>
-      <SheetSection title={t('help.when-inspired', 'When you take inspiration from this character')}>
+      <SheetSection title={t('help.when-inspired', 'When it inspires a naturalist')}>
         <ExpansionTileLines tile={tile} />
         {theory && (
           <SheetLine now={notebook && notebook.theories.length >= MAX_THEORIES ? t('help.theory.full', 'You will have 7: you will return one.') : undefined}>

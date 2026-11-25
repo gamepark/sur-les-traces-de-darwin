@@ -6,7 +6,7 @@ import { PlayerColor } from '@gamepark/sur-les-traces-de-darwin/PlayerColor'
 import { NotebookHelper } from '@gamepark/sur-les-traces-de-darwin/rules/helpers/NotebookHelper'
 import { SurLesTracesDeDarwinRules } from '@gamepark/sur-les-traces-de-darwin/SurLesTracesDeDarwinRules'
 import { FC } from 'react'
-import { countLabelCss, figureCss, timesCss } from './countStyles'
+import { countLabelCss, figuresCss, timesCss } from './countStyles'
 import { playedDownCss, usePlayedDown } from './usePlayedDown'
 
 /** How many animals were studied on a space of a notebook, on a slip of paper like the other counters */
@@ -20,7 +20,7 @@ export const StackCount: FC<{ location: Location }> = ({ location }) => {
   return (
     <span css={[countLabelCss, playedDown && playedDownCss]}>
       <small css={timesCss}>×</small>
-      <span css={figureCss(count)}>{count}</span>
+      <span css={figuresCss}>{count}</span>
     </span>
   )
 }

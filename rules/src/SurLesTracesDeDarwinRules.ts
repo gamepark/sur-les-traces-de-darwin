@@ -14,6 +14,7 @@ import { BonusRule } from './rules/BonusRule'
 import { CorrespondenceRule } from './rules/CorrespondenceRule'
 import { DevelopTheoryRule } from './rules/DevelopTheoryRule'
 import { EndTurnRule } from './rules/EndTurnRule'
+import { GuideRule } from './rules/GuideRule'
 import { hideItemIdFaceDown } from './rules/helpers/EnglandHelper'
 import { ScoreHelper } from './rules/helpers/ScoreHelper'
 import { ReturnTheoryRule } from './rules/ReturnTheoryRule'
@@ -40,7 +41,8 @@ export class SurLesTracesDeDarwinRules
     [RuleId.Bonus]: BonusRule,
     [RuleId.SwapTheory]: SwapTheoryRule,
     [RuleId.Correspondence]: CorrespondenceRule,
-    [RuleId.EndTurn]: EndTurnRule
+    [RuleId.EndTurn]: EndTurnRule,
+    [RuleId.Guide]: GuideRule
   }
 
   hidingStrategies = {

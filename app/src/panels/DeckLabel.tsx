@@ -8,19 +8,31 @@ import { Trans } from 'react-i18next'
 import { slipCss } from '../material/sealStyles'
 import { rotateAround, TILE_DECK_ROTATION, tileDeckCoordinates } from '../locators/TableLayout'
 import { TableAnchor } from '../table/TableAnchor'
-import { fellFont, wax } from '../theme/logbook'
+import { mulishFont, wax } from '../theme/logbook'
 
 /**
  * The tiles left in the draw pile (validated mockup « Étiquette de papier »): a slip of paper tucked under the pile,
- * askew like it, across its bottom left corner. The game ends when the last tile is placed on the board.
+ * askew like it, across its bottom left corner. The game ends when the last tile is placed on the board: each turn takes
+ * one tile from the pile (an Observation puts back as many as it reveals), so a second line tells the turns left to
+ * each naturalist (validated mockup « Tours restants » A).
  */
 export const DeckLabel: FC = () => {
   const rules = useRules<SurLesTracesDeDarwinRules>()!
   const count = rules.material(MaterialType.Tile).location(LocationType.TileDeck).length
   if (!count) return null
+  const turns = Math.ceil(count / rules.players.length)
   return (
     <TableAnchor position={labelPosition} z={5} css={labelCss}>
-      <Trans i18nKey="deck.count" defaults="{n, plural, one {<count/> tile} other {<count/> tiles}}" values={{ n: count }} components={{ count: <RollingNumber value={count} /> }} />
+      <span>
+        <Trans i18nKey="deck.count" defaults="{n, plural, one {<count/> tile} other {<count/> tiles}}" values={{ n: count }} components={{ count: <RollingNumber value={count} /> }} />
+      </span>
+      <span css={turnsCss}>
+        {turns === 1 ? (
+          <Trans i18nKey="deck.last-turn" defaults="Last turn" />
+        ) : (
+          <Trans i18nKey="deck.turns" defaults="<count/> turns left" values={{ n: turns }} components={{ count: <span css={turnsNumberCss}>{turns}</span> }} />
+        )}
+      </span>
     </TableAnchor>
   )
 }
@@ -79,9 +91,9 @@ const ROLL_DURATION = 450
 
 const labelCss = css`
   ${slipCss};
-  display: inline-flex;
-  align-items: baseline;
-  gap: 0.25em;
+  display: inline-grid;
+  justify-items: center;
+  row-gap: 0.1em;
   padding: 0.1em 0.7em 0.1em 0.6em;
   font-size: 0.8em;
   white-space: nowrap;
@@ -93,8 +105,19 @@ const numberCss = css`
   display: inline-flex;
   vertical-align: bottom;
   color: ${wax};
-  font-family: ${fellFont};
-  font-size: 1.25em;
+  font-family: ${mulishFont};
+  font-weight: 800;
+  font-size: 1.15em;
+`
+
+/** The turns left, a size smaller under the tiles */
+const turnsCss = css`
+  font-size: 0.8em;
+`
+
+const turnsNumberCss = css`
+  font-family: ${mulishFont};
+  font-weight: 800;
 `
 
 /* The window a digit rolls in */

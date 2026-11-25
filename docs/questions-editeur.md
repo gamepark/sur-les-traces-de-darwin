@@ -10,7 +10,8 @@ appliqués en attendant une réponse.
    **sous la pioche**. Les Théories gardent leurs deux pioches (p. 5) : une Théorie rendue (7ᵉ Théorie, p. 10) va
    sous l'une ou l'autre, au choix.
 2. **Ordre des tuiles remises par une Observation** : le livret anglais dit « in any order », la règle française
-   dit seulement « placez-les sous la pioche ». Elles y vont dans l'ordre où elles étaient face au Beagle.
+   dit seulement « placez-les sous la pioche ». Elles y sont mélangées : personne ne connaît leur ordre (décision du
+   développeur, retours de novembre 2026).
 3. **Une tuile qui complète à la fois une ligne et une colonne** donne deux Publications.
 4. **Plus de jeton dans la réserve** (Publication ou Guide) : rien ne se passe. Il y a 15 Boussoles pour au plus
    13 icônes Boussole : la réserve de Boussoles ne peut pas s'épuiser.
@@ -22,5 +23,5 @@ appliqués en attendant une réponse.
 ## Questions
 
 1. **Observation : dans quel ordre les 3 tuiles vont-elles sous la pioche ?** Le livret anglais dit « in any order »
-   (le joueur choisit), la règle française ne dit rien. En attendant, elles y vont dans l'ordre où elles étaient face
-   au Beagle (choix 2 ci-dessus). Si le joueur doit choisir l'ordre, l'Observation demandera un choix de plus.
+   (le joueur choisit), la règle française ne dit rien. En attendant, elles y sont mélangées (choix 2
+   ci-dessus). Si le joueur doit choisir l'ordre, l'Observation demandera un choix de plus.

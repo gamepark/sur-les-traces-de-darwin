@@ -2,13 +2,13 @@ import { css } from '@emotion/react'
 import { ItemContext, TokenDescription } from '@gamepark/react-game'
 import { isMoveItemType, isMoveItemTypeAtOnce, MaterialItem, MaterialMove } from '@gamepark/rules-api'
 import { MaterialType } from '@gamepark/sur-les-traces-de-darwin/material/MaterialType'
+import { BEAGLE_SPACES } from '@gamepark/sur-les-traces-de-darwin/rules/helpers/JourneyHelper'
 import { Trans } from 'react-i18next'
 import { getBeagleOutside, getBeagleSpaceCoordinates } from '../locators/TableLayout'
 import beagle from '../images/tokens/beagle.webp'
 import guide from '../images/tokens/guide-1.jpg'
 import { BeagleHelp } from './help/TokenHelps'
 import { guideIcon } from './guideIcon'
-import { ProbeSeal } from './ProbeSeal'
 import { SealButton } from './SealButton'
 
 /** The Beagle figure (42 mm, its wood shadow baked in the image) shown at 80 %, to sail between the grid and the Theories */
@@ -25,7 +25,10 @@ export class BeagleDescription extends TokenDescription {
     return visibleBackCss
   }
 
-  /** Use a Guide (rulebook p. 9): Sail one space back or forward (a button on each space), or Probe the 3 facing tiles, once confirmed */
+  /**
+   * Use the Guide just discarded (rulebook p. 9): Sail one space forward or back (a button on each space), or Probe the
+   * 3 facing tiles. The Guide is already spent: no confirmation.
+   */
   getItemMenu(item: MaterialItem, context: ItemContext, legalMoves: MaterialMove[]) {
     const sails = legalMoves.filter(isMoveItemType(MaterialType.Beagle))
     const probe = legalMoves.find(isMoveItemTypeAtOnce(MaterialType.Tile))
@@ -37,13 +40,25 @@ export class BeagleDescription extends TokenDescription {
       <>
         {sails.map((move) => {
           const to = getBeagleSpaceCoordinates(move.location.x!, context)
+          const forward = move.location.x === (space + 1) % BEAGLE_SPACES
           return (
-            <SealButton key={move.location.x} move={move} x={to.x - from.x} y={to.y - from.y} label={<Trans i18nKey="button.sail" defaults="Sail" />} labelPosition={sailLabelPosition(move.location.x!, to.x - from.x)}>
+            <SealButton
+              key={move.location.x}
+              move={move}
+              x={to.x - from.x}
+              y={to.y - from.y}
+              label={forward ? <Trans i18nKey="button.sail-forward" defaults="Forward" /> : <Trans i18nKey="button.sail-back" defaults="Back" />}
+              labelPosition={sailLabelPosition(move.location.x!, to.x - from.x)}
+            >
               <img src={guide} css={guideIcon} alt="" />
             </SealButton>
           )
         })}
-        {probe && <ProbeSeal move={probe} x={outside.x * 3.2} y={outside.y * 2.6} labelPosition={outside.x < 0 ? 'left' : 'right'} />}
+        {probe && (
+          <SealButton move={probe} x={outside.x * 3.2} y={outside.y * 2.6} labelPosition={outside.x < 0 ? 'left' : 'right'} label={<Trans i18nKey="button.probe" defaults="Probe" />}>
+            <img src={guide} css={guideIcon} alt="" />
+          </SealButton>
+        )}
       </>
     )
   }

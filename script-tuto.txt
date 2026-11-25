@@ -69,7 +69,10 @@ Mais vous avez un <guide/> **guide** ! Au début de votre tour, il vous permet, 
 *Vous pouvez utiliser un seul guide par tour.*
 (focus sur le Kangourou roux et sur le guide du joueur)
 
-**Voyagez en avant**.
+Utilisez votre <guide/> **guide** : il retourne sur le plateau.
+(focus sur le guide du joueur ; le joueur défausse son guide)
+
+**Avancez** le Beagle d'une case.
 (le Beagle passe en case 9, à gauche de la ligne du bas : le Kangourou roux est à distance 3)
 
 Étudiez le **Kangourou roux**.
