@@ -104,6 +104,24 @@ export const theme: Partial<GameTheme> = {
       width: min(30em, 92dvw);
       padding: 1.6em 2em;
       text-align: center;
+
+      /*
+       * The window to report a bug (the one with a text field): the framework builds its buttons over the look of the Menu
+       * entries, which these cancel (the dotted leader, the full width, the text on the left) to keep wax buttons with
+       * their text centred on one line.
+       */
+      &:has(textarea) button {
+        justify-content: center;
+        width: auto;
+        padding: 0.45em 1.4em;
+        font-size: 1em;
+        text-align: center;
+        white-space: nowrap;
+
+        &::after {
+          display: none;
+        }
+      }
     `
   },
   /* The window of the Correspondances expansion shows its new pieces: wider than the help windows */
