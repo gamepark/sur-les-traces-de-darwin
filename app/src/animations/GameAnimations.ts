@@ -1,5 +1,5 @@
 import { MaterialGameAnimations } from '@gamepark/react-game'
-import { isMoveItem, isMoveItemsAtOnce, isMoveItemType, isShuffleItemType, MaterialMove } from '@gamepark/rules-api'
+import { isCreateItem, isDeleteItem, isMoveItem, isMoveItemsAtOnce, isMoveItemType, isShuffleItemType, MaterialMove } from '@gamepark/rules-api'
 import { LocationType } from '@gamepark/sur-les-traces-de-darwin/material/LocationType'
 import { MaterialType } from '@gamepark/sur-les-traces-de-darwin/material/MaterialType'
 import { beagleVoyage, getBeagleSail, SAIL_CORNER_DURATION, SAIL_SPACE_DURATION } from './beagleVoyage'
@@ -30,5 +30,8 @@ for (const steps of [1, 2, 3]) {
   }
 }
 
-/** The notebooks lie askew and overlap: a piece flies over them in an arc, instead of sliding under one on its way */
-gameAnimations.configure((move) => isMoveItem(move)).arc(15)
+/**
+ * The notebooks lie askew and overlap: a piece flies over them in an arc, instead of sliding under one on its way. So do
+ * the Compasses and the Envelopes, created from their unlimited stock and deleted back to it
+ */
+gameAnimations.configure((move) => isMoveItem(move) || isCreateItem(move) || isDeleteItem(move)).arc(15)

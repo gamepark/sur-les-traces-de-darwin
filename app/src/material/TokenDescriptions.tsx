@@ -44,13 +44,17 @@ import { AdvancedPublication, isAdvancedPublication } from '@gamepark/sur-les-tr
 import { CompassHelp, DarwinTokenHelp, GuideHelp } from './help/TokenHelps'
 import { PublicationHelp } from './help/PublicationHelp'
 import { snapOnViewChange } from './snapOnViewChange'
+import { compassStock } from './stocks'
 
 /**
  * Tokens at 100 px per cm. Irregular shapes (compass, publication, Darwin token) carry their cardboard shadow, baked in
  * the image (2 mm on each side). The Guides are ovals: a JPG with no margin, the ellipse drawn by the CSS.
  */
+/** The Compasses of the board are an unlimited stock (see stocks.ts) */
 export class CompassDescription extends TokenDescription {
   help = CompassHelp
+  staticItem = compassStock
+  stockLocation = compassStock.location
 
   getItemExtraCss(item: MaterialItem) {
     return snapOnViewChange(item)

@@ -8,7 +8,6 @@ import { Theory, TheoryDescriptions } from './material/Theory'
 import { isCharacter, isExpansionTile, Tile } from './material/Tile'
 import { PlayerColor } from './PlayerColor'
 import { THEORY_DISPLAY_SIZE, TheoryPile } from './rules/DevelopTheoryRule'
-import { ENVELOPES, EXPANSION_COMPASSES } from './rules/helpers/EnglandHelper'
 import { BEAGLE_START } from './rules/helpers/JourneyHelper'
 import { Memory } from './rules/Memory'
 import { RuleId } from './rules/RuleId'
@@ -17,7 +16,6 @@ import { SurLesTracesDeDarwinRules } from './SurLesTracesDeDarwinRules'
 
 export const TILES_PER_PLAYER = 12
 export const GUIDES = 10
-export const COMPASSES = 15
 export const PUBLICATIONS = 16
 /** Correspondances: the England board holds 2 piles of 5 Characters and 2 piles of 3 Animals (rules p. 2) */
 const ENGLAND_CHARACTERS = 5
@@ -72,11 +70,12 @@ export class SurLesTracesDeDarwinSetup extends MaterialGameSetup<PlayerColor, Ma
     deck.deal({ type: LocationType.TheoryDeck, id: TheoryPile.Second }, Math.floor(deck.length / 2))
   }
 
-  /** Each naturalist starts with a Guide; the first player has the Darwin token, or it starts on the England board */
+  /**
+   * Each naturalist starts with a Guide; the first player has the Darwin token, or it starts on the England board. The
+   * supplies of Compasses and Envelopes are unlimited: no item, the table shows a stock (see BonusHelper.takeToken).
+   */
   setupTokens(correspondences: boolean) {
     this.material(MaterialType.Guide).createItems(Array.from({ length: GUIDES }, (_, i) => ({ id: i + 1, location: { type: LocationType.GuideSupply } })))
-    const compasses = COMPASSES + (correspondences ? EXPANSION_COMPASSES : 0)
-    this.material(MaterialType.Compass).createItem({ quantity: compasses, location: { type: LocationType.CompassSupply } })
     this.material(MaterialType.Publication).createItems(
       Array.from({ length: PUBLICATIONS }, (_, i) => ({ id: i + 1, location: { type: LocationType.PublicationSupply } }))
     )
@@ -105,7 +104,6 @@ export class SurLesTracesDeDarwinSetup extends MaterialGameSetup<PlayerColor, Ma
     shuffle(getEnumValues(AdvancedPublication))
       .slice(0, ADVANCED_PUBLICATION_SLOTS)
       .forEach((id, x) => this.material(MaterialType.Publication).createItem({ id, location: { type: LocationType.AdvancedPublicationSlot, x } }))
-    this.material(MaterialType.Envelope).createItem({ quantity: ENVELOPES, location: { type: LocationType.EnvelopeSupply } })
     this.material(MaterialType.Classification).createItems(
       getEnumValues(Classification).map((id) => ({ id, location: { type: LocationType.ClassificationBag } }))
     )

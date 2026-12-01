@@ -8,8 +8,6 @@ import { Memory } from '../Memory'
 /** Send a correspondence (rules p. 6): 2 Envelopes for a Character, 3 for an Animal */
 export const CHARACTER_COST = 2
 export const ANIMAL_COST = 3
-export const ENVELOPES = 18
-export const EXPANSION_COMPASSES = 6
 export const DARWIN_SPACES = 4
 
 /** The two piles of Characters, and of Animals (location.id) */

@@ -50,7 +50,7 @@ describe('Scoring (rulebook p. 11)', () => {
     animal(Tile.ArmadilloGirdledLizard, 1, 2)
     animal(Tile.TsetseFly, 1, 3)
     character(Tile.ConradMartens)
-    rules.play(rules.material(MaterialType.Compass).location(LocationType.CompassSupply).moveItem({ type: LocationType.SurveySpace, player }, 3))
+    rules.play(rules.material(MaterialType.Compass).createItem({ location: { type: LocationType.SurveySpace, player }, quantity: 3 }))
     expect(new ScoreHelper(rules.game, player).chart).toBe(12)
   })
 

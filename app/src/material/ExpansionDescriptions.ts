@@ -11,6 +11,7 @@ import { ENGLAND_HEIGHT, ENGLAND_WIDTH } from '../locators/TableLayout'
 import { onDeskCss } from './BoardDescriptions'
 import { ClassificationHelp, EnglandBoardHelp, EnvelopeHelp } from './help/ExpansionHelps'
 import { snapOnViewChange } from './snapOnViewChange'
+import { envelopeStock } from './stocks'
 
 /** Correspondances expansion: the England board, at 100 px per cm like the other boards, when the expansion is played */
 export class EnglandBoardDescription extends BoardDescription {
@@ -28,9 +29,14 @@ export class EnglandBoardDescription extends BoardDescription {
   }
 }
 
-/** The Envelopes are identical: a single item with a quantity in each place */
+/** Their supply near the England board is an unlimited stock (see stocks.ts). The Envelopes are identical: a single item with a quantity in a notebook, created when taken and deleted when spent */
 export class EnvelopeDescription extends TokenDescription {
   help = EnvelopeHelp
+  stockLocation = envelopeStock.location
+
+  getStaticItems(context: MaterialContext) {
+    return isCorrespondences(context.rules) ? [envelopeStock] : []
+  }
   width = 2.59
   height = 1.49
   borderRadius = 0.1

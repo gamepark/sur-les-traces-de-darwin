@@ -1,5 +1,5 @@
 import { MaterialLogProps } from '@gamepark/react-game'
-import { getEnumValues, isMoveItem, MoveItem } from '@gamepark/rules-api'
+import { getEnumValues, isCreateItem, isMoveItem, MoveItem } from '@gamepark/rules-api'
 import { AdvancedPublicationDescriptions, isAdvancedPublication } from '@gamepark/sur-les-traces-de-darwin/material/AdvancedPublication'
 import { Classification, CLASSIFICATION_VP } from '@gamepark/sur-les-traces-de-darwin/material/Classification'
 import { MaterialType } from '@gamepark/sur-les-traces-de-darwin/material/MaterialType'
@@ -15,9 +15,14 @@ import { guideDescription, publicationDescription } from '../../material/TokenDe
 import { HelpLink, Who } from '../LogLinks'
 import { gainCountCss, gainCss, gainIconCss, gainVpCss, roundIconCss } from '../logs.css'
 import { GainKind } from './GainKind'
-import { drawOf, GainContext, gainContext, gainMatches } from './gainMatches'
+import { drawOf, GainContext, gainContext, gainMatches, GainMove, isGainMove } from './gainMatches'
 
-type GainProps = GainContext & { moves: MoveItem[] }
+type GainProps = GainContext & { moves: GainMove[] }
+
+/** The gains that are pieces moved, each one told: the tokens of an unlimited supply are created, and only counted */
+const moved = (moves: GainMove[]) => moves.filter(isMoveItem)
+
+const created = (moves: GainMove[]) => moves.reduce((sum, move) => sum + (isCreateItem(move) ? (move.item.quantity ?? 1) : 0), 0)
 
 type GainLineProps = {
   /** The picture of the piece, which opens its help; its name shows on hover */
@@ -87,12 +92,12 @@ const PublicationLine: FC<{ move: MoveItem; rules: GainContext['rules'] }> = ({ 
 const gainComponents: Record<GainKind, FC<GainProps>> = {
   [GainKind.Guide]: ({ moves, rules }) => {
     const { t } = useTranslation()
-    const id = rules.material(MaterialType.Guide).getItem<number>(moves[0].itemIndex).id
+    const id = rules.material(MaterialType.Guide).getItem<number>(moved(moves)[0].itemIndex).id
     return <GainLine src={guideDescription.getImage(id)} name={t('log.gain.guide')} round type={MaterialType.Guide} id={id} count={moves.length} />
   },
   [GainKind.Compass]: ({ moves }) => {
     const { t } = useTranslation()
-    return <GainLine src={compass} name={t('log.gain.compass')} type={MaterialType.Compass} count={moves.length} />
+    return <GainLine src={compass} name={t('log.gain.compass')} type={MaterialType.Compass} count={created(moves)} />
   },
   [GainKind.DarwinToken]: ({ rules }) => {
     const { t } = useTranslation()
@@ -118,33 +123,32 @@ const gainComponents: Record<GainKind, FC<GainProps>> = {
   },
   [GainKind.Envelope]: ({ moves }) => {
     const { t } = useTranslation()
-    const count = moves.reduce((sum, move) => sum + (move.quantity ?? 1), 0)
-    return <GainLine src={envelope} name={t('log.gain.envelope')} type={MaterialType.Envelope} count={count} />
+    return <GainLine src={envelope} name={t('log.gain.envelope')} type={MaterialType.Envelope} count={created(moves)} />
   },
   [GainKind.Classification]: ({ moves, ...context }) => (
     <>
-      {moves.map((move) => (
+      {moved(moves).map((move) => (
         <ClassificationLine key={move.itemIndex} move={move} context={context} />
       ))}
     </>
   ),
   [GainKind.ClassificationValidated]: ({ moves, ...context }) => (
     <>
-      {moves.map((move) => (
+      {moved(moves).map((move) => (
         <ClassificationLine key={move.itemIndex} move={move} context={context} />
       ))}
     </>
   ),
   [GainKind.Publication]: ({ moves, rules }) => (
     <>
-      {moves.map((move) => (
+      {moved(moves).map((move) => (
         <PublicationLine key={move.itemIndex} move={move} rules={rules} />
       ))}
     </>
   ),
   [GainKind.AdvancedPublication]: ({ moves, rules }) => (
     <>
-      {moves.map((move) => (
+      {moved(moves).map((move) => (
         <PublicationLine key={move.itemIndex} move={move} rules={rules} />
       ))}
     </>
@@ -152,9 +156,9 @@ const gainComponents: Record<GainKind, FC<GainProps>> = {
 }
 
 /** All that the action brings, one gain a line under the action, told on its first gain */
-export const GainsLog: FC<MaterialLogProps<MoveItem>> = ({ context }) => {
+export const GainsLog: FC<MaterialLogProps<GainMove>> = ({ context }) => {
   const gain = gainContext(context)
-  const moves = gain.consequences.filter(isMoveItem)
+  const moves = gain.consequences.filter(isGainMove)
   return (
     <>
       {getEnumValues(GainKind).map((kind) => {

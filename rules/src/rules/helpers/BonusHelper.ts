@@ -62,9 +62,17 @@ export class BonusHelper extends NotebookHelper {
   }
 
   survey(): MaterialMove[] {
-    const supply = this.material(MaterialType.Compass).location(LocationType.CompassSupply)
-    if (this.compassCount >= MAX_COMPASSES || !supply.getQuantity()) return []
-    return [supply.moveItem({ type: LocationType.SurveySpace, player: this.player }, 1)]
+    if (this.compassCount >= MAX_COMPASSES) return []
+    return [this.takeToken(MaterialType.Compass, LocationType.SurveySpace)]
+  }
+
+  /**
+   * No rulebook limits the Compasses and the Envelopes to the tokens of the box: their supplies are unlimited, not in the
+   * state of the game. A token taken is created in the notebook (it merges with the ones already there), a token spent
+   * is deleted.
+   */
+  private takeToken(type: MaterialType, space: LocationType): MaterialMove {
+    return this.material(type).createItem({ location: { type: space, player: this.player }, quantity: 1 })
   }
 
   takeDarwinToken(): MaterialMove[] {
@@ -82,9 +90,7 @@ export class BonusHelper extends NotebookHelper {
   }
 
   takeEnvelope(): MaterialMove[] {
-    const supply = this.material(MaterialType.Envelope).location(LocationType.EnvelopeSupply)
-    if (!supply.getQuantity()) return []
-    return [supply.moveItem({ type: LocationType.EnvelopeSpace, player: this.player }, 1)]
+    return [this.takeToken(MaterialType.Envelope, LocationType.EnvelopeSpace)]
   }
 
   /**

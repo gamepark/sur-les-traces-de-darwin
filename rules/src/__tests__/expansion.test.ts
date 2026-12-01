@@ -36,7 +36,7 @@ const finishTurn = (rules: SurLesTracesDeDarwinRules) => {
 }
 
 const giveEnvelopes = (rules: SurLesTracesDeDarwinRules, quantity: number) =>
-  playMove(rules, rules.material(MaterialType.Envelope).location(LocationType.EnvelopeSupply).moveItem({ type: LocationType.EnvelopeSpace, player: Blue }, quantity))
+  playMove(rules, rules.material(MaterialType.Envelope).createItem({ location: { type: LocationType.EnvelopeSpace, player: Blue }, quantity }))
 
 describe('Correspondances setup', () => {
   it.each([2, 3, 4, 5])('%i players', (players) => {
@@ -52,8 +52,9 @@ describe('Correspondances setup', () => {
     expect(rules.material(MaterialType.DarwinToken).getItem()!.location).toMatchObject({ type: LocationType.DarwinSpace, x: 0 })
     expect(rules.material(MaterialType.Publication).location(LocationType.AdvancedPublicationSlot)).toHaveLength(8)
     expect(rules.material(MaterialType.Classification).location(LocationType.ClassificationBag)).toHaveLength(17)
-    expect(rules.material(MaterialType.Envelope).getQuantity()).toBe(18)
-    expect(rules.material(MaterialType.Compass).getQuantity()).toBe(21)
+    // Unlimited supplies: no Envelope nor Compass in the state until one is taken
+    expect(rules.material(MaterialType.Envelope).getQuantity()).toBe(0)
+    expect(rules.material(MaterialType.Compass).getQuantity()).toBe(0)
   })
 
   it('the bag hides the Classifications', () => {

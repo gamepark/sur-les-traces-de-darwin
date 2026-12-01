@@ -1,5 +1,5 @@
 import { MaterialTutorial, TutorialStep } from '@gamepark/react-game'
-import { isMoveItemType, Location, MaterialGame, MaterialMove, MaterialRules } from '@gamepark/rules-api'
+import { isCreateItemType, isMoveItemType, Location, MaterialGame, MaterialMove, MaterialRules } from '@gamepark/rules-api'
 import { LocationType } from '@gamepark/sur-les-traces-de-darwin/material/LocationType'
 import { MaterialType } from '@gamepark/sur-les-traces-de-darwin/material/MaterialType'
 import { Theory } from '@gamepark/sur-les-traces-de-darwin/material/Theory'
@@ -10,6 +10,7 @@ import { SurLesTracesDeDarwinRules } from '@gamepark/sur-les-traces-de-darwin/Su
 import { TFunction } from 'i18next'
 import { Trans } from 'react-i18next'
 import { NotebookReminder } from '../material/help/helpTopics'
+import { compassStock } from '../material/stocks'
 import { DISPLAYED_THEORY, me, MY_THEORY, opponent, OPPONENT_SECOND, OPPONENT_THIRD, TutorialSetup } from './TutorialSetup'
 import { tutorialIcons } from './tutorialIcons'
 
@@ -75,7 +76,7 @@ const sailsTo = (space: number) => (move: Move) => isMoveItemType(MaterialType.B
 const movesBeagle = isMoveItemType(MaterialType.Beagle)
 const refills = (move: Move) => isMoveItemType(MaterialType.Tile)(move) && move.location.type === LocationType.JourneySpace
 /** The survey of the Lion and the first bonus of the Red Kangaroo: they wait behind the popup that tells them */
-const surveys = isMoveItemType(MaterialType.Compass)
+const surveys = isCreateItemType(MaterialType.Compass)
 
 /** The row of the Mammals and the column of Oceania in a notebook (x = ecosystem - 1, y = class - 1) */
 const MAMMALS = AnimalClass.Mammal - 1
@@ -158,8 +159,7 @@ export class Tutorial extends MaterialTutorial<PlayerColor, MaterialType, Locati
       this.beagle(game),
       this.material(game, MaterialType.Theory).location((l) => l.type === LocationType.TheoryDisplay || l.type === LocationType.TheoryDeck),
       this.material(game, MaterialType.Guide).location(LocationType.GuideSupply),
-      this.material(game, MaterialType.Publication).location(LocationType.PublicationSupply),
-      this.material(game, MaterialType.Compass).location(LocationType.CompassSupply)
+      this.material(game, MaterialType.Publication).location(LocationType.PublicationSupply)
     ]
   }
 
@@ -171,8 +171,9 @@ export class Tutorial extends MaterialTutorial<PlayerColor, MaterialType, Locati
       .map(({ x, y }) => ({ type: LocationType.AnimalSpace, player: me, x, y }))
   }
 
+  /** The board with the stock of Compasses on it: unlimited, it is a static item too */
   private journeyBoard() {
-    return { [MaterialType.JourneyBoard]: [{ location: { type: LocationType.JourneyBoard } }] }
+    return { [MaterialType.JourneyBoard]: [{ location: { type: LocationType.JourneyBoard } }], [MaterialType.Compass]: [compassStock] }
   }
 
   private beagleSpace(space: number) {

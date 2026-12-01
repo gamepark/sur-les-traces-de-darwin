@@ -42,13 +42,13 @@ export abstract class NaturalistTurnRule extends PlayerTurnRule<PlayerColor, Mat
     return isMoveItem(move) && move.itemType === MaterialType.Tile && move.location.player === this.player
   }
 
-  /** A tile taken from the England board: the Envelopes are paid */
+  /** A tile taken from the England board: the Envelopes are paid, back to their unlimited supply (deleted) */
   beforeItemMove(move: ItemMove): MaterialMove[] {
     if (!this.isTileToNotebook(move) || !isMoveItem(move)) return []
     const from: Location = this.material(MaterialType.Tile).getItem(move.itemIndex).location
     if (!englandPileTypes.includes(from.type)) return this.beforeJourneyTile(move.itemIndex)
     this.memorize(Memory.CorrespondenceSent, true)
-    return [new EnglandHelper(this.game).envelopes(this.player).moveItem({ type: LocationType.EnvelopeSupply }, correspondenceCost(from.type))]
+    return [new EnglandHelper(this.game).envelopes(this.player).deleteItem(correspondenceCost(from.type))]
   }
 
   beforeJourneyTile(_index: number): MaterialMove[] {
