@@ -36,22 +36,22 @@ export const GuideHelp: FC<MaterialHelpProps> = ({ item, itemIndex, closeDialog 
   const { notebook } = useReader(item.location?.player)
   return (
     <SpecimenSheet
-      title={t('help.guide.title', 'Guide')}
-      story={t('help.guide.story', 'A local guide who knows the coasts and the paths: with him, the Beagle goes where you need it.')}
+      title={t('help.guide.title')}
+      story={t('help.guide.story')}
       actions={<GuideActions itemIndex={itemIndex} closeDialog={closeDialog} />}
     >
-      <SheetSection title={t('help.guide.hire', 'Hire a Guide')}>
-        <GuideRule now={notebook && t('help.guide.count', { defaultValue: 'You have {count} of 2.', count: notebook.guides.length })} />
+      <SheetSection title={t('help.guide.hire')}>
+        <GuideRule now={notebook && t('help.guide.count', { count: notebook.guides.length })} />
       </SheetSection>
-      <SheetSection title={t('help.guide.use', 'Use a Guide')}>
+      <SheetSection title={t('help.guide.use')}>
         <SheetLine icon={<SheetIcon src={beagle} />}>
-          {t('help.guide.sail', 'Sail: at the start of your turn, move the Beagle one space back or forward, then play as usual.')}
+          {t('help.guide.sail')}
         </SheetLine>
         <SheetLine icon={<SheetIcon src={beagle} />}>
-          {t('help.guide.probe', 'Probe: at the start of your turn, put the 3 tiles facing the Beagle under the draw pile and reveal 3 new ones.')}
+          {t('help.guide.probe')}
         </SheetLine>
         <SheetLine>
-          <Trans i18nKey="help.guide.once" defaults="A single <guide/> per turn; it goes back to the board." components={pieceIcons()} />
+          <Trans i18nKey="help.guide.once" components={pieceIcons()} />
         </SheetLine>
       </SheetSection>
     </SpecimenSheet>
@@ -62,12 +62,12 @@ export const CompassHelp: FC<MaterialHelpProps> = ({ item }) => {
   const { t } = useTranslation()
   const { notebook, score } = useReader(item.location?.player)
   return (
-    <SpecimenSheet title={t('help.compass.title', 'Compass')} story={t('help.compass.story', 'The cartographic surveys of the voyage: the more you have, the more your maps are worth.')}>
-      <SheetSection title={t('help.compass.get', 'Survey')}>
-        <CompassRule now={notebook && t('help.compass.count', { defaultValue: 'You have {count} of 5.', count: notebook.compassCount })} />
+    <SpecimenSheet title={t('help.compass.title')} story={t('help.compass.story')}>
+      <SheetSection title={t('help.compass.get')}>
+        <CompassRule now={notebook && t('help.compass.count', { count: notebook.compassCount })} />
       </SheetSection>
-      <SheetSection title={t('help.at-the-end', 'At the end of the game')}>
-        <ChartRule now={score && t('help.chart.score', { defaultValue: 'Now: {vp} VP.', vp: score.chart })} />
+      <SheetSection title={t('help.at-the-end')}>
+        <ChartRule now={score && t('help.chart.score', { vp: score.chart })} />
       </SheetSection>
     </SpecimenSheet>
   )
@@ -85,19 +85,18 @@ const DarwinHeldHelp: FC<MaterialHelpProps> = ({ item }) => {
   const name = usePlayerName(owner)
   return (
     <SpecimenSheet
-      title={t('help.darwin.title', 'Darwin token')}
-      subtitle={owner !== undefined ? t('help.darwin.owner', { defaultValue: 'Held by {player}', player: name }) : undefined}
-      story={t('help.darwin.story', 'Darwin himself takes an interest in your work: his esteem goes to whoever studied the last emblematic animal.')}
+      title={t('help.darwin.title')}
+      subtitle={owner !== undefined ? t('help.darwin.owner', { player: name }) : undefined}
+      story={t('help.darwin.story')}
     >
-      <SheetSection title={t('help.darwin.take', 'Take it')}>
+      <SheetSection title={t('help.darwin.take')}>
         <SheetLine icon={<SheetIcon src={emblematic} />}><Trans
             i18nKey="help.darwin.how"
-            defaults="Study an emblematic animal (<icon/> on the tile): take the <darwin/> from whoever holds it."
             components={{ ...pieceIcons(), icon: <TileIconLink icon="crown" /> }}
           /></SheetLine>
       </SheetSection>
-      <SheetSection title={t('help.at-the-end', 'At the end of the game')}>
-        <SheetLine icon={<SheetIcon src={darwin} />}>{t('help.darwin.end', { defaultValue: 'Whoever holds it scores {vp} VP.', vp: DARWIN_TOKEN_VP })}</SheetLine>
+      <SheetSection title={t('help.at-the-end')}>
+        <SheetLine icon={<SheetIcon src={darwin} />}>{t('help.darwin.end', { vp: DARWIN_TOKEN_VP })}</SheetLine>
       </SheetSection>
     </SpecimenSheet>
   )
@@ -107,14 +106,14 @@ export const BeagleHelp: FC<MaterialHelpProps> = ({ closeDialog }) => {
   const { t } = useTranslation()
   return (
     <SpecimenSheet
-      title={t('help.beagle.title', 'The Beagle')}
-      story={t('help.beagle.story', 'HMS Beagle, the brig of the Royal Navy that carried Darwin around the world from 1831 to 1836.')}
+      title={t('help.beagle.title')}
+      story={t('help.beagle.story')}
       actions={<GuideActions closeDialog={closeDialog} />}
     >
-      <SheetSection title={t('help.beagle.voyage', 'Voyage of the Beagle')}>
-        <SheetLine icon={<SheetIcon src={beagle} />}>{t('help.beagle.facing', 'You choose one of the 3 tiles facing the Beagle, in the row or column in front of it.')}</SheetLine>
-        <SheetLine icon={<SheetIcon src={beagle} />}>{t('help.beagle.moves', 'Then it sails forward, following the arrows, as many spaces as the distance of the tile you took (1, 2 or 3).')}</SheetLine>
-        <SheetLine icon={<SheetIcon src={guideIcon} oval />}><Trans i18nKey="help.beagle.guide" defaults="With a <guide>Guide</guide>, you may first Sail it one space, or Probe the 3 tiles facing it." components={{ guide: <PieceLink type={MaterialType.Guide} id={1} /> }} /></SheetLine>
+      <SheetSection title={t('help.beagle.voyage')}>
+        <SheetLine icon={<SheetIcon src={beagle} />}>{t('help.beagle.facing')}</SheetLine>
+        <SheetLine icon={<SheetIcon src={beagle} />}>{t('help.beagle.moves')}</SheetLine>
+        <SheetLine icon={<SheetIcon src={guideIcon} oval />}><Trans i18nKey="help.beagle.guide" components={{ guide: <PieceLink type={MaterialType.Guide} id={1} /> }} /></SheetLine>
       </SheetSection>
     </SpecimenSheet>
   )

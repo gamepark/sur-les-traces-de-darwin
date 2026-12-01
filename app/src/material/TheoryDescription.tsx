@@ -92,7 +92,7 @@ export class TheoryDescription extends TokenDescription {
     const take = moves.find((move) => move.location.type === LocationType.TheorySpace)
     if (take) {
       return (
-        <SealButton move={take} x={-2.4} y={0} labelPosition="left" label={<Trans i18nKey="button.take-theory" defaults="Take" />}>
+        <SealButton move={take} x={-2.4} y={0} labelPosition="left" label={<Trans i18nKey="button.take-theory" />}>
           <FontAwesomeIcon icon={faBookOpen} />
         </SealButton>
       )
@@ -111,7 +111,7 @@ export class TheoryDescription extends TokenDescription {
           x={-2.4}
           y={0}
           labelPosition="left"
-          label={<Trans i18nKey="button.return-theory" defaults="Discard" />}
+          label={<Trans i18nKey="button.return-theory" />}
         >
           <FontAwesomeIcon icon={faArrowDown} />
         </SealButton>
@@ -124,7 +124,7 @@ export class TheoryDescription extends TokenDescription {
         x={-2.4}
         y={0}
         labelPosition="left"
-        label={<Trans i18nKey="button.return-theory.cancel" defaults="Cancel" />}
+        label={<Trans i18nKey="button.return-theory.cancel" />}
       >
         <FontAwesomeIcon icon={faXmark} />
       </SealButton>

@@ -59,7 +59,7 @@ export const NotebookBands: FC = () => {
               {player === main ? (
                 <NotebookBand player={player} eye={player !== me ? 'viewed' : undefined} />
               ) : (
-                <PlayMoveButton move={MaterialMoveBuilder.changeView(player)} transient css={bandButtonCss} title={t('band.view', 'Show this notebook large')}>
+                <PlayMoveButton move={MaterialMoveBuilder.changeView(player)} transient css={bandButtonCss} title={t('band.view')}>
                   <NotebookBand player={player} eye="view" />
                 </PlayMoveButton>
               )}
@@ -121,7 +121,7 @@ const NotebookBand: FC<{ player: PlayerColor; eye?: 'view' | 'viewed' }> = ({ pl
       <TurnOrderSeal player={player} />
       <span css={nameCss}>{name}</span>
       {eye && <FontAwesomeIcon icon={eye === 'viewed' ? faEye : faEyeOpen} css={eyeCss} />}
-      {active && <FontAwesomeIcon icon={faHourglassHalf} css={hourglassCss} title={t('band.active', 'Has to play')} />}
+      {active && <FontAwesomeIcon icon={faHourglassHalf} css={hourglassCss} title={t('band.active')} />}
       <PlayerTimer playerId={player} css={timerCss} />
       <span css={countersCss}>
         {counters.map(({ image, value, round, wide, edged }) => (

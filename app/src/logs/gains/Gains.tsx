@@ -42,7 +42,7 @@ const GainLine: FC<GainLineProps> = ({ src, name, round, type, id, count = 1, vp
     {after}
     {vp !== undefined && (
       <span css={gainVpCss}>
-        <Trans i18nKey="log.vp" defaults="+{vp} VP" values={{ vp }} />
+        <Trans i18nKey="log.vp" values={{ vp }} />
       </span>
     )}
   </div>
@@ -59,7 +59,7 @@ const ClassificationLine: FC<{ move: MoveItem; context: GainContext }> = ({ move
   return (
     <GainLine
       src={id !== undefined ? classificationDescription.getImage(id) : undefined}
-      name={validated ? t('log.gain.classification.validated', 'Validated Classification') : t('log.gain.classification', 'Classification')}
+      name={validated ? t('log.gain.classification.validated') : t('log.gain.classification')}
       round
       type={MaterialType.Classification}
       id={id}
@@ -75,7 +75,7 @@ const PublicationLine: FC<{ move: MoveItem; rules: GainContext['rules'] }> = ({ 
   return (
     <GainLine
       src={publicationDescription.getImage(id)}
-      name={advanced ? t('log.gain.publication.advanced', 'Advanced Publication') : t('log.gain.publication', 'Publication')}
+      name={advanced ? t('log.gain.publication.advanced') : t('log.gain.publication')}
       type={MaterialType.Publication}
       id={id}
       vp={advanced ? AdvancedPublicationDescriptions[id].vp : PUBLICATION_VP}
@@ -88,11 +88,11 @@ const gainComponents: Record<GainKind, FC<GainProps>> = {
   [GainKind.Guide]: ({ moves, rules }) => {
     const { t } = useTranslation()
     const id = rules.material(MaterialType.Guide).getItem<number>(moves[0].itemIndex).id
-    return <GainLine src={guideDescription.getImage(id)} name={t('log.gain.guide', 'Guide')} round type={MaterialType.Guide} id={id} count={moves.length} />
+    return <GainLine src={guideDescription.getImage(id)} name={t('log.gain.guide')} round type={MaterialType.Guide} id={id} count={moves.length} />
   },
   [GainKind.Compass]: ({ moves }) => {
     const { t } = useTranslation()
-    return <GainLine src={compass} name={t('log.gain.compass', 'Compass')} type={MaterialType.Compass} count={moves.length} />
+    return <GainLine src={compass} name={t('log.gain.compass')} type={MaterialType.Compass} count={moves.length} />
   },
   [GainKind.DarwinToken]: ({ rules }) => {
     const { t } = useTranslation()
@@ -100,12 +100,12 @@ const gainComponents: Record<GainKind, FC<GainProps>> = {
     return (
       <GainLine
         src={darwin}
-        name={t('log.gain.darwin', 'Darwin token')}
+        name={t('log.gain.darwin')}
         type={MaterialType.DarwinToken}
         after={
           holder !== undefined && (
             <span>
-              <Trans i18nKey="log.gain.darwin.from" defaults="taken from <holder/>" components={{ holder: <Who player={holder} /> }} />
+              <Trans i18nKey="log.gain.darwin.from" components={{ holder: <Who player={holder} /> }} />
             </span>
           )
         }
@@ -114,12 +114,12 @@ const gainComponents: Record<GainKind, FC<GainProps>> = {
   },
   [GainKind.DarwinWalk]: ({ moves }) => {
     const { t } = useTranslation()
-    return <GainLine src={darwin} name={t('log.gain.darwin.walk', 'Darwin walks in England')} type={MaterialType.DarwinToken} count={moves.length} />
+    return <GainLine src={darwin} name={t('log.gain.darwin.walk')} type={MaterialType.DarwinToken} count={moves.length} />
   },
   [GainKind.Envelope]: ({ moves }) => {
     const { t } = useTranslation()
     const count = moves.reduce((sum, move) => sum + (move.quantity ?? 1), 0)
-    return <GainLine src={envelope} name={t('log.gain.envelope', 'Envelope')} type={MaterialType.Envelope} count={count} />
+    return <GainLine src={envelope} name={t('log.gain.envelope')} type={MaterialType.Envelope} count={count} />
   },
   [GainKind.Classification]: ({ moves, ...context }) => (
     <>

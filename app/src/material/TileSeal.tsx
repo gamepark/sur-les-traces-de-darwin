@@ -14,7 +14,7 @@ import { SealButton } from './SealButton'
 export const TileSeal: FC<{ move: MaterialMove; character: boolean }> = ({ move, character }) => {
   const { t } = useTranslation()
   return (
-    <SealButton move={move} x={character ? -1.75 : 0} y={character ? -1.75 : 1.6} title={character ? t('button.inspire', 'Take inspiration') : t('button.study', 'Study')}>
+    <SealButton move={move} x={character ? -1.75 : 0} y={character ? -1.75 : 1.6} title={character ? t('button.inspire') : t('button.study')}>
       <FontAwesomeIcon icon={character ? faFeatherPointed : faHand} />
     </SealButton>
   )

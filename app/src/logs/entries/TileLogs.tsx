@@ -18,7 +18,7 @@ export const StudyLog: FC<MaterialLogProps<MoveItem>> = ({ move, context }) => {
     <>
       <TileThumb tile={tile} />
       <span>
-        <Trans i18nKey="log.study" defaults="<b>Studies</b> <tile/>" components={{ b: <b />, tile: <TileLink tile={tile} /> }} />
+        <Trans i18nKey="log.study" components={{ b: <b />, tile: <TileLink tile={tile} /> }} />
       </span>
     </>
   )
@@ -31,7 +31,7 @@ export const InspirationLog: FC<MaterialLogProps<MoveItem>> = ({ move, context }
     <>
       <TileThumb tile={tile} />
       <span>
-        <Trans i18nKey="log.inspire" defaults="<b>Takes inspiration from</b> <tile/>" components={{ b: <b />, tile: <TileLink tile={tile} /> }} />
+        <Trans i18nKey="log.inspire" components={{ b: <b />, tile: <TileLink tile={tile} /> }} />
       </span>
     </>
   )
@@ -46,7 +46,6 @@ export const CorrespondenceLog: FC<MaterialLogProps<MoveItem>> = ({ move, contex
       <span>
         <Trans
           i18nKey="log.correspondence"
-          defaults="<b>Correspondence</b>: takes the tile <tile/> <cost>−{cost}</cost> <env/>"
           values={{ cost: correspondenceCost(item.location.type) }}
           components={{ b: <b />, tile: <TileLink tile={item.id} />, cost: <span css={costCss} />, env: <img src={envelope} alt="" css={costIconCss} /> }}
         />

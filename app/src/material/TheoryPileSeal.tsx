@@ -22,7 +22,7 @@ export const TheoryPileSeal: FC<{ location: Location }> = ({ location }) => {
   if (!move) return null
   return (
     <span css={uprightCss} style={{ rotate: `${-(locator?.getRotateZ(location, context) ?? 0)}deg` }}>
-      <SealButton move={move} x={-2.4} y={0} labelPosition="left" label={<Trans i18nKey="button.return-theory.here" defaults="Under this pile" />}>
+      <SealButton move={move} x={-2.4} y={0} labelPosition="left" label={<Trans i18nKey="button.return-theory.here" />}>
         <FontAwesomeIcon icon={faArrowDown} />
       </SealButton>
     </span>

@@ -31,7 +31,7 @@ const tileIssues = (i18n: I18n, lng: string, tile: Tile) => {
 
 /**
  * The content of the tile viewer: the kind and language toggles, the count of issues, and one entry per tile with its
- * image (a click opens its help), its names, its descriptor and its story. English is the default text of the code.
+ * image (a click opens its help), its names, its descriptor and its story.
  */
 const TileViewerContent: FC<{ close: () => void }> = ({ close }) => {
   const { i18n } = useTranslation()
@@ -52,8 +52,7 @@ const TileViewerContent: FC<{ close: () => void }> = ({ close }) => {
   const animals = tiles.filter((tile) => !isCharacter(tile))
   const characters = tiles.filter(isCharacter)
   const shown = kind === 'animals' ? animals : characters
-  // English is written in the code as default texts: only the other languages are checked
-  const issues = loaded === 'en' ? [] : shown.flatMap((tile) => tileIssues(i18n, loaded, tile))
+  const issues = shown.flatMap((tile) => tileIssues(i18n, loaded, tile))
 
   return (
     <>
@@ -110,18 +109,18 @@ const TileEntry: FC<{ tile: Tile; lng: string; i18n: I18n }> = ({ tile, lng, i18
         <img src={editionImages(lng)[tile]} alt="" css={imageCss} />
       </PlayMoveButton>
       <div>
-        <h3>{t(`tile.${tile}.name`, animal?.name ?? character?.name ?? '')}</h3>
+        <h3>{t(`tile.${tile}.name`)}</h3>
         <small>
           #{tile} · {Tile[tile]}
           {animal && ` · ${animal.latin} · ${animal.size}`}
-          {character && ` · ${t(`tile.${tile}.occupation`, character.occupation)} · ${character.dates}`}
+          {character && ` · ${t(`tile.${tile}.occupation`)} · ${character.dates}`}
         </small>
         <div css={tagsCss}>
           {tags.map((tag) => (
             <span key={String(tag)}>{tag}</span>
           ))}
         </div>
-        <p css={storyCss}>{t(`tile.${tile}.story`, animal?.story ?? character?.story ?? '')}</p>
+        <p css={storyCss}>{t(`tile.${tile}.story`, '')}</p>
         {issues.length > 0 && <p css={issueCss}>Manque : {issues.join(', ')}</p>}
       </div>
     </div>

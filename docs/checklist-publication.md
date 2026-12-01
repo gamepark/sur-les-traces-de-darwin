@@ -14,7 +14,7 @@ Checklist officielle Game Park (`step-by-step-example/checklist.md`), état au 2
   remise par une Observation ou une Théorie rendue retourne sous une pioche cachée. Aucune main de cartes secrète dans ce jeu.
 - **Code** : aucun TODO ni code commenté.
 - **Bandeaux joueurs** : cuir de chaque carnet, compteurs, joueur actif, jeton Darwin.
-- **Textes** : français complet (368 clés, 69 tuiles, 16 Théories) ; anglais par les textes par défaut du code.
+- **Textes** : français complet (368 clés, 69 tuiles, 16 Théories) ; anglais dans `en.json`, sans texte par défaut dans le code.
 - **Images publiques** : boîte 3D (rendu de l'éditeur), couverture 1920 × 1080, images des 5 couleurs de joueur.
 - **Options** : 2 à 5 joueurs, 5 couleurs, libellés dans les 6 langues.
 - **Build de production** : passe.

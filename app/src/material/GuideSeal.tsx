@@ -7,7 +7,7 @@ import { css } from '@emotion/react'
 
 /** Discard the Guide to use it (rulebook p. 9): the Beagle then offers to Sail or Probe */
 export const GuideSeal: FC<{ move: MaterialMove }> = ({ move }) => (
-  <SealButton move={move} y={1.75} label={<Trans i18nKey="button.use-guide" defaults="Use" />} labelPosition="right">
+  <SealButton move={move} y={1.75} label={<Trans i18nKey="button.use-guide" />} labelPosition="right">
     <img src={beagle} css={beagleCss} alt="" />
   </SealButton>
 )

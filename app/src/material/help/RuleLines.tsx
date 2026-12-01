@@ -43,7 +43,6 @@ export const ChartRule: FC<RuleLineProps> = ({ now }) => (
   <SheetLine icon={<SheetIcon src={chart} />} now={now}>
     <Trans
       i18nKey="help.rule.chart"
-      defaults="Chart: your <compass/> × the <icon/> visible in your notebook = VP."
       components={{ ...pieceIcons(), icon: <TileIconLink icon="chart" /> }}
     />
   </SheetLine>
@@ -54,7 +53,6 @@ export const CompassRule: FC<RuleLineProps> = ({ now }) => (
   <SheetLine icon={<SheetIcon src={compass} />} now={now}>
     <Trans
       i18nKey="help.rule.compass"
-      defaults="Each animal marked <icon/>, and <henslow>John Henslow</henslow>, gives a <piece>Compass</piece>: {max} at most in your notebook."
       values={{ max: MAX_COMPASSES }}
       components={{ ...pieceIcons(), piece: <PieceLink type={MaterialType.Compass} />, icon: <TileIconLink icon="compass" /> }}
     />
@@ -66,7 +64,6 @@ export const GuideRule: FC<RuleLineProps> = ({ now }) => (
   <SheetLine icon={<SheetIcon src={guideIcon} oval />} now={now}>
     <Trans
       i18nKey="help.rule.guide"
-      defaults="Each <icon/> of an animal or a character hires a <piece>Guide</piece>: {max} at most, to Sail or Probe later."
       values={{ max: MAX_GUIDES }}
       components={{ piece: <PieceLink type={MaterialType.Guide} id={1} />, icon: <TileIconLink icon="guide" /> }}
     />
@@ -78,7 +75,6 @@ export const PublicationRule: FC<RuleLineProps> = ({ now }) => (
   <SheetLine icon={<SheetIcon src={publication} />} now={now}>
     <Trans
       i18nKey="help.rule.publication"
-      defaults="Fill the 4 spaces of a row (a <cls>class</cls>) or of a column (an <eco>ecosystem</eco>): write a <piece>Publication</piece>. Only once per row and per column."
       components={{ piece: <PieceLink type={MaterialType.Publication} id={1} />, cls: <TopicLink topic={HelpTopic.AnimalClasses} />, eco: <TopicLink topic={HelpTopic.Ecosystems} /> }}
     />
   </SheetLine>
@@ -89,7 +85,6 @@ export const PublicationScoreRule: FC<RuleLineProps> = ({ now }) => (
   <SheetLine icon={<SheetIcon src={publication} />} now={now}>
     <Trans
       i18nKey="help.publication.end"
-      defaults="Each Publication scores 5 VP at the end of the game; <chapter/> counts them too."
       components={{ ...pieceIcons(), chapter: <ChapterLink theory={Theory.Recapitulation} /> }}
     />
   </SheetLine>

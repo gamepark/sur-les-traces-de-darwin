@@ -46,7 +46,7 @@ export const ChapterList: FC<{ theories: Theory[] }> = ({ theories }) => {
     <>
       {theories.map((theory, index) => (
         <Fragment key={theory}>
-          {index > 0 && (index === theories.length - 1 ? ` ${t('help.and', 'and')} ` : ', ')}
+          {index > 0 && (index === theories.length - 1 ? ` ${t('help.and')} ` : ', ')}
           <ChapterLink theory={theory} />
         </Fragment>
       ))}

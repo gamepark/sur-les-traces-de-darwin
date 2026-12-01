@@ -42,19 +42,19 @@ const GuidesReminderHelp: FC<{ player: PlayerColor; closeDialog: () => void }> =
   const guideLink = { guide: <PieceLink type={MaterialType.Guide} id={1} /> }
   return (
     <SpecimenSheet
-      title={t('help.reminder.guides', 'Using a Guide')}
-      subtitle={t('help.reminder.subtitle', 'Reminder printed in the notebook')}
+      title={t('help.reminder.guides')}
+      subtitle={t('help.reminder.subtitle')}
       actions={mine && <GuideActions closeDialog={closeDialog} />}
     >
-      <SheetSection title={t('help.reminder.guides.when', 'At the start of your turn')}>
+      <SheetSection title={t('help.reminder.guides.when')}>
         <SheetLine
           icon={<SheetIcon src={guideIcon} oval />}
-          now={mine ? t('help.guide.count', { defaultValue: 'You have {count} of 2.', count: guides }) : t('help.guide.count.other', { defaultValue: '{player} has {count} of 2.', player: name, count: guides })}
+          now={mine ? t('help.guide.count', { count: guides }) : t('help.guide.count.other', { player: name, count: guides })}
         >
-          <Trans i18nKey="help.reminder.guides.spend" defaults="You may give back one <guide>Guide</guide> to the board, a single one per turn ({max} at most in your notebook)." values={{ max: MAX_GUIDES }} components={guideLink} />
+          <Trans i18nKey="help.reminder.guides.spend" values={{ max: MAX_GUIDES }} components={guideLink} />
         </SheetLine>
-        <SheetLine icon={<SheetIcon src={beagle} />}>{t('help.guide.sail', 'Sail: at the start of your turn, move the Beagle one space back or forward, then play as usual.')}</SheetLine>
-        <SheetLine icon={<SheetIcon src={beagle} />}>{t('help.guide.probe', 'Probe: at the start of your turn, put the 3 tiles facing the Beagle under the draw pile and reveal 3 new ones.')}</SheetLine>
+        <SheetLine icon={<SheetIcon src={beagle} />}>{t('help.guide.sail')}</SheetLine>
+        <SheetLine icon={<SheetIcon src={beagle} />}>{t('help.guide.probe')}</SheetLine>
       </SheetSection>
     </SpecimenSheet>
   )
@@ -67,12 +67,12 @@ const ChartReminderHelp: FC<{ player: PlayerColor }> = ({ player }) => {
   const compasses = new NotebookHelper(rules.game, player).compassCount
   const vp = new ScoreHelper(rules.game, player).chart
   return (
-    <SpecimenSheet title={t('help.reminder.chart', 'Chart')} subtitle={t('help.reminder.subtitle', 'Reminder printed in the notebook')}>
-      <SheetSection title={t('help.at-the-end', 'At the end of the game')}>
+    <SpecimenSheet title={t('help.reminder.chart')} subtitle={t('help.reminder.subtitle')}>
+      <SheetSection title={t('help.at-the-end')}>
         <ChartRule
-          now={mine ? t('help.reminder.chart.now', { defaultValue: 'Now: {vp} VP for you.', vp }) : t('help.reminder.chart.now.other', { defaultValue: 'Now: {vp} VP for {player}.', vp, player: name })}
+          now={mine ? t('help.reminder.chart.now', { vp }) : t('help.reminder.chart.now.other', { vp, player: name })}
         />
-        <CompassRule now={t('help.reminder.compasses', { defaultValue: '{count, plural, one {# Compass} other {# Compasses}} of {max}.', count: compasses, max: MAX_COMPASSES })} />
+        <CompassRule now={t('help.reminder.compasses', { count: compasses, max: MAX_COMPASSES })} />
       </SheetSection>
     </SpecimenSheet>
   )
@@ -84,13 +84,13 @@ const PublicationReminderHelp: FC<{ player: PlayerColor }> = ({ player }) => {
   const { mine, name } = useOwner(player)
   const count = new NotebookHelper(rules.game, player).publications.length
   return (
-    <SpecimenSheet title={t('help.reminder.publications', 'Publications')} subtitle={t('help.reminder.subtitle', 'Reminder printed in the notebook')}>
-      <SheetSection title={t('help.reminder.publications.write', 'Write a Publication')}>
+    <SpecimenSheet title={t('help.reminder.publications')} subtitle={t('help.reminder.subtitle')}>
+      <SheetSection title={t('help.reminder.publications.write')}>
         <PublicationRule
-          now={mine ? t('help.publication.count', { defaultValue: 'You wrote {count}.', count }) : t('help.publication.count.other', { defaultValue: '{player} wrote {count}.', player: name, count })}
+          now={mine ? t('help.publication.count', { count }) : t('help.publication.count.other', { player: name, count })}
         />
       </SheetSection>
-      <SheetSection title={t('help.at-the-end', 'At the end of the game')}>
+      <SheetSection title={t('help.at-the-end')}>
         <PublicationScoreRule />
       </SheetSection>
     </SpecimenSheet>

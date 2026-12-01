@@ -14,7 +14,7 @@ export const TurnOrderSeal: FC<{ player: PlayerColor }> = ({ player }) => {
   const { t } = useTranslation()
   const rank = useRules<SurLesTracesDeDarwinRules>()!.players.indexOf(player) + 1
   return (
-    <span css={sealCss} title={t('band.order', { defaultValue: 'Plays in position {rank}', rank })}>
+    <span css={sealCss} title={t('band.order', { rank })}>
       <span css={numeralCss}>{rank}</span>
     </span>
   )

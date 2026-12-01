@@ -20,13 +20,13 @@ export const SealPagination: FC<DialogNavigationProps> = ({ onPrevious, onNext, 
         <span css={sealCss}>
           <FontAwesomeIcon icon={faChevronLeft} />
         </span>
-        <span css={[slipCss, labelCss]}>{t('help.previous', 'Previous')}</span>
+        <span css={[slipCss, labelCss]}>{t('help.previous')}</span>
       </button>
       <span css={folioCss}>
-        <Trans i18nKey="help.folio" defaults="{index} <i>of</i> {total}" values={{ index: currentIndex + 1, total }} />
+        <Trans i18nKey="help.folio" values={{ index: currentIndex + 1, total }} />
       </span>
       <button css={buttonCss} onClick={onNext} disabled={!onNext}>
-        <span css={[slipCss, labelCss, nextLabelCss]}>{t('help.next', 'Next')}</span>
+        <span css={[slipCss, labelCss, nextLabelCss]}>{t('help.next')}</span>
         <span css={sealCss}>
           <FontAwesomeIcon icon={faChevronRight} />
         </span>

@@ -69,43 +69,43 @@ export class DarwinScoring implements ScoringDescription<PlayerColor, SurLesTrac
       case ScoringKey.Discoveries:
         return (
           <Header icon={discovery}>
-            <Trans i18nKey="scoring.discoveries" defaults="Discoveries" />
+            <Trans i18nKey="scoring.discoveries" />
           </Header>
         )
       case ScoringKey.Chart:
         return (
-          <Header icon={chart} times={{ icon: compass, label: <Trans i18nKey="scoring.compasses" defaults="Compasses" /> }}>
-            <Trans i18nKey="scoring.chart" defaults="Chart" />
+          <Header icon={chart} times={{ icon: compass, label: <Trans i18nKey="scoring.compasses" /> }}>
+            <Trans i18nKey="scoring.chart" />
           </Header>
         )
       case ScoringKey.Publications:
         return (
           <Header icon={publication}>
-            <Trans i18nKey="scoring.publications" defaults="Publications" />
+            <Trans i18nKey="scoring.publications" />
           </Header>
         )
       case ScoringKey.Theories:
         return (
           <Header icon={theoryBackImage()} wide>
-            <Trans i18nKey="scoring.theories" defaults="Theories (break a tie)" />
+            <Trans i18nKey="scoring.theories" />
           </Header>
         )
       case ScoringKey.DarwinToken:
         return (
           <Header icon={darwin}>
-            <Trans i18nKey="scoring.darwin" defaults="Darwin token" />
+            <Trans i18nKey="scoring.darwin" />
           </Header>
         )
       case ScoringKey.Classifications:
         return (
           <Header icon={classification}>
-            <Trans i18nKey="scoring.classifications" defaults="Classifications" />
+            <Trans i18nKey="scoring.classifications" />
           </Header>
         )
       case ScoringKey.Total:
         return (
           <Header strong>
-            <Trans i18nKey="scoring.total" defaults="Victory points" />
+            <Trans i18nKey="scoring.total" />
           </Header>
         )
     }

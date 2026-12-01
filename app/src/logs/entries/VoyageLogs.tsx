@@ -17,7 +17,7 @@ export const VoyageLog: FC<MaterialLogProps<MoveItem>> = ({ move, context }) => 
   return (
     <>
       <Ship />
-      <Trans i18nKey="log.voyage" defaults="Voyage: the Beagle sails {spaces, plural, one {# space} other {# spaces}}" values={{ spaces }} />
+      <Trans i18nKey="log.voyage" values={{ spaces }} />
     </>
   )
 }
@@ -26,6 +26,6 @@ export const VoyageLog: FC<MaterialLogProps<MoveItem>> = ({ move, context }) => 
 export const EndOfVoyageLog: FC = () => (
   <>
     <Ship />
-    <Trans i18nKey="log.end" defaults="End of the voyage: the draw pile is empty" />
+    <Trans i18nKey="log.end" />
   </>
 )

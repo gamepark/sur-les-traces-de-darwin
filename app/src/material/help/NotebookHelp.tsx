@@ -19,43 +19,39 @@ export const NotebookHelp: FC<MaterialHelpProps> = ({ item }) => {
   const name = usePlayerName(player)
   return (
     <SpecimenSheet
-      title={player === me ? t('help.notebook.mine', 'Your notebook') : t('help.notebook.other', { defaultValue: 'The notebook of {player}', player: name })}
-      story={t('help.notebook.story', 'Darwin filled notebook after notebook during the voyage: the seeds of On the Origin of Species.')}
+      title={player === me ? t('help.notebook.mine') : t('help.notebook.other', { player: name })}
+      story={t('help.notebook.story')}
     >
-      <SheetSection title={t('help.notebook.grid', 'The animals')}>
+      <SheetSection title={t('help.notebook.grid')}>
         <SheetLine>
           <Trans
             i18nKey="help.notebook.spaces"
-            defaults="16 spaces: one column per <eco>ecosystem</eco>, one row per <cls>class</cls>. A studied animal goes on its space; on an occupied space it covers the animal there."
             components={{ eco: <TopicLink topic={HelpTopic.Ecosystems} />, cls: <TopicLink topic={HelpTopic.AnimalClasses} /> }}
           />
         </SheetLine>
         <SheetLine icon={<SheetIcon src={publication} />}>
           <Trans
             i18nKey="help.notebook.publication"
-            defaults="A full row or column writes a <piece>Publication</piece>, laid on the book at the top left: see the reminder <reminder>Publications</reminder>."
             components={{ piece: <PieceLink type={MaterialType.Publication} id={1} />, reminder: <HelpLink move={reminderHelp(player, NotebookReminder.Publication)} /> }}
           />
         </SheetLine>
       </SheetSection>
-      <SheetSection title={t('help.notebook.sides', 'Along the edges')}>
-        <SheetLine icon={<SheetIcon src={character} round />}>{t('help.notebook.characters', { defaultValue: 'On the left, the characters who inspired you: {max} at most.', max: MAX_CHARACTERS })}</SheetLine>
+      <SheetSection title={t('help.notebook.sides')}>
+        <SheetLine icon={<SheetIcon src={character} round />}>{t('help.notebook.characters', { max: MAX_CHARACTERS })}</SheetLine>
         <SheetLine>
-          <Trans i18nKey="help.notebook.theories" defaults="On the right, your <theory/>: {max} at most." values={{ max: MAX_THEORIES }} components={pieceIcons()} />
+          <Trans i18nKey="help.notebook.theories" values={{ max: MAX_THEORIES }} components={pieceIcons()} />
         </SheetLine>
       </SheetSection>
-      <SheetSection title={t('help.notebook.reminders', 'At the foot of the notebook')}>
+      <SheetSection title={t('help.notebook.reminders')}>
         <SheetLine>
           <Trans
             i18nKey="help.notebook.guides"
-            defaults="Your <guide/>, and the reminder <reminder>Using a Guide</reminder>."
             components={{ ...pieceIcons(), reminder: <HelpLink move={reminderHelp(player, NotebookReminder.Guides)} /> }}
           />
         </SheetLine>
         <SheetLine>
           <Trans
             i18nKey="help.notebook.chart"
-            defaults="Your <compass/>, and the reminder <reminder>Chart</reminder>."
             components={{ ...pieceIcons(), reminder: <HelpLink move={reminderHelp(player, NotebookReminder.Chart)} /> }}
           />
         </SheetLine>

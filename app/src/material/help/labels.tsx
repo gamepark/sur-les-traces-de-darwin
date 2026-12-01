@@ -41,5 +41,5 @@ const theoryTitles: Record<Theory, string> = {
 
 const roman = ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX', 'X', 'XI', 'XII', 'XIII', 'XIV', 'XV', 'XVI']
 
-export const theoryChapter = (t: TFunction, theory: Theory) => t('theory.chapter', { defaultValue: 'Chapter {number}', number: roman[theory - 1] })
+export const theoryChapter = (t: TFunction, theory: Theory) => t('theory.chapter', { number: roman[theory - 1] })
 export const theoryTitle = (t: TFunction, theory: Theory) => t(`theory.${theory}.name`, theoryTitles[theory])

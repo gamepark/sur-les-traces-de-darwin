@@ -23,21 +23,19 @@ export const EnglandPileHelp: FC<LocationHelpProps> = ({ location }) => {
   const cost = correspondenceCost(location.type as LocationType)
   return (
     <SpecimenSheet
-      title={characters ? t('help.pile.characters', 'Characters of England') : t('help.pile.animals', 'Animals of England')}
+      title={characters ? t('help.pile.characters') : t('help.pile.animals')}
       subtitle={t('help.pile.hidden', {
-        defaultValue: '{count, plural, =0 {Nothing left under it.} one {# tile face down under it: no one knows it.} other {# tiles face down under it: no one knows them.}}',
         count: hidden
       })}
     >
       {top && <PieceGallery type={MaterialType.Tile} ids={[top.id as number]} scale={3} zoom={false} />}
-      <SheetSection title={t('help.england.correspondence', 'Send a Correspondence')}>
+      <SheetSection title={t('help.england.correspondence')}>
         <SheetLine>
           {characters ? (
-            <Trans i18nKey="help.correspondence.character" defaults="<b>A Character</b>, on a bottom pile: {cost} <env/>. You gain its bonus at once." values={{ cost }} components={pieceIcons()} />
+            <Trans i18nKey="help.correspondence.character" values={{ cost }} components={pieceIcons()} />
           ) : (
             <Trans
               i18nKey="help.correspondence.animal"
-              defaults="<b>An Animal</b>, on a top pile: {cost} <env/>. It goes on its space of your notebook and you gain its bonus, as when you study it."
               values={{ cost }}
               components={pieceIcons()}
             />

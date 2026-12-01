@@ -20,8 +20,8 @@ type Move = MaterialMove<PlayerColor, MaterialType, LocationType>
 /** The line breaks of a text leave a gap between its sentences; the items of a list ("- ") stay close to what they complete */
 const withSentenceGaps = (t: TFunction) => ((...args: Parameters<TFunction>) => String(t(...args)).replace(/\n(?!- )/g, '<gap/>')) as TFunction
 
-const text = (key: string, defaults: string) => (t: TFunction) => (
-  <Trans i18nKey={`tuto.${key}`} defaults={defaults} components={tutorialIcons} t={withSentenceGaps(t)} />
+const text = (key: string) => (t: TFunction) => (
+  <Trans i18nKey={`tuto.${key}`} components={tutorialIcons} t={withSentenceGaps(t)} />
 )
 
 /**
@@ -194,40 +194,34 @@ export class Tutorial extends MaterialTutorial<PlayerColor, MaterialType, Locati
   }
 
   steps: Step[] = [
-    { popup: { text: text('welcome', 'Welcome to the In the Footsteps of Darwin tutorial!') } },
+    { popup: { text: text('welcome') } },
     {
       popup: {
-        text: text('goal', '1856: Charles Darwin is writing <em>On the Origin of Species</em>. You are a junior naturalist aboard the Beagle, to help him complete his work.\nStudy animals, carry out cartographic surveys, publish your findings and develop Theories: whoever scores the most <strong>Victory Points</strong> <vp/> wins.'),
+        text: text('goal'),
         ...width
       }
     },
     {
       popup: {
-        text: text('journey', 'Here is the <strong>Journey board</strong>: 9 tiles, animals and characters, surrounded by the route of the <strong>Beagle</strong>.'),
+        text: text('journey'),
         ...BESIDE_JOURNEY_BOARD
       },
       focus: (game) => ({ staticItems: this.journeyBoard(), materials: this.onJourneyBoard(game), ...ON_JOURNEY_BOARD })
     },
     {
       popup: {
-        text: text('notebook', 'And here is your <strong>notebook</strong>: 16 spaces, a <strong>column per ecosystem</strong> (America, Africa, Asia, Oceania) and a <strong>row per class</strong> (Birds, Mammals, Reptiles, Arthropods).'),
+        text: text('notebook'),
         ...BESIDE_NOTEBOOK
       },
-      focus: (game) => ({ staticItems: this.notebook(me), materials: this.onMyNotebook(game), ...ON_WHOLE_NOTEBOOK })
-    },
-    {
-      popup: {
-        text: text('start', 'You start with a <guide/> <strong>Guide</strong>, a <theory/> <strong>Theory</strong>, and the <darwin/> <strong>Darwin token</strong>.'),
-        ...BESIDE_NOTEBOOK
-      },
-      focus: (game) => ({
-        materials: [this.material(game, MaterialType.Guide).player(me), this.material(game, MaterialType.Theory).player(me), this.darwin(game).player(me)],
-        ...ON_NOTEBOOK
+      // The 16 spaces the text counts, not the rest of the notebook
+      focus: () => ({
+        locations: [0, 1, 2, 3].flatMap((x) => [0, 1, 2, 3].map((y) => ({ type: LocationType.AnimalSpace, player: me, x, y }))),
+        ...ON_WHOLE_NOTEBOOK
       })
     },
     {
       popup: {
-        text: text('facing', 'On your turn, take <strong>one of the 3 tiles facing the Beagle</strong>, in the column or the row before it.'),
+        text: text('facing'),
         ...BESIDE_JOURNEY
       },
       focus: (game) => ({ materials: [this.tiles(game).location(LocationType.JourneySpace).location((l) => l.x === 1), this.beagle(game)], ...ON_JOURNEY })
@@ -235,35 +229,35 @@ export class Tutorial extends MaterialTutorial<PlayerColor, MaterialType, Locati
 
     // Turn 1: the Koala
     {
-      popup: { text: text('koala', 'Study the <strong>Koala</strong>.'), ...BELOW_STUDY },
+      popup: { text: text('koala'), ...BELOW_STUDY },
       focus: (game) => ({ materials: [this.tiles(game).id(Tile.Koala), this.beagle(game), this.onDestination(game, Tile.Koala)], locations: this.destination(game, Tile.Koala), ...ON_STUDY }),
       move: { filter: this.isTile(Tile.Koala), interrupt: movesBeagle }
     },
     {
       popup: {
-        text: text('koala.placed', 'The Koala goes in your notebook, on the space of its ecosystem (<oceania/> Oceania) and its class (<mammal/> Mammal).\nThe number in the laurel is its <strong>Discovery</strong>: <vp/> 2 points at the end of the game, as long as it is not covered.'),
+        text: text('koala.placed'),
         ...BESIDE_NOTEBOOK_WIDE
       },
       focus: (game) => ({ materials: [this.myTile(game, Tile.Koala)], ...ON_NOTEBOOK })
     },
     {
       popup: {
-        text: text('voyage', 'The Beagle now moves forward following the arrows, as many spaces as the <strong>distance</strong> of the tile taken: 1 for the nearest to it, 2 for the middle one, 3 for the farthest.\nHere, the Beagle moves <strong>1 space</strong> forward.'),
+        text: text('voyage'),
         ...BESIDE_JOURNEY
       },
       focus: (game) => ({ materials: [this.beagle(game)], locations: [this.beagleSpace(2)], ...ON_BEAGLE }),
       move: { interrupt: refills }
     },
     {
-      popup: { text: text('refill', 'A tile from the draw pile then fills the empty space.'), ...BELOW_DECK },
+      popup: { text: text('refill'), ...BELOW_DECK },
       focus: (game) => ({ materials: [this.beagle(game), this.tiles(game).location(LocationType.TileDeck)], locations: [{ type: LocationType.JourneySpace, x: 1, y: 0 }], ...ON_DECK }),
       move: {}
     },
-    { popup: { text: text('opponent', 'Your opponent’s turn to play.') } },
+    { popup: { text: text('opponent') } },
     this.opponentStudies(this.isTile(Tile.BengalTiger)),
     {
       popup: {
-        text: text('tiger', 'The Bengal Tiger bears a <strong>crown</strong>: it is an <strong>emblematic animal</strong>.\nBy studying it, your opponent took the <darwin/> Darwin token from you! Whoever holds it at the end of the game scores <vp/> 2 points.'),
+        text: text('tiger'),
         ...BESIDE_OPPONENT
       },
       focus: (game) => ({ materials: [this.darwin(game), this.tiles(game).player(opponent).id(Tile.BengalTiger)], ...ON_OPPONENT })
@@ -271,13 +265,13 @@ export class Tutorial extends MaterialTutorial<PlayerColor, MaterialType, Locati
 
     // Turn 2: the Lion
     {
-      popup: { text: text('lion', 'Your turn! The Beagle now faces the middle row.\nStudy the <strong>Lion</strong>.'), ...BELOW_STUDY },
+      popup: { text: text('lion'), ...BELOW_STUDY },
       focus: (game) => ({ materials: [this.tiles(game).id(Tile.Lion), this.beagle(game), this.onDestination(game, Tile.Lion)], locations: this.destination(game, Tile.Lion), ...ON_STUDY }),
       move: { filter: this.isTile(Tile.Lion), interrupt: surveys }
     },
     {
       popup: {
-        text: text('survey', 'The Lion makes you carry out a <strong>survey</strong>: you take a <compass/> <strong>Compass</strong>.\nAt the end of the game, each <map/> visible in your notebook scores as many points as you have Compasses: collect both!\n<em>You may have at most 5 <compass/>. The <map/> have no limit.</em>'),
+        text: text('survey'),
         ...BESIDE_SURVEY
       },
       focus: (game) => ({
@@ -290,7 +284,7 @@ export class Tutorial extends MaterialTutorial<PlayerColor, MaterialType, Locati
     },
     {
       popup: {
-        text: text('distance', 'Distance 3: the Beagle moves 3 spaces forward.\nThe farther the tile, the farther the Beagle sails: your choice impacts the options of your opponent.'),
+        text: text('distance'),
         ...BESIDE_JOURNEY
       },
       focus: (game) => ({ materials: [this.beagle(game)], locations: [this.beagleSpace(7)], ...ON_BEAGLE }),
@@ -301,7 +295,7 @@ export class Tutorial extends MaterialTutorial<PlayerColor, MaterialType, Locati
     // Turn 3: the Guide, the Red Kangaroo and a Theory
     {
       popup: {
-        text: text('guide', 'Look at the <strong>Red Kangaroo</strong>, at the bottom right of the board: it does not face the Beagle…\nBut you have a <guide/> <strong>Guide</strong>! At the beginning of your turn, it lets you either:\n- <strong>Sail</strong>: move the Beagle one space forward or back;\n- <strong>Probe</strong>: put the 3 tiles facing the Beagle back under the draw pile and reveal 3 new ones.\n<em>You may use a single Guide per turn.</em>'),
+        text: text('guide'),
         ...BELOW_GUIDE
       },
       focus: (game) => ({
@@ -310,23 +304,23 @@ export class Tutorial extends MaterialTutorial<PlayerColor, MaterialType, Locati
       })
     },
     {
-      popup: { text: text('use-guide', 'Use your <guide/> <strong>Guide</strong>: it goes back to the board.'), ...BELOW_GUIDE },
+      popup: { text: text('use-guide'), ...BELOW_GUIDE },
       focus: (game) => ({ materials: [this.material(game, MaterialType.Guide).player(me)], ...ON_GUIDE }),
       move: { filter: isMoveItemType(MaterialType.Guide) }
     },
     {
-      popup: { text: text('sail', '<strong>Move</strong> the Beagle one space forward.'), ...BESIDE_JOURNEY },
+      popup: { text: text('sail'), ...BESIDE_JOURNEY },
       focus: (game) => ({ materials: [this.beagle(game)], locations: [this.beagleSpace(9)], ...ON_BEAGLE }),
       move: { filter: sailsTo(9) }
     },
     {
-      popup: { text: text('kangaroo', 'Study the <strong>Red Kangaroo</strong>.'), ...BELOW_STUDY },
+      popup: { text: text('kangaroo'), ...BELOW_STUDY },
       focus: (game) => ({ materials: [this.tiles(game).id(Tile.RedKangaroo), this.beagle(game), this.onDestination(game, Tile.RedKangaroo)], locations: this.destination(game, Tile.RedKangaroo), ...ON_STUDY }),
       move: { filter: this.isTile(Tile.RedKangaroo), interrupt: surveys }
     },
     {
       popup: {
-        text: text('kangaroo.bonus', 'The Red Kangaroo is an emblematic animal: you take the <darwin/> Darwin token back. And it gives you a 2nd <compass/> Compass.'),
+        text: text('kangaroo.bonus'),
         ...BESIDE_NOTEBOOK
       },
       focus: (game) => ({ materials: [this.myTile(game, Tile.RedKangaroo), this.darwin(game), this.material(game, MaterialType.Compass).player(me)], ...ON_NOTEBOOK }),
@@ -334,21 +328,21 @@ export class Tutorial extends MaterialTutorial<PlayerColor, MaterialType, Locati
     },
     {
       popup: {
-        text: text('cover', 'It is a Mammal from Oceania, like the Koala: it <strong>covers</strong> it.\nYou lose the <vp/> 2 points of Discovery of the Koala, but covering an animal lets you <strong>develop a Theory</strong>!'),
+        text: text('cover'),
         ...BESIDE_NOTEBOOK
       },
       focus: (game) => ({ materials: [this.myTile(game, Tile.RedKangaroo), this.myTile(game, Tile.Koala)], ...ON_NOTEBOOK })
     },
     {
       popup: {
-        text: text('instinct', 'Each Theory is a chapter of <em>On the Origin of Species</em>, which scores points at the end of the game.\nYour first Theory, <strong>Instinct</strong>, scores <vp/> 1 point for each animal from Oceania <oceania/> studied (the Koala counts, even covered)!'),
+        text: text('instinct'),
         ...BESIDE_NOTEBOOK
       },
       focus: (game) => ({ materials: [this.material(game, MaterialType.Theory).player(me).id(MY_THEORY)], ...ON_NOTEBOOK })
     },
     {
       popup: {
-        text: text('theory', 'You may take one of the <strong>3 Theories on display</strong>, or the one on top of a draw pile, without knowing it.\nTake <strong>Variation under nature</strong>: <vp/> 1 point per Mammal, and you already have 3.'),
+        text: text('theory'),
         ...BESIDE_JOURNEY
       },
       focus: (game) => ({
@@ -368,7 +362,7 @@ export class Tutorial extends MaterialTutorial<PlayerColor, MaterialType, Locati
     // Turn 4: Conrad Martens
     {
       popup: {
-        text: text('conrad', 'Not only animals face the Beagle: here is <strong>Conrad Martens</strong>, the painter of the Beagle.\nInstead of studying an animal, you may <strong>take inspiration from a character</strong>: it goes on the left of your notebook, and gives you its effect.\nYou may take inspiration from <strong>3 characters</strong> at most.\nTake inspiration from Conrad Martens.'),
+        text: text('conrad'),
         ...BELOW_STUDY_WIDE
       },
       focus: (game) => ({ materials: [this.tiles(game).id(Tile.ConradMartens), this.beagle(game), this.onDestination(game, Tile.ConradMartens)], locations: this.destination(game, Tile.ConradMartens), ...ON_STUDY }),
@@ -376,7 +370,7 @@ export class Tutorial extends MaterialTutorial<PlayerColor, MaterialType, Locati
     },
     {
       popup: {
-        text: text('conrad.bonus', 'Conrad Martens hires a new <guide/> Guide, and bears a <strong>Chart</strong> icon <map/>: with your 2 <compass/> Compasses, he already scores you <vp/> 2 points.'),
+        text: text('conrad.bonus'),
         ...BESIDE_NOTEBOOK
       },
       focus: (game) => ({
@@ -386,7 +380,7 @@ export class Tutorial extends MaterialTutorial<PlayerColor, MaterialType, Locati
     },
     {
       popup: {
-        text: text('publication', 'Each time you complete a row or a column of your notebook, you write a <strong>Publication</strong> <pub/>: they score <vp/> 5 points.\n<em>Try to complete the row of the Mammals and the column of Oceania in this game!</em>'),
+        text: text('publication'),
         ...BESIDE_NOTEBOOK
       },
       focus: (game) => ({
@@ -397,10 +391,7 @@ export class Tutorial extends MaterialTutorial<PlayerColor, MaterialType, Locati
     },
     {
       popup: {
-        text: text(
-          'end',
-          'The game ends when the last tile of the draw pile is placed on the board: each naturalist will have played <strong>12 turns</strong>.\nYou then score:\n- the <vp/> <strong>Discoveries</strong> of the visible tiles;\n- the <map/> <chartLink><strong>Chart</strong></chartLink>: your Compasses × the visible Chart icons;\n- your <pub/> <publicationLink><strong>Publications</strong></publicationLink>;\n- your <theory/> <theoryLink><strong>Theories</strong></theoryLink>;\n- 2 points for the <darwin/> <darwinLink><strong>Darwin token</strong></darwinLink>.\nIn case of a tie, the most Theories wins.'
-        ),
+        text: text('end'),
         ...BELOW_BAND
       },
       // My band, with my score
@@ -408,13 +399,13 @@ export class Tutorial extends MaterialTutorial<PlayerColor, MaterialType, Locati
     },
     {
       popup: {
-        text: text('help', 'Did you know? You can <strong>click a tile</strong>, a Theory, a token or the notebook to display its help, and what it scores you right now.'),
+        text: text('help'),
         ...OVER_DESK
       }
     },
     {
       popup: {
-        text: text('free', 'You now know all you need to complete the voyage.\nYour turn to play: the choices are yours for the rest of the game. Bon voyage, naturalist!'),
+        text: text('free'),
         ...OVER_DESK
       },
       move: {}

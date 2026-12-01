@@ -20,7 +20,7 @@ export const CorrespondencesButton: FC = () => {
     <>
       <button type="button" css={buttonCss} onClick={() => setOpen(true)}>
         <img src={envelope} alt="" css={iconCss} />
-        <Trans i18nKey="extension.correspondences.button" defaults="Correspondence expansion" />
+        <Trans i18nKey="extension.correspondences.button" />
       </button>
       <RulesDialog open={open} close={() => setOpen(false)} css={dialogCss}>
         <div css={contentCss}>

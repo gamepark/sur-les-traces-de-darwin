@@ -86,7 +86,7 @@ export const CountResultHeader: FC = () => {
   return (
     <>
       <Global styles={rankingCss(rules, ranked)} />
-      {told ? result : <Trans i18nKey="score.counting" defaults="The voyage is over: counting the points…" />}
+      {told ? result : <Trans i18nKey="score.counting" />}
     </>
   )
 }

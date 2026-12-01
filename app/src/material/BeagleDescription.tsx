@@ -47,7 +47,7 @@ export class BeagleDescription extends TokenDescription {
               move={move}
               x={to.x - from.x}
               y={to.y - from.y}
-              label={forward ? <Trans i18nKey="button.sail-forward" defaults="Forward" /> : <Trans i18nKey="button.sail-back" defaults="Back" />}
+              label={forward ? <Trans i18nKey="button.sail-forward" /> : <Trans i18nKey="button.sail-back" />}
               labelPosition={sailLabelPosition(move.location.x!, to.x - from.x)}
             >
               <img src={guide} css={guideIcon} alt="" />
@@ -55,7 +55,7 @@ export class BeagleDescription extends TokenDescription {
           )
         })}
         {probe && (
-          <SealButton move={probe} x={outside.x * 3.2} y={outside.y * 2.6} labelPosition={outside.x < 0 ? 'left' : 'right'} label={<Trans i18nKey="button.probe" defaults="Probe" />}>
+          <SealButton move={probe} x={outside.x * 3.2} y={outside.y * 2.6} labelPosition={outside.x < 0 ? 'left' : 'right'} label={<Trans i18nKey="button.probe" />}>
             <img src={guide} css={guideIcon} alt="" />
           </SealButton>
         )}

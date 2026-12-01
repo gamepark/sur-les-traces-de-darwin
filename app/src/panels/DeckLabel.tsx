@@ -24,13 +24,13 @@ export const DeckLabel: FC = () => {
   return (
     <TableAnchor position={labelPosition} z={5} css={labelCss}>
       <span>
-        <Trans i18nKey="deck.count" defaults="{n, plural, one {<count/> tile} other {<count/> tiles}}" values={{ n: count }} components={{ count: <RollingNumber value={count} /> }} />
+        <Trans i18nKey="deck.count" values={{ n: count }} components={{ count: <RollingNumber value={count} /> }} />
       </span>
       <span css={turnsCss}>
         {turns === 1 ? (
-          <Trans i18nKey="deck.last-turn" defaults="Last turn" />
+          <Trans i18nKey="deck.last-turn" />
         ) : (
-          <Trans i18nKey="deck.turns" defaults="<count/> turns left" values={{ n: turns }} components={{ count: <span css={turnsNumberCss}>{turns}</span> }} />
+          <Trans i18nKey="deck.turns" values={{ n: turns }} components={{ count: <span css={turnsNumberCss}>{turns}</span> }} />
         )}
       </span>
     </TableAnchor>

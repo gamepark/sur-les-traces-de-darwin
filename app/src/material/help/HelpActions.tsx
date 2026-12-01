@@ -39,7 +39,7 @@ export const TileActions: FC<{ itemIndex?: number; character: boolean; closeDial
   return (
     <div css={rowCss}>
       <Action move={move} onPlay={closeDialog} icon={<FontAwesomeIcon icon={character ? faFeatherPointed : faHand} />}>
-        {character ? t('button.inspire', 'Take inspiration') : t('button.study', 'Study')}
+        {character ? t('button.inspire') : t('button.study')}
       </Action>
     </div>
   )
@@ -55,11 +55,11 @@ export const TheoryActions: FC<{ itemIndex?: number; closeDialog: () => void }> 
       {moves.map((move) =>
         move.location.type === LocationType.TheoryDeck ? (
           <Action key={move.location.id} move={move} onPlay={closeDialog} icon={<FontAwesomeIcon icon={faArrowDown} />}>
-            {move.location.id === TheoryPile.First ? t('button.return-theory.first', 'Under the upper pile') : t('button.return-theory.second', 'Under the lower pile')}
+            {move.location.id === TheoryPile.First ? t('button.return-theory.first') : t('button.return-theory.second')}
           </Action>
         ) : (
           <Action key="take" move={move} onPlay={closeDialog} icon={<FontAwesomeIcon icon={faBookOpen} />}>
-            {t('button.take-theory', 'Take')}
+            {t('button.take-theory')}
           </Action>
         )
       )}
@@ -79,17 +79,17 @@ export const GuideActions: FC<{ itemIndex?: number; closeDialog: () => void }> =
     <div css={rowCss}>
       {discard && (
         <Action move={discard} onPlay={closeDialog} icon={<GuideIcon />}>
-          {t('button.use-guide', 'Use')}
+          {t('button.use-guide')}
         </Action>
       )}
       {sails.map((move) => (
         <Action key={move.location.x} move={move} onPlay={closeDialog} icon={<GuideIcon />}>
-          {move.location.x === (beagle + 1) % BEAGLE_SPACES ? t('button.sail-forward', 'Sail forward') : t('button.sail-back', 'Sail back')}
+          {move.location.x === (beagle + 1) % BEAGLE_SPACES ? t('button.sail-forward') : t('button.sail-back')}
         </Action>
       ))}
       {probe && (
         <Action move={probe} onPlay={closeDialog} icon={<GuideIcon />}>
-          {t('button.probe', 'Probe')}
+          {t('button.probe')}
         </Action>
       )}
     </div>

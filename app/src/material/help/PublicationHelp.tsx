@@ -33,58 +33,54 @@ export const PublicationHelp: FC<MaterialHelpProps> = ({ item }) => {
   const supply = rules.material(MaterialType.Publication).location(LocationType.PublicationSupply).length
   return (
     <SpecimenSheet
-      title={advanced ? t('help.advanced-publication.title', 'Advanced Publication') : t('help.publication.title', 'Publication')}
+      title={advanced ? t('help.advanced-publication.title') : t('help.publication.title')}
       subtitle={
         advanced
-          ? t('help.advanced-publication.vp', { defaultValue: '{vp} VP at the end of the game', vp: advanced.vp })
+          ? t('help.advanced-publication.vp', { vp: advanced.vp })
           : t('help.publication.supply', {
-              defaultValue: '{count, plural, =0 {No Publication left on the board} one {# Publication left on the board} other {# Publications left on the board}}',
               count: supply
             })
       }
       badges={slot !== undefined && (isClass ? <ClassPill animalClass={slot + 1} /> : <EcosystemPill ecosystem={slot - 3} />)}
-      story={t('help.publication.story', 'Your findings, published in the journals of the Royal Society of London.')}
+      story={t('help.publication.story')}
     >
       {owner !== undefined && (
         <SheetSection
-          title={owner === me ? t('help.in-my-notebook', 'In your notebook') : t('help.in-notebook', { defaultValue: 'In the notebook of {player}', player: ownerName })}
+          title={owner === me ? t('help.in-my-notebook') : t('help.in-notebook', { player: ownerName })}
         >
-          <SheetLine>{t('help.advanced-publication.score', { defaultValue: 'Publications: {vp} VP in all.', vp: new ScoreHelper(rules.game, owner).publicationsScore })}</SheetLine>
+          <SheetLine>{t('help.advanced-publication.score', { vp: new ScoreHelper(rules.game, owner).publicationsScore })}</SheetLine>
         </SheetSection>
       )}
-      <SheetSection title={t('help.publication.write', 'Write a Publication')}>
+      <SheetSection title={t('help.publication.write')}>
         {advanced ? (
           <SheetLine>
             {slot === undefined ? (
               <Trans
                 i18nKey="help.advanced-publication.first"
-                defaults="Be the first to cover all 4 spaces of a class or an ecosystem in your notebook: take its Advanced Publication instead of a <pub/>."
                 components={pieceIcons()}
               />
             ) : isClass ? (
               <Trans
                 i18nKey="help.advanced-publication.class"
-                defaults="Be the first to cover all 4 spaces <line/> of your notebook: take this Advanced Publication instead of a <pub/>."
                 components={{ ...pieceIcons(), line: <ClassPill animalClass={slot + 1} inline /> }}
               />
             ) : (
               <Trans
                 i18nKey="help.advanced-publication.ecosystem"
-                defaults="Be the first to cover all 4 spaces <line/> of your notebook: take this Advanced Publication instead of a <pub/>."
                 components={{ ...pieceIcons(), line: <EcosystemPill ecosystem={slot - 3} inline /> }}
               />
             )}
           </SheetLine>
         ) : (
-          <PublicationRule now={notebook && owner === undefined && t('help.publication.count', { defaultValue: 'You wrote {count}.', count: notebook.publications.length })} />
+          <PublicationRule now={notebook && owner === undefined && t('help.publication.count', { count: notebook.publications.length })} />
         )}
       </SheetSection>
       {advanced && advanced.bonuses.length > 0 && (
-        <SheetSection title={t('help.advanced-publication.bonus', 'When you take it')}>
+        <SheetSection title={t('help.advanced-publication.bonus')}>
           <BonusLines bonuses={advanced.bonuses} />
         </SheetSection>
       )}
-      <SheetSection title={t('help.at-the-end', 'At the end of the game')}>
+      <SheetSection title={t('help.at-the-end')}>
         <PublicationScoreRule />
       </SheetSection>
     </SpecimenSheet>

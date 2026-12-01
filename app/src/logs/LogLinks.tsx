@@ -2,13 +2,12 @@ import { css } from '@emotion/react'
 import { PlayMoveButton, usePlayerName } from '@gamepark/react-game'
 import { MaterialType } from '@gamepark/sur-les-traces-de-darwin/material/MaterialType'
 import { Theory } from '@gamepark/sur-les-traces-de-darwin/material/Theory'
-import { isCharacter, Tile } from '@gamepark/sur-les-traces-de-darwin/material/Tile'
+import { Tile } from '@gamepark/sur-les-traces-de-darwin/material/Tile'
 import { PlayerColor } from '@gamepark/sur-les-traces-de-darwin/PlayerColor'
 import { MaterialMoveBuilder } from '@gamepark/rules-api'
 import { FC, ReactNode } from 'react'
 import { useTranslation } from 'react-i18next'
 import { theoryChapter } from '../material/help/labels'
-import { animalFacts, characterFacts } from '../material/help/tileFacts'
 import { leather } from '../panels/leather'
 import { wax } from '../theme/logbook'
 import displayMaterialHelp = MaterialMoveBuilder.displayMaterialHelp
@@ -28,10 +27,9 @@ export const HelpLink: FC<{ type: MaterialType; id?: number; children?: ReactNod
 
 export const TileLink: FC<{ tile: Tile }> = ({ tile }) => {
   const { t } = useTranslation()
-  const name = isCharacter(tile) ? characterFacts[tile]?.name : animalFacts[tile]?.name
   return (
     <HelpLink type={MaterialType.Tile} id={tile}>
-      {t(`tile.${tile}.name`, name ?? '')}
+      {t(`tile.${tile}.name`)}
     </HelpLink>
   )
 }

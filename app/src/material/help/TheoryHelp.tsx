@@ -16,8 +16,6 @@ import { TileIconLink } from './TileIconLink'
 import { theoryChapter, theoryTitle } from './labels'
 import { SheetIcon, SheetLine, SheetSection, SpecimenSheet } from './SpecimenSheet'
 
-const quarterNames = ['top left', 'top right', 'bottom left', 'bottom right']
-
 /** What a Theory counts at the end of the game, in words */
 const theoryRule = (t: TFunction, theory: Theory) => {
   const { vp, scoring, animalClass, ecosystem, quarter } = TheoryDescriptions[theory]
@@ -26,7 +24,6 @@ const theoryRule = (t: TFunction, theory: Theory) => {
       return (
         <Trans
           i18nKey="help.theory.class"
-          defaults="{vp} VP per animal <cls/> you studied, covered ones included."
           values={{ vp }}
           components={{ cls: <ClassPill animalClass={animalClass!} inline /> }}
         />
@@ -35,24 +32,22 @@ const theoryRule = (t: TFunction, theory: Theory) => {
       return (
         <Trans
           i18nKey="help.theory.ecosystem"
-          defaults="{vp} VP per animal <eco/> you studied, covered ones included."
           values={{ vp }}
           components={{ eco: <EcosystemPill ecosystem={ecosystem!} inline /> }}
         />
       )
     case TheoryScoring.Quarter:
       return t(`help.theory.quarter.${quarter}`, {
-        defaultValue: `{vp} VP per animal you studied in the ${quarterNames[quarter! - 1]} quarter of your notebook, covered ones included.`,
         vp
       })
     case TheoryScoring.Theory:
-      return <Trans i18nKey="help.theory.theories" defaults="{vp} VP per <theory/> you developed, this one included." values={{ vp }} components={pieceIcons()} />
+      return <Trans i18nKey="help.theory.theories" values={{ vp }} components={pieceIcons()} />
     case TheoryScoring.GuideIcon:
-      return <Trans i18nKey="help.theory.guides" defaults="{vp} VP per <icon/> visible on your tiles (not per Guide token)." values={{ vp }} components={{ icon: <TileIconLink icon="guide" /> }} />
+      return <Trans i18nKey="help.theory.guides" values={{ vp }} components={{ icon: <TileIconLink icon="guide" /> }} />
     case TheoryScoring.Publication:
-      return <Trans i18nKey="help.theory.publications" defaults="{vp} VP per <pub/> you wrote." values={{ vp }} components={pieceIcons()} />
+      return <Trans i18nKey="help.theory.publications" values={{ vp }} components={pieceIcons()} />
     case TheoryScoring.Emblematic:
-      return <Trans i18nKey="help.theory.emblematic" defaults="{vp} VP per visible emblematic animal (<icon/>)." values={{ vp }} components={{ icon: <TileIconLink icon="crown" /> }} />
+      return <Trans i18nKey="help.theory.emblematic" values={{ vp }} components={{ icon: <TileIconLink icon="crown" /> }} />
   }
 }
 
@@ -68,12 +63,12 @@ export const TheoryHelp: FC<MaterialHelpProps> = ({ item, itemIndex, closeDialog
     const count = rules.material(MaterialType.Theory).location((l) => l.type === LocationType.TheoryDeck && l.id === pile).length
     return (
       <SpecimenSheet
-        title={t('help.theory-deck', 'The Theory draw pile')}
-        subtitle={t('help.theory-deck.count', { defaultValue: '{count, plural, =0 {No Theory left} one {# Theory left} other {# Theories left}}', count })}
+        title={t('help.theory-deck')}
+        subtitle={t('help.theory-deck.count', { count })}
         actions={<TheoryActions itemIndex={itemIndex} closeDialog={closeDialog} />}
       >
-        <SheetSection title={t('help.theory-deck.when', 'When you develop a Theory')}>
-          <SheetLine icon={<SheetIcon src={theoryBackImage()} />}>{t('help.theory-deck.take', 'You may take the Theory on top of this pile, without knowing it, rather than one on display.')}</SheetLine>
+        <SheetSection title={t('help.theory-deck.when')}>
+          <SheetLine icon={<SheetIcon src={theoryBackImage()} />}>{t('help.theory-deck.take')}</SheetLine>
         </SheetSection>
       </SpecimenSheet>
     )
@@ -84,32 +79,31 @@ export const TheoryHelp: FC<MaterialHelpProps> = ({ item, itemIndex, closeDialog
   return (
     <SpecimenSheet
       title={theoryTitle(t, theory)}
-      subtitle={`${t('help.theory.kind', 'Theory')} · ${theoryChapter(t, theory)} · ${t('help.theory.copies', { defaultValue: '{count, plural, one {single copy} other {# copies}}', count: copies })}`}
-      story={t('help.theory.story', 'Each Theory is a chapter of On the Origin of Species, which Darwin published in 1859.')}
+      subtitle={`${t('help.theory.kind')} · ${theoryChapter(t, theory)} · ${t('help.theory.copies', { count: copies })}`}
+      story={t('help.theory.story')}
       actions={<TheoryActions itemIndex={itemIndex} closeDialog={closeDialog} />}
     >
-      <SheetSection title={t('help.at-the-end', 'At the end of the game')}>
+      <SheetSection title={t('help.at-the-end')}>
         <SheetLine
           icon={<SheetIcon src={theoryBackImage()} />}
           now={
             value !== undefined &&
             (owner === undefined || owner === me
-              ? t('help.theory.now', { defaultValue: 'Now: {vp} VP for you.', vp: value })
-              : t('help.theory.now.other', { defaultValue: 'Now: {vp} VP for {player}.', vp: value, player: ownerName }))
+              ? t('help.theory.now', { vp: value })
+              : t('help.theory.now.other', { vp: value, player: ownerName }))
           }
         >
           {theoryRule(t, theory)}
         </SheetLine>
       </SheetSection>
-      <SheetSection title={t('help.theory.how', 'How to develop it')}>
+      <SheetSection title={t('help.theory.how')}>
         <SheetLine>
           <Trans
             i18nKey="help.theory.develop"
-            defaults="Study an animal on a space of your notebook that already holds one: you take a Theory, on display or from the top of a draw pile. <darwin>Charles Darwin</darwin> gives one too."
             components={{ darwin: pieceIcons().charles }}
           />
         </SheetLine>
-        <SheetLine>{t('help.theory.max', 'You may own both copies of a Theory, but no more than 6 Theories: with a 7th, return one under a draw pile.')}</SheetLine>
+        <SheetLine>{t('help.theory.max')}</SheetLine>
       </SheetSection>
     </SpecimenSheet>
   )

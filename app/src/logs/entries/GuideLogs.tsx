@@ -30,9 +30,9 @@ export const SailLog: FC<MaterialLogProps<MoveItem>> = ({ move, context }) => {
       <GuideThumb game={context.game} />
       <span>
         {move.location.x === (from + 1) % BEAGLE_SPACES ? (
-          <Trans i18nKey="log.sail.forward" defaults="<b>Guide</b>: sails the <beagle>Beagle</beagle> one space forward" components={{ b: <b />, beagle: <BeagleLink /> }} />
+          <Trans i18nKey="log.sail.forward" components={{ b: <b />, beagle: <BeagleLink /> }} />
         ) : (
-          <Trans i18nKey="log.sail.back" defaults="<b>Guide</b>: sails the <beagle>Beagle</beagle> one space back" components={{ b: <b />, beagle: <BeagleLink /> }} />
+          <Trans i18nKey="log.sail.back" components={{ b: <b />, beagle: <BeagleLink /> }} />
         )}
       </span>
     </>
@@ -44,7 +44,7 @@ export const ProbeLog: FC<MaterialLogProps> = ({ context }) => (
   <>
     <GuideThumb game={context.game} />
     <span>
-      <Trans i18nKey="log.probe" defaults="<b>Guide</b>: probes, 3 new tiles face the <beagle>Beagle</beagle>" components={{ b: <b />, beagle: <BeagleLink /> }} />
+      <Trans i18nKey="log.probe" components={{ b: <b />, beagle: <BeagleLink /> }} />
     </span>
   </>
 )

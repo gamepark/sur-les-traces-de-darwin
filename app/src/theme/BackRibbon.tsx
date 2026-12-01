@@ -11,7 +11,7 @@ import { useTranslation } from 'react-i18next'
 export const BackRibbon: FC<{ onClick: () => void }> = ({ onClick }) => {
   const { t } = useTranslation()
   return (
-    <button css={ribbonCss} onClick={onClick} aria-label={t('help.back', 'Back')}>
+    <button css={ribbonCss} onClick={onClick} aria-label={t('help.back')}>
       <FontAwesomeIcon icon={faArrowLeft} />
     </button>
   )

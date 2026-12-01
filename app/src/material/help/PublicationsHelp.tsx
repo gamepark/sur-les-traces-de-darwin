@@ -30,25 +30,22 @@ export const PublicationsHelp: FC<LocationHelpProps> = ({ location }) => {
   const vp = new ScoreHelper(rules.game, player).publicationsScore
   return (
     <SpecimenSheet
-      title={t('help.publications.title', 'Publications')}
+      title={t('help.publications.title')}
     >
-      <SheetSection title={t('help.publications.written', 'Written')}>
+      <SheetSection title={t('help.publications.written')}>
         <SheetLine>
           {player === me
             ? t('help.publications.mine', {
-                defaultValue: '{count, plural, one {You wrote # Publication: it scores {vp} VP at the end of the game.} other {You wrote # Publications: they score {vp} VP at the end of the game.}}',
                 count,
                 vp
               })
             : t('help.publications.theirs', {
-                defaultValue:
-                  '{count, plural, one {{player} wrote # Publication: it scores {vp} VP at the end of the game.} other {{player} wrote # Publications: they score {vp} VP at the end of the game.}}',
                 count,
                 vp,
                 player: name
               })}
         </SheetLine>
-        <SheetLine>{t('help.publications.click', 'Click a book to see its help.')}</SheetLine>
+        <SheetLine>{t('help.publications.click')}</SheetLine>
       </SheetSection>
       <PieceGallery type={MaterialType.Publication} ids={books} scale={2.2} gap={0.4} zoom={false} />
     </SpecimenSheet>
