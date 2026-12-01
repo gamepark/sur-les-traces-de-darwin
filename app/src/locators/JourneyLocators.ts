@@ -1,10 +1,10 @@
-import { DragOnlyDropArea, tintedDragOnlyDropArea, tintedShineCss } from './dropArea'
-import { TheoryPileSeal } from '../material/TheoryPileSeal'
 import { DeckLocator, ItemContext, Locator, MaterialContext, PileLocator } from '@gamepark/react-game'
 import { isMoveItemType, Location, MaterialItem, MaterialMove } from '@gamepark/rules-api'
 import { LocationType } from '@gamepark/sur-les-traces-de-darwin/material/LocationType'
 import { MaterialType } from '@gamepark/sur-les-traces-de-darwin/material/MaterialType'
 import { TheoryPile, theoryPiles } from '@gamepark/sur-les-traces-de-darwin/rules/DevelopTheoryRule'
+import { TheoryPileSeal } from '../material/TheoryPileSeal'
+import { DragOnlyDropArea, tintedDragOnlyDropArea, tintedShineCss } from './dropArea'
 import {
   compassSupplyOnBoard,
   getBeagleSpaceCoordinates,
@@ -135,11 +135,12 @@ export class GuideSupplyLocator extends PileLocator {
   }
 }
 
-export class PublicationSupplyLocator extends DeckLocator {
+/** A heap of Publications, like the Guides: no counter, its help tells how many are left */
+export class PublicationSupplyLocator extends PileLocator {
   /** The help of a draw pile or of a supply of identical pieces is not browsed from piece to piece */
   navigationSorts = []
 
-  rotateZ = JOURNEY_ROTATION
+  radius = { x: 2, y: 1 }
 
   getCoordinates(_location: Location, context: MaterialContext) {
     return onJourneyBoard(publicationSupplyOnBoard, context)
