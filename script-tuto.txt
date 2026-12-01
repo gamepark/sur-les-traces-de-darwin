@@ -42,7 +42,7 @@ Une tuile de la pioche remplit ensuite la case vide.
 (voyage automatique, la tuile Conrad Martens arrive en (1,0))
 
 À votre adversaire de jouer.
-(l'adversaire étudie le Tigre du Bengale, distance 2 : le Beagle avance de 2 cases, case 4, à droite de la ligne du milieu)
+(vue d'ensemble de la table : l'adversaire étudie le Tigre du Bengale, distance 2 : le Beagle avance de 2 cases, case 4, à droite de la ligne du milieu)
 
 Le Tigre du Bengale porte une **couronne** : c'est un **animal emblématique**.
 En l'étudiant, votre adversaire vous a pris le <darwin/> **jeton Darwin** ! Celui qui le détient en fin de partie marque <vp/> 2 points.
@@ -61,7 +61,7 @@ Distance 3 : le Beagle avance de 3 cases.
 Plus la tuile est loin, plus le Beagle avance : votre choix impacte les options de votre adversaire.
 (voyage automatique : case 7, sous la colonne du milieu)
 
-(l'adversaire prend la tuile la plus proche, en (1,2), distance 1 : le Beagle va en case 8, sous la colonne de gauche)
+(vue d'ensemble de la table : l'adversaire prend la tuile la plus proche, en (1,2), distance 1 : le Beagle va en case 8, sous la colonne de gauche)
 
 Regardez le **Kangourou roux**, en bas à droite du plateau : il n'est pas face au Beagle…
 Mais vous avez un <guide/> **guide** ! Au début de votre tour, il vous permet, au choix :
@@ -87,14 +87,14 @@ Vous perdez les <vp/> 2 points de Découverte du Koala, mais recouvrir un anim
 (focus sur la pile Kangourou roux / Koala)
 
 Chaque Théorie est un chapitre de *L'Origine des espèces*, qui rapporte des points en fin de partie.
-Votre première Théorie, **Instinct**, rapporte <vp/> 1 point pour chaque animal d'Océanie <oceania/> étudié (le Koala compte, même recouvert) !
+Les joueurs commencent avec une Théorie. Votre Théorie de départ, **Instinct**, rapporte <vp/> 1 point pour chaque animal d'Océanie <oceania/> étudié (le Koala compte, même recouvert) !
 (focus sur la Théorie Instinct du joueur)
 
 Vous pouvez prendre l'une des **3 Théories exposées**, ou celle du dessus d'une pioche, sans la connaître.
 Prenez **De la variation des espèces à l'état de nature** : <vp/> 1 point par Mammifère, et vous en avez déjà 3.
 (la Théorie Mammifères exposée ; la rangée est complétée)
 (voyage automatique : distance 3, le Beagle va en case 0, au-dessus de la colonne de gauche)
-(l'adversaire prend la tuile en (0,0), distance 1 : le Beagle va en case 1, au-dessus de la colonne du milieu)
+(vue d'ensemble de la table : l'adversaire prend la tuile en (0,0), distance 1 : le Beagle va en case 1, au-dessus de la colonne du milieu)
 
 Face au Beagle, il n'y a pas que des animaux : voici **Conrad Martens**, le peintre du Beagle.
 Au lieu d'étudier un animal, vous pouvez vous **inspirer d'un personnage** : il va à gauche de votre carnet, et vous donne son effet.

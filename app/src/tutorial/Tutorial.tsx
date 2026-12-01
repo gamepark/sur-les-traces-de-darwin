@@ -34,8 +34,6 @@ const text = (key: string) => (t: TFunction) => (
  * half its width is 80 em. A popup 70 em wide at 42 em from the centre stays 3 em from its edge (12 em on 16:9).
  */
 const width = { size: { width: 70 } }
-/** Between two popups, for the moves of the opponent: the table stays as it is, nothing is darkened */
-const keepView = () => ({ highlight: undefined })
 
 const ON_JOURNEY = { margin: { top: 3, bottom: 3, left: 3, right: 26 } }
 /** Beside a tile or the Beagle on the Journey board: the popup close to them, room on the right of the screen */
@@ -182,9 +180,12 @@ export class Tutorial extends MaterialTutorial<PlayerColor, MaterialType, Locati
   }
 
 
-  /** The tile the opponent takes, among the tiles of their turn: the one of the scenario */
+  /**
+   * The tile the opponent takes, among the tiles of their turn: the one of the scenario. No focus: the view zooms out
+   * of what my last popup showed, for the whole table to be seen while they play.
+   */
   private opponentStudies(isScenarioTile: (move: Move, game: Game) => boolean): Step {
-    return { focus: keepView, move: { player: opponent, filter: isScenarioTile } }
+    return { move: { player: opponent, filter: isScenarioTile } }
   }
 
   private takesFrom = ({ x, y }: { x: number; y: number }) => (move: Move, game: Game) => {
