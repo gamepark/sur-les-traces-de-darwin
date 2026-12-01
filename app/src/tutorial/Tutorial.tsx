@@ -1,3 +1,6 @@
+import { ClotheType, EyebrowType, EyeType, FacialHairType, MouthType, TopType } from '@gamepark/avataaars'
+import ClotheColorName from '@gamepark/avataaars/dist/avatar/clothes/ClotheColorName'
+import SkinColor from '@gamepark/avataaars/dist/avatar/SkinColor'
 import { MaterialTutorial, TutorialStep } from '@gamepark/react-game'
 import { isCreateItemType, isMoveItemType, Location, MaterialGame, MaterialMove, MaterialRules } from '@gamepark/rules-api'
 import { LocationType } from '@gamepark/sur-les-traces-de-darwin/material/LocationType'
@@ -92,7 +95,26 @@ export class Tutorial extends MaterialTutorial<PlayerColor, MaterialType, Locati
   version = 1
   options = { players: [{ id: me }, { id: opponent }] }
   setup = new TutorialSetup()
-  players = [{ id: me }, { id: opponent, name: 'Louison' }]
+  players = [
+    { id: me },
+    {
+      id: opponent,
+      name: 'Charles',
+      // Darwin as he was when he wrote On the Origin of Species: bald, with a grey beard
+      avatar: {
+        topType: TopType.NoHair,
+        facialHairType: FacialHairType.BeardMajestic,
+        // The silver grey of the hair: facial hair has no such colour name, only a hex code gives it
+        facialHairColor: '#E8E1E1',
+        clotheType: ClotheType.BlazerSweater,
+        clotheColor: ClotheColorName.Black,
+        eyeType: EyeType.Default,
+        eyebrowType: EyebrowType.DefaultNatural,
+        mouthType: MouthType.Serious,
+        skinColor: SkinColor.Light
+      }
+    }
+  ]
 
   /** My opponent plays what their bot would play, among the moves their step allows */
   getNextMove(rules: MaterialRules<PlayerColor, MaterialType, LocationType>) {
@@ -131,22 +153,6 @@ export class Tutorial extends MaterialTutorial<PlayerColor, MaterialType, Locati
 
   private darwin(game: Game) {
     return this.material(game, MaterialType.DarwinToken)
-  }
-
-  private notebook(player: PlayerColor) {
-    return { [MaterialType.Notebook]: [{ id: player, location: { type: LocationType.Notebook, player, y: 0 } }] }
-  }
-
-  /** Everything laid on my notebook, and the Darwin token on its band when I have it */
-  private onMyNotebook(game: Game) {
-    return [
-      this.tiles(game).player(me),
-      this.material(game, MaterialType.Theory).player(me),
-      this.material(game, MaterialType.Guide).player(me),
-      this.material(game, MaterialType.Compass).player(me),
-      this.material(game, MaterialType.Publication).player(me),
-      this.darwin(game).player(me)
-    ]
   }
 
   /**

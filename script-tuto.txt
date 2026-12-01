@@ -1,5 +1,5 @@
 Code le tutoriel de Sur les traces de Darwin.
-Partie à 2 joueurs : le joueur (premier joueur, il détient le jeton Darwin) contre un adversaire joué par le bot. Sans l'extension Correspondances.
+Partie à 2 joueurs : le joueur (premier joueur, il détient le jeton Darwin) contre un adversaire joué par le bot, « Charles » (avatar chauve à barbe grise). Sans l'extension Correspondances.
 Fais une distribution aléatoire, sauf pour les tuiles et les Théories nécessaires au scénario des 4 premiers tours du joueur.
 Les coups de l'adversaire sont imposés pendant le scénario : le Beagle doit se trouver à l'endroit prévu à chaque tour du joueur.
 Améliore les textes ci-dessous à partir des règles, et ajoute du gras et des icones.

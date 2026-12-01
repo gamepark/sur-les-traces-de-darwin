@@ -488,6 +488,7 @@ __metadata:
     "@fortawesome/free-regular-svg-icons": "npm:^7.3.1"
     "@fortawesome/free-solid-svg-icons": "npm:^7.3.1"
     "@fortawesome/react-fontawesome": "npm:^3.5.0"
+    "@gamepark/avataaars": "npm:^3.0.0"
     "@gamepark/react-game": "npm:~7.10.4"
     "@gamepark/rules-api": "npm:~7.10.0"
     "@types/node": "npm:^26.6.5"
