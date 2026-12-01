@@ -1,14 +1,20 @@
 import { css } from '@emotion/react'
-import { DeckLocator, ItemContext, ListLocator, LocationDescription, Locator, MaterialContext, PileLocator } from '@gamepark/react-game'
+import { DeckLocator, ItemContext, ListLocator, LocationContext, LocationDescription, Locator, MaterialContext, PileLocator } from '@gamepark/react-game'
 import { Location, MaterialItem } from '@gamepark/rules-api'
 import { LocationType } from '@gamepark/sur-les-traces-de-darwin/material/LocationType'
 import { MaterialType } from '@gamepark/sur-les-traces-de-darwin/material/MaterialType'
+import { PlayerColor } from '@gamepark/sur-les-traces-de-darwin/PlayerColor'
+import { EnglandHelper } from '@gamepark/sur-les-traces-de-darwin/rules/helpers/EnglandHelper'
 import { isCorrespondences } from '../expansion'
 import bag from '../images/tokens/bag.webp'
 import { BagHelp } from '../material/help/ExpansionHelps'
 import { EnglandPileHelp } from '../material/help/EnglandPileHelp'
+import { countShadowCss } from '../material/countStyles'
+import { EnvelopeCount } from '../material/EnvelopeCount'
 import {
   advancedPublicationSlots,
+  BOARD_HEIGHT,
+  BOARD_WIDTH,
   classificationBagCoordinates,
   darwinSpaces,
   ENGLAND_ROTATION,
@@ -16,8 +22,10 @@ import {
   englandBoardCenter,
   englandCharacterPiles,
   envelopeSupplyCoordinates,
+  getNotebookPlacement,
   onBoards,
   onEnglandBoard,
+  rotateAround,
   zoomOnHover
 } from './TableLayout'
 
@@ -128,14 +136,63 @@ export class ClassificationBagLocator extends PileLocator {
   }
 }
 
-/** The Envelopes of a naturalist, a little fanned at the foot of the spine of the notebook */
+/** The Envelopes of a naturalist, piled at the foot of the spine of the notebook, each a little shifted; their count on a slip (EnvelopeCountLocator) */
 export class EnvelopeSpaceLocator extends ListLocator {
   parentItemType = MaterialType.Notebook
-  positionOnParent = { x: 46.5, y: 95 }
-  gap = { x: 0.3, y: -0.05 }
-  maxCount = 12
+  positionOnParent = ENVELOPE_SPACE
+  gap = ENVELOPE_GAP
+  maxCount = ENVELOPE_MAX_SHIFTS
 
   getParentItem(location: Location, context: MaterialContext) {
     return context.material[MaterialType.Notebook]?.getStaticItems(context).find((item) => item.location.player === location.player)
+  }
+}
+
+const ENVELOPE_SPACE = { x: 46.5, y: 95 }
+const ENVELOPE_GAP = { x: 0.08, y: -0.08 }
+const ENVELOPE_MAX_SHIFTS = 12
+/** The slip across the top right corner of the top Envelope (2.59 × 1.49 em), from its centre */
+const ON_ENVELOPE_CORNER = { x: 1.2, y: -0.7 }
+
+class EnvelopeCountDescription extends LocationDescription {
+  extraCss = countShadowCss
+  width = 1.6
+  height = 1.05
+  content = EnvelopeCount
+}
+
+/** How many Envelopes a naturalist has, from 2 on, on the slip of the piles of animals: the pile alone does not tell */
+export class EnvelopeCountLocator extends Locator {
+  locationDescription = new EnvelopeCountDescription()
+
+  getLocations(context: MaterialContext) {
+    if (!isCorrespondences(context.rules)) return []
+    const england = new EnglandHelper(context.rules.game)
+    return context.rules.players
+      .filter((player) => england.envelopeCount(player as PlayerColor) > 1)
+      .map((player) => ({ type: LocationType.EnvelopeCount, player }))
+  }
+
+  /** Placed from the notebook like the slips of the piles of animals (StackCountLocator), above the Envelopes */
+  getCoordinates(location: Location, context: MaterialContext) {
+    const { x, y, scale, rotation } = getNotebookPlacement(location.player as PlayerColor, context)
+    const count = new EnglandHelper(context.rules.game).envelopeCount(location.player as PlayerColor)
+    const shifts = Math.min(count, ENVELOPE_MAX_SHIFTS) - 1
+    const offset = {
+      x: ((ENVELOPE_SPACE.x / 100) * BOARD_WIDTH - BOARD_WIDTH / 2 + shifts * ENVELOPE_GAP.x + ON_ENVELOPE_CORNER.x) * scale,
+      y: ((ENVELOPE_SPACE.y / 100) * BOARD_HEIGHT - BOARD_HEIGHT / 2 + shifts * ENVELOPE_GAP.y + ON_ENVELOPE_CORNER.y) * scale
+    }
+    return { ...rotateAround({ x, y }, offset, rotation), z: ENVELOPE_MAX_SHIFTS * 0.1 + 1 }
+  }
+
+  getRotateZ(location: Location, context: MaterialContext) {
+    return getNotebookPlacement(location.player as PlayerColor, context).rotation + 5
+  }
+
+  placeLocation(location: Location, context: LocationContext) {
+    const transform = super.placeLocation(location, context)
+    const { scale } = getNotebookPlacement(location.player as PlayerColor, context)
+    if (scale !== 1) transform.push(`scale(${scale})`)
+    return transform
   }
 }

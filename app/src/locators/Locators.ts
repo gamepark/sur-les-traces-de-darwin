@@ -20,6 +20,7 @@ import {
   EnglandAnimalPileLocator,
   EnglandBoardLocator,
   EnglandCharacterPileLocator,
+  EnvelopeCountLocator,
   EnvelopeSpaceLocator,
   EnvelopeSupplyLocator
 } from './EnglandLocators'
@@ -72,6 +73,7 @@ export const Locators: Partial<Record<LocationType, Locator<PlayerColor, Materia
   [LocationType.EnvelopeSupply]: new EnvelopeSupplyLocator(),
   [LocationType.ClassificationBag]: new ClassificationBagLocator(),
   [LocationType.EnvelopeSpace]: new EnvelopeSpaceLocator(),
+  [LocationType.EnvelopeCount]: new EnvelopeCountLocator(),
   [LocationType.ClassificationSpace]: new ClassificationSpaceLocator(),
   [LocationType.ClassificationDraw]: new ClassificationDrawLocator()
 }

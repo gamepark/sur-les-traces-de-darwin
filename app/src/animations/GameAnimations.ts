@@ -1,5 +1,5 @@
 import { MaterialGameAnimations } from '@gamepark/react-game'
-import { isMoveItem, isMoveItemsAtOnce, isMoveItemType, MaterialMove } from '@gamepark/rules-api'
+import { isMoveItem, isMoveItemsAtOnce, isMoveItemType, isShuffleItemType, MaterialMove } from '@gamepark/rules-api'
 import { LocationType } from '@gamepark/sur-les-traces-de-darwin/material/LocationType'
 import { MaterialType } from '@gamepark/sur-les-traces-de-darwin/material/MaterialType'
 import { beagleVoyage, getBeagleSail, SAIL_CORNER_DURATION, SAIL_SPACE_DURATION } from './beagleVoyage'
@@ -8,6 +8,8 @@ export const gameAnimations = new MaterialGameAnimations()
 
 /** Probe (rulebook p. 9): the 3 tiles go under the draw pile; their arc lands before the pile and they slide flat beneath it */
 gameAnimations.configure((move: MaterialMove) => isMoveItemsAtOnce(move) && move.location.type === LocationType.TileDeck).arc({ height: 15, landAt: 0.7 })
+/** Then they are shuffled where they lie, face down under the pile, so that no one follows them: nothing to watch */
+gameAnimations.configure((move: MaterialMove) => isShuffleItemType(MaterialType.Tile)(move)).skip()
 
 /**
  * The Beagle sails round the board, never across it, for as long as its way: a duration is set per builder, so there

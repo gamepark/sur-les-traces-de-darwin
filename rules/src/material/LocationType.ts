@@ -39,6 +39,8 @@ export enum LocationType {
   ClassificationBag,
   // Correspondances expansion: naturalist's notebook
   EnvelopeSpace,
+  /** How many Envelopes a naturalist has (player), from 2 on, on the pile of their notebook: a counter, nothing lies there */
+  EnvelopeCount,
   /** On a space of the notebook (x, y), or on the characters for the Character token (no x) */
   ClassificationSpace,
   /** A Classification just drawn, shown before it goes to its space (its identity is revealed by this move) */
