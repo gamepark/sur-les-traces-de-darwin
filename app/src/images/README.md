@@ -58,3 +58,9 @@ Tiles, Classifications and the Envelope are cut 2 px inside their fully opaque p
   half the width of its stroke (printed inside the piece), then reduced with the colour premultiplied by the alpha, so
   that the edge is exact and takes no magenta; cardboard shadow.
 - `tokens/bag.webp`: the cloth bag, taken from the picture of the rules p. 4, its arrow and token removed.
+
+## Icons
+
+- `icons/vp-laurel-red.webp`: the laurel of the victory points of the rulebook (`RULES_EN.pdf` p. 11, image xref 766 and
+  its soft mask 768), its paper edge removed (only the red leaves are kept, the pixels between faded by their redness),
+  103 × 91 px. The score of the notebook bands.

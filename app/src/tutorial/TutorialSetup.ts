@@ -52,8 +52,8 @@ const isQuietFor = (tile: Tile, other?: Tile) => {
 }
 
 /**
- * Everything is random but what the scenario needs: the 4 animals and the 2 tiles of the opponent on the Journey board,
- * Conrad Martens on top of the draw pile, my Theory and one on display. 2 naturalists, without the Correspondances.
+ * Everything is random but what the scenario needs: the 4 animals, the 2 tiles of the opponent and a character (not
+ * Conrad Martens) in the middle of the Journey board, Conrad Martens on top of the draw pile, my Theory and one on display. 2 naturalists, without the Correspondances.
  */
 export class TutorialSetup extends SurLesTracesDeDarwinSetup {
   setupTiles(available: Tile[]) {
@@ -61,13 +61,15 @@ export class TutorialSetup extends SurLesTracesDeDarwinSetup {
     const others = shuffle(available.filter((tile) => !scenario.includes(tile)))
     const second = others.find((tile) => isQuietFor(tile))!
     const third = others.find((tile) => tile !== second && isQuietFor(tile, second))!
-    const [x0, x1, x2, ...rest] = others.filter((tile) => tile !== second && tile !== third)
+    // The Journey board shows "animals and characters": a character in the middle, among the 3 tiles facing the Beagle
+    const character = others.find(isCharacter)!
+    const [x0, x2, ...rest] = others.filter((tile) => tile !== second && tile !== third && tile !== character)
     const board: [Tile, number, number][] = [
       ...scenarioBoard,
       [second, OPPONENT_SECOND.x, OPPONENT_SECOND.y],
       [third, OPPONENT_THIRD.x, OPPONENT_THIRD.y],
       [x0, 2, 0],
-      [x1, 1, 1],
+      [character, 1, 1],
       [x2, 0, 2]
     ]
     this.material(MaterialType.Tile).createItems(board.map(([id, x, y]) => ({ id, location: { type: LocationType.JourneySpace, x, y } })))

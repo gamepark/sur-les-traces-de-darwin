@@ -3,17 +3,19 @@ import { faEye as faEyeOpen } from '@fortawesome/free-regular-svg-icons/faEye'
 import { faEye } from '@fortawesome/free-solid-svg-icons/faEye'
 import { faHourglassHalf } from '@fortawesome/free-solid-svg-icons/faHourglassHalf'
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
-import { Avatar, PlayMoveButton, PlayerTimer, useMaterialContext, usePlayerName, useRules } from '@gamepark/react-game'
+import { Avatar, PlayMoveButton, PlayerTimer, transparencyShadowEffect, useMaterialContext, usePlayerName, useRules } from '@gamepark/react-game'
 import { MaterialMoveBuilder } from '@gamepark/rules-api'
 import { PlayerColor } from '@gamepark/sur-les-traces-de-darwin/PlayerColor'
 import { EnglandHelper } from '@gamepark/sur-les-traces-de-darwin/rules/helpers/EnglandHelper'
 import { NotebookHelper } from '@gamepark/sur-les-traces-de-darwin/rules/helpers/NotebookHelper'
+import { ScoreHelper } from '@gamepark/sur-les-traces-de-darwin/rules/helpers/ScoreHelper'
 import { SurLesTracesDeDarwinRules } from '@gamepark/sur-les-traces-de-darwin/SurLesTracesDeDarwinRules'
 import { FC } from 'react'
 import { useTranslation } from 'react-i18next'
 import { isCorrespondences } from '../expansion'
 import { theoryBackImage } from '../material/backImages'
 import envelope from '../images/tokens/envelope.jpg'
+import victoryPoints from '../images/icons/vp-laurel-red.webp'
 import compass from '../images/tokens/compass.webp'
 import guide from '../images/tokens/guide-1.jpg'
 import publication from '../images/tokens/publication-1.webp'
@@ -21,13 +23,15 @@ import { BAND_HEIGHT, BOARD_HEIGHT, BOARD_WIDTH, getMainPlayer, getMe, getNotebo
 import { leather } from './leather'
 import { TableAnchor } from '../table/TableAnchor'
 import { TurnOrderSeal } from './TurnOrderSeal'
+import { useBandPlayedDown } from './useBandPlayedDown'
 
 
 /**
  * A band glued on the top edge of every notebook, in place of the player panels. It is anchored on the centre of the
  * notebook and turned with it. The band of a notebook in the row is the button that shows that notebook large (a
  * transient changeView, seen by no one else): an open eye on it says so, a full eye marks the notebook viewed instead
- * of mine. Like the notebooks, the bands snap to their new place.
+ * of mine. Like the notebooks, the bands snap to their new place. A focus of the tutorial darkens them like the pieces
+ * it does not show (see useBandPlayedDown).
  */
 export const NotebookBands: FC = () => {
   const { t } = useTranslation()
@@ -35,6 +39,7 @@ export const NotebookBands: FC = () => {
   const players = context.rules.players as PlayerColor[]
   const main = getMainPlayer(context)
   const me = getMe(context)
+  const playedDown = useBandPlayedDown()
   return (
     <>
       {players.map((player) => {
@@ -50,7 +55,7 @@ export const NotebookBands: FC = () => {
         }
         return (
           <TableAnchor key={player} position={{ x, y }}>
-            <div css={turnedCss} style={placement}>
+            <div css={[turnedCss, playedDown(player) && transparencyShadowEffect]} style={placement}>
               {player === main ? (
                 <NotebookBand player={player} eye={player !== me ? 'viewed' : undefined} />
               ) : (
@@ -93,7 +98,7 @@ const bandButtonCss = css`
   }
 `
 
-/** Avatar, name and timer of the naturalist, then the tokens of their notebook; the right end is left to the Darwin token */
+/** Avatar, name and timer of the naturalist, then their score and the tokens of their notebook; the right end is left to the Darwin token */
 const NotebookBand: FC<{ player: PlayerColor; eye?: 'view' | 'viewed' }> = ({ player, eye }) => {
   const { t } = useTranslation()
   const rules = useRules<SurLesTracesDeDarwinRules>()!
@@ -102,6 +107,8 @@ const NotebookBand: FC<{ player: PlayerColor; eye?: 'view' | 'viewed' }> = ({ pl
   const active = rules.isTurnToPlay(player)
   const darwin = notebook.hasDarwinToken
   const counters = [
+    // The score so far, with the laurel of the rulebook: everything it counts is seen by all
+    { image: victoryPoints, value: new ScoreHelper(rules.game, player).score, wide: true, edged: true },
     { image: guide, value: notebook.guides.length, round: true },
     { image: compass, value: notebook.compassCount },
     { image: publication, value: notebook.publications.length },
@@ -117,9 +124,9 @@ const NotebookBand: FC<{ player: PlayerColor; eye?: 'view' | 'viewed' }> = ({ pl
       {active && <FontAwesomeIcon icon={faHourglassHalf} css={hourglassCss} title={t('band.active', 'Has to play')} />}
       <PlayerTimer playerId={player} css={timerCss} />
       <span css={countersCss}>
-        {counters.map(({ image, value, round, wide }) => (
+        {counters.map(({ image, value, round, wide, edged }) => (
           <span key={image} css={counterCss}>
-            <img src={image} alt="" css={[iconCss, round && roundIconCss, wide && wideIconCss]} />
+            <img src={image} alt="" css={[iconCss, round && roundIconCss, wide && wideIconCss, edged && edgedIconCss]} />
             {value}
           </span>
         ))}
@@ -248,6 +255,14 @@ const iconCss = css`
 const roundIconCss = css`
   border-radius: 50%;
   object-fit: cover;
+`
+
+/**
+ * The red laurel of the score, edged with the paper tone of the band to stand out on the leather: drawn by the browser at
+ * the resolution of the screen, the edge stays sharp at any zoom (an edge in the small image of the rulebook blurs)
+ */
+const edgedIconCss = css`
+  filter: drop-shadow(0 0 0.04em #f4ead6) drop-shadow(0 0 0.04em #f4ead6);
 `
 
 const wideIconCss = css`

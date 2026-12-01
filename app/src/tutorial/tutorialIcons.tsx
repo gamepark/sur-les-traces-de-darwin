@@ -1,7 +1,9 @@
 import { css } from '@emotion/react'
 import { AnimalClass, Ecosystem } from '@gamepark/sur-les-traces-de-darwin/material/Tile'
-import discovery from '../images/icons/discovery.webp'
-import { discoveryIcons } from '../material/help/discoveryIcons'
+import victoryPoints from '../images/icons/vp-laurel-red.webp'
+import { MaterialType } from '@gamepark/sur-les-traces-de-darwin/material/MaterialType'
+import { PieceLink, TopicLink } from '../material/help/HelpLink'
+import { HelpTopic } from '../material/help/helpTopics'
 import { InlineImage } from '../material/help/InlineImage'
 import { ClassIcon, EcosystemIcon } from '../material/help/LabelIcons'
 import { pieceIcons } from '../material/help/PieceIcons'
@@ -11,18 +13,18 @@ const sentenceGapCss = css`
   display: block;
   height: 0.5em;
 `
-
 /**
  * What the texts of the tutorial draw rather than name: the pieces (<compass/>, <guide/>, <pub/>, <theory/>,
- * <darwin/>), the icons of the tiles (<chart/>, <crown/>), the laurels of the Discoveries (<laurel/>, <laurel2/>), the
- * ecosystems and the classes of the notebook (<oceania/>, <mammal/>…); <strong/>, <em/>, and <gap/> between sentences.
+ * <darwin/>), the icons of the tiles (<chart/> or <map/>, <crown/>), the laurel of the rulebook for the victory points
+ * (<vp/>), the ecosystems and the classes of the notebook (<oceania/>, <mammal/>…); <strong/>, <em/>, <gap/> between
+ * sentences, and the words that open a help (<publicationLink>, <theoryLink>, <darwinLink>, <chartLink>).
  */
 export const tutorialIcons = {
   ...pieceIcons(),
   chart: <TileIconLink icon="chart" />,
+  map: <TileIconLink icon="chart" />,
+  vp: <InlineImage src={victoryPoints} />,
   crown: <TileIconLink icon="crown" />,
-  laurel: <InlineImage src={discovery} />,
-  laurel2: <InlineImage src={discoveryIcons[2]} />,
   america: <EcosystemIcon ecosystem={Ecosystem.America} />,
   africa: <EcosystemIcon ecosystem={Ecosystem.Africa} />,
   asia: <EcosystemIcon ecosystem={Ecosystem.Asia} />,
@@ -34,5 +36,10 @@ export const tutorialIcons = {
   strong: <strong />,
   em: <em />,
   sup: <sup />,
-  gap: <span css={sentenceGapCss} />
+  gap: <span css={sentenceGapCss} />,
+  // Words that open the help they name, in the red of the links of the helps
+  chartLink: <TopicLink topic={HelpTopic.TileIcons} />,
+  publicationLink: <PieceLink type={MaterialType.Publication} id={1} />,
+  theoryLink: <PieceLink type={MaterialType.Theory} />,
+  darwinLink: <PieceLink type={MaterialType.DarwinToken} />
 }

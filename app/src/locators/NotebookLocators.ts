@@ -1,4 +1,4 @@
-import { tintedDropArea } from './dropArea'
+import { tintedDragOnlyDropArea, tintedDropArea } from './dropArea'
 import { ItemContext, ListLocator, LocationDescription, Locator, MaterialContext } from '@gamepark/react-game'
 import { Location, MaterialItem } from '@gamepark/rules-api'
 import { MaterialType } from '@gamepark/sur-les-traces-de-darwin/material/MaterialType'
@@ -41,8 +41,8 @@ abstract class OnNotebookLocator extends ListLocator {
   }
 }
 
-/** The printed space of a tile, where a dragged tile can be dropped */
-const tileSpace = tintedDropArea({ width: 4.5, height: 4.5, borderRadius: 0.4 })
+/** The printed space of a tile, where a dragged tile can be dropped: it shines only while the tile is dragged */
+const tileSpace = tintedDragOnlyDropArea({ width: 4.5, height: 4.5, borderRadius: 0.4 })
 
 /** Each animal studied on a space is laid a little further on the pile */
 export const STACK_SHIFT = 0.15

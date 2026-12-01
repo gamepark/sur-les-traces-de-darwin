@@ -6,6 +6,7 @@ Améliore les textes ci-dessous à partir des règles, et ajoute du gras et des 
 
 Mise en place imposée (x = colonne, y = ligne du plateau Voyage ; le Beagle part de la case 1, au-dessus de la colonne du milieu) :
 - (1,0) Koala ; (0,1) Lion ; (2,1) Tigre du Bengale ; (2,2) Kangourou roux ;
+- (1,1) : un personnage au hasard, autre que Conrad Martens (le plateau Voyage montre « animaux et personnages ») ;
 - 1re tuile de la pioche : Conrad Martens (elle remplira la case (1,0)) ;
 - Théorie du carnet du joueur : Instinct (Océanie) ; parmi les Théories exposées : De la variation des espèces à l'état de nature (Mammifères) ;
 - (1,2) et (0,0), les tuiles que l'adversaire prendra : deux animaux au hasard, mais ni Mammifère d'Asie (il recouvrirait le Tigre du Bengale et l'adversaire développerait une Théorie, peut-être celle des Mammifères), ni animal emblématique (il reprendrait le jeton Darwin), ni deux animaux de même écosystème et même classe (le second recouvrirait le premier) ;
@@ -20,16 +21,18 @@ Voici le **plateau Voyage** : 9 tuiles, animaux et personnages, entourées par l
 (focus sur le plateau Voyage et le Beagle)
 
 Et voici votre **carnet** : 16 cases, une **colonne par écosystème** (Amérique, Afrique, Asie, Océanie) et une **ligne par classe** (Oiseaux, Mammifères, Reptiles, Arthropodes).
-Vous commencez avec un <guide/> **guide**, une <theory/> **Théorie**, et le <darwin/> **jeton Darwin**.
 (focus sur le carnet du joueur)
 
+Vous commencez avec un <guide/> **guide**, une <theory/> **Théorie**, et le <darwin/> **jeton Darwin**.
+(focus sur le guide, la Théorie et le jeton Darwin du joueur)
+
 À votre tour, prenez **l'une des 3 tuiles face au Beagle**, dans la colonne ou la ligne devant lui.
-(focus sur les 3 tuiles de la colonne du milieu)
+(focus sur les 3 tuiles de la colonne du milieu et le Beagle)
 
 Étudiez le **Koala**.
 (Koala, distance 1)
 
-Le Koala va dans votre carnet, sur la case de son écosystème (Océanie) et de sa classe (Mammifère).
+Le Koala va dans votre carnet, sur la case de son écosystème (<oceania/> Océanie) et de sa classe (<mammal/> Mammifère).
 Le chiffre dans le laurier est sa **Découverte** : <vp/> 2 points en fin de partie, tant qu'il n'est pas recouvert.
 (focus sur le Koala dans le carnet)
 
@@ -45,7 +48,7 @@ Une tuile de la pioche remplit ensuite la case vide.
 
 Le Tigre du Bengale porte une **couronne** : c'est un **animal emblématique**.
 En l'étudiant, votre adversaire vous a pris le <darwin/> jeton Darwin ! Celui qui le détient en fin de partie marque <vp/> 2 points.
-(focus sur le jeton Darwin, dans le carnet de l'adversaire)
+(focus sur le jeton Darwin et le Tigre du Bengale, dans le carnet de l'adversaire)
 
 À vous ! Le Beagle fait maintenant face à la ligne du milieu.
 Étudiez le **Lion**.
@@ -79,14 +82,14 @@ Utilisez votre <guide/> **guide** : il retourne sur le plateau.
 (Kangourou roux, distance 3)
 
 Le Kangourou roux est un animal emblématique : vous reprenez le <darwin/> jeton Darwin. Et il vous donne une 2e <compass/> boussole.
-(le jeton Darwin revient, 2e boussole)
+(le jeton Darwin revient, 2e boussole ; focus sur le Kangourou roux, le jeton Darwin et les boussoles)
 
 C'est un Mammifère d'Océanie, comme le Koala : il le **recouvre**.
 Vous perdez les <vp/> 2 points de Découverte du Koala, mais recouvrir un animal vous permet de **développer une Théorie** !
 (focus sur la pile Kangourou roux / Koala)
 
 Chaque Théorie est un chapitre de *L'Origine des espèces*, qui rapporte des points en fin de partie.
-Votre première Théorie, **Instinct**, rapporte <vp/> 1 point pour chaque animal d'Océanie étudié (le Koala compte, même recouvert) !
+Votre première Théorie, **Instinct**, rapporte <vp/> 1 point pour chaque animal d'Océanie <oceania/> étudié (le Koala compte, même recouvert) !
 (focus sur la Théorie Instinct du joueur)
 
 Vous pouvez prendre l'une des **3 Théories exposées**, ou celle du dessus d'une pioche, sans la connaître.
@@ -101,7 +104,7 @@ Vous ne pouvez vous inspirer que de **3 personnages** au maximum.
 Inspirez-vous de Conrad Martens.
 (Conrad Martens, distance 1)
 
-Conrad Martens engage un nouveau <guide/> guide, et porte une icône **Carte** : avec vos 2 <compass/> boussoles, il vous rapporte déjà <vp/> 2 points.
+Conrad Martens engage un nouveau <guide/> guide, et porte une icône **Carte** <map/> : avec vos 2 <compass/> boussoles, il vous rapporte déjà <vp/> 2 points.
 (focus sur Conrad Martens dans le carnet et sur les boussoles)
 
 À chaque fois que vous complétez une ligne ou une colonne de votre carnet, vous écrivez une **Publication** <pub/> : elles rapportent <vp/> 5 points.
@@ -110,13 +113,13 @@ Conrad Martens engage un nouveau <guide/> guide, et porte une icône **Carte** :
 
 La partie s'arrête quand la dernière tuile de la pioche est posée sur le plateau : chaque naturaliste aura joué **12 tours**.
 Vous marquez alors :
-- les **Découvertes** des tuiles visibles ;
-- la **Carte** : vos boussoles × les icônes Carte visibles ;
-- vos **Publications** ;
-- vos **Théories** ;
-- 2 points pour le **jeton Darwin**.
+- les <vp/> **Découvertes** des tuiles visibles ;
+- la <map/> **Carte** : vos boussoles × les icônes Carte visibles ;
+- vos <pub/> **Publications** ;
+- vos <theory/> **Théories** ;
+- 2 points pour le <darwin/> **jeton Darwin**.
 En cas d'égalité, le plus de Théories l'emporte.
-(focus sur le panneau de score du joueur)
+(focus sur le bandeau du joueur, avec son score)
 
 Le saviez-vous ? Vous pouvez **cliquer sur une tuile**, une Théorie, un jeton ou le carnet pour afficher son aide, et ce qu'il vous rapporte en ce moment.
 

@@ -4,7 +4,7 @@ import { applyAutomaticMoves, MaterialMove, MoveKind, playAction } from '@gamepa
 import { LocationType } from '@gamepark/sur-les-traces-de-darwin/material/LocationType'
 import { MaterialType } from '@gamepark/sur-les-traces-de-darwin/material/MaterialType'
 import { Theory } from '@gamepark/sur-les-traces-de-darwin/material/Theory'
-import { Tile } from '@gamepark/sur-les-traces-de-darwin/material/Tile'
+import { isCharacter, Tile } from '@gamepark/sur-les-traces-de-darwin/material/Tile'
 import { NotebookHelper } from '@gamepark/sur-les-traces-de-darwin/rules/helpers/NotebookHelper'
 import { ScoreHelper } from '@gamepark/sur-les-traces-de-darwin/rules/helpers/ScoreHelper'
 import { RuleId } from '@gamepark/sur-les-traces-de-darwin/rules/RuleId'
@@ -62,6 +62,8 @@ describe('Tutorial', () => {
       expect(facing(rules, 0, 1)).toBe(Tile.Lion)
       expect(facing(rules, 2, 1)).toBe(Tile.BengalTiger)
       expect(facing(rules, 2, 2)).toBe(Tile.RedKangaroo)
+      expect(isCharacter(facing(rules, 1, 1)), 'a character in the middle of the Journey board').toBe(true)
+      expect(facing(rules, 1, 1)).not.toBe(Tile.ConradMartens)
       const deck = rules.material(MaterialType.Tile).location(LocationType.TileDeck)
       expect(deck).toHaveLength(24)
       expect(deck.deck().getItem()!.id).toBe(Tile.ConradMartens)
