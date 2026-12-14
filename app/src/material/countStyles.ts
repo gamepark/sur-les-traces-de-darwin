@@ -17,6 +17,14 @@ export const countLabelCss = css`
   font-family: ${fellFont};
   font-size: 0.8em;
   box-shadow: none;
+
+  /*
+   * On a phone the table is small: the counters grow, like the seals, to stay readable. The slip grows, not its location:
+   * the scale property of the location would apply over the transform that places it, and carry the counter away from its pile.
+   */
+  @media (pointer: coarse), (max-height: 500px) {
+    scale: 1.6;
+  }
 `
 
 /** The sign stays small, so that the number has room */
@@ -41,9 +49,4 @@ export const figuresCss = css`
  */
 export const countShadowCss = css`
   filter: drop-shadow(0 0.08em 0.1em rgba(40, 25, 8, 0.55));
-
-  /* On a phone the table is small: the counters grow, like the seals, to stay readable */
-  @media (pointer: coarse), (max-height: 500px) {
-    scale: 1.6;
-  }
 `
